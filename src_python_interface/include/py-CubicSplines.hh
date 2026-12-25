@@ -51,9 +51,8 @@ namespace pySpline
 
     void build() override { PYBIND11_OVERLOAD_PURE( void, CubicSplineBase, build ); }
 
-    void D( real_type x, real_type dd[2] ) const override { PYBIND11_OVERLOAD( void, CubicSplineBase, D, x, dd ); }
-
-    void DD( real_type x, real_type dd[3] ) const override { PYBIND11_OVERLOAD( void, CubicSplineBase, DD, x, dd ); }
+    // D/DD( x, std::span ) are not overridden: a span output buffer cannot be
+    // marshalled to Python, so the CubicSplineBase implementation is used.
 
     real_type id_eval( integer ni, real_type x ) const override
     { PYBIND11_OVERLOAD( real_type, CubicSplineBase, id_eval, ni, x ); }

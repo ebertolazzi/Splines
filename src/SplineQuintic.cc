@@ -38,6 +38,7 @@ namespace Splines
     SPLINE_assert( m_npts > 1, "{} npts = {} not enought points\n", msg, m_npts );
     Utils::check_NaN( m_X, msg + " X", m_npts, __LINE__, __FILE__ );
     Utils::check_NaN( m_Y, msg + " Y", m_npts, __LINE__, __FILE__ );
+    check_X_nondecreasing( m_X, m_npts, msg );
 
     integer ibegin = 0;
     integer iend   = 0;
@@ -84,6 +85,7 @@ namespace Splines
       keywords.erase( "spline_sub_type" );
 
       // OTTIMIZZAZIONE 5: Switch più efficiente del if-else chain
+      if ( st.empty() ) SPLINE_error( "{} unknow sub type: (empty string)\n", where );
       switch ( st[0] )  // First character hint
       {
         case 'c':  // cubic
@@ -117,7 +119,11 @@ namespace Splines
     }
     else
     {
-      SPLINE_warning( false, "{}, missing field `spline_sub_type` using `cubic` as default value\n", where );
+      SPLINE_warning(
+        false,
+        "{}, missing field `spline_sub_type` keeping the current sub type `{}`\n",
+        where,
+        to_string( m_sub_type ) );
     }
 
     SPLINE_warning(

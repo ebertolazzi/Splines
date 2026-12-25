@@ -22,6 +22,21 @@
 namespace Splines
 {
 
+  void check_X_nondecreasing( real_type const X[], integer const npts, string_view const where )
+  {
+    for ( integer i = 1; i < npts; ++i )
+    {
+      SPLINE_assert(
+        X[i - 1] <= X[i],
+        "{} X must be non-decreasing (duplicate knots allowed): X[{}] = {:.17g} > X[{}] = {:.17g}\n",
+        where,
+        i - 1,
+        X[i - 1],
+        i,
+        X[i] );
+    }
+  }
+
   void Akima_build(
     real_type const X[],  // pointers to data
     real_type const Y[],
@@ -29,7 +44,14 @@ namespace Splines
     real_type       m[],
     int             N )
   {
-    assert( N >= 2 && "Akima_build requires at least 2 points" );
+    // Nodo isolato (segmento di un solo punto tra nodi doppi): nessun intervallo
+    // di lunghezza positiva, la derivata non viene mai usata, si pone a zero.
+    if ( N == 1 )
+    {
+      Yp[0] = 0;
+      return;
+    }
+    SPLINE_assert( N >= 2, "Akima_build: N={} >= 1 required\n", N );
 
     if ( N == 2 )
     {
@@ -43,8 +65,10 @@ namespace Splines
 
     auto slope = [&]( int i ) -> real_type
     {
-      if ( i == -2 ) return 2 * m[0] - m[1];
-      if ( i == -1 ) return 2 * ( 2 * m[0] - m[1] ) - m[0];
+      // left extrapolation, mirror of the right end:
+      //   m_{-1} = 2 m_0 - m_1,   m_{-2} = 2 m_{-1} - m_0 = 3 m_0 - 2 m_1
+      if ( i == -1 ) return 2 * m[0] - m[1];
+      if ( i == -2 ) return 2 * ( 2 * m[0] - m[1] ) - m[0];
       if ( i >= 0 && i <= n - 1 ) return m[i];
       if ( i == n ) return 2 * m[n - 1] - m[n - 2];
       if ( i == n + 1 ) return 2 * ( 2 * m[n - 1] - m[n - 2] ) - m[n - 1];
@@ -74,7 +98,12 @@ namespace Splines
 
   void VanLeer_build( real_type const X[], real_type const Y[], real_type Yp[], integer const npts )
   {
-    SPLINE_assert( npts >= 2, "VanLeer_build: npts={} >= 2 required\n", npts );
+    if ( npts == 1 )
+    {  // isolated node between duplicate knots: derivative never used
+      Yp[0] = 0;
+      return;
+    }
+    SPLINE_assert( npts >= 1, "VanLeer_build: npts={} >= 1 required\n", npts );
 
     if ( npts == 2 )
     {  // only 2 points, linear interpolation
@@ -149,7 +178,12 @@ namespace Splines
 
   void Pchip_build( real_type const X[], real_type const Y[], real_type Yp[], integer const npts )
   {
-    SPLINE_assert( npts >= 2, "Pchip_build: npts must be >= 2" );
+    if ( npts == 1 )
+    {  // isolated node between duplicate knots: derivative never used
+      Yp[0] = 0;
+      return;
+    }
+    SPLINE_assert( npts >= 1, "Pchip_build: npts must be >= 1" );
 
     integer const n = npts - 1;
 
@@ -240,7 +274,12 @@ namespace Splines
     real_type             Ypp[],
     integer const         npts )
   {
-    SPLINE_assert( npts >= 2, "Quintic_build, npts={} must be >= 2\n", npts );
+    if ( npts == 1 )
+    {  // isolated node between duplicate knots: derivatives never used
+      Yp[0] = Ypp[0] = 0;
+      return;
+    }
+    SPLINE_assert( npts >= 1, "Quintic_build, npts={} must be >= 1\n", npts );
 
     // ========================================================================
     // PHASE 1: First derivative estimation
@@ -557,7 +596,12 @@ namespace Splines
     real_type             Ypp[],
     integer const         npts )
   {
-    SPLINE_assert( npts >= 2, "Quintic_build2, npts={} must be >= 2\n", npts );
+    if ( npts == 1 )
+    {  // isolated node between duplicate knots: derivatives never used
+      Yp[0] = Ypp[0] = 0;
+      return;
+    }
+    SPLINE_assert( npts >= 1, "Quintic_build2, npts={} must be >= 1\n", npts );
 
     // ========================================================================
     // PHASE 1: First derivative estimation

@@ -42,7 +42,19 @@ namespace Splines
     std::unique_ptr<Spline> m_spline;
 
     //! Helper function to create a spline of the specified type
+    //! (throws for types that cannot be built as a `Spline1D`).
     static std::unique_ptr<Spline> new_Spline1D( string_view const _name, SplineType1D const tp );
+
+    //! throws: the spline has not been built yet
+    [[noreturn]] void error_not_built() const;
+
+    //! the underlying spline, throws if not yet built
+    Spline & spl() const
+    {
+      if ( !m_spline ) [[unlikely]]
+        error_not_built();
+      return *m_spline;
+    }
 
   public:
     Spline1D( Spline1D const & )                   = delete;
@@ -73,116 +85,116 @@ namespace Splines
     //!
     //! \return string with the name of the spline
     //!
-    [[nodiscard]] string_view name() const { return m_spline->name(); }
+    [[nodiscard]] string_view name() const { return m_name; }
 
     //! \return `true` if spline is a closed spline
-    [[nodiscard]] bool is_closed() const { return m_spline->is_closed(); }
+    [[nodiscard]] bool is_closed() const { return spl().is_closed(); }
 
     //!
     //! Set spline as a closed spline.
     //! When evaluated if parameter is outside the domain
     //! is wrapped cyclically before evalation.
     //!
-    void make_closed() { m_spline->make_closed(); }
+    void make_closed() { spl().make_closed(); }
 
     //!
     //! Set spline as an opened spline.
     //! When evaluated if parameter is outside the domain
     //! an error is produced.
     //!
-    void make_opened() { m_spline->make_opened(); }
+    void make_opened() { spl().make_opened(); }
 
     //!
     //! \return `true` if spline cannot extend outside interval of definition
     //!
-    [[nodiscard]] bool is_bounded() const { return m_spline->is_bounded(); }
+    [[nodiscard]] bool is_bounded() const { return spl().is_bounded(); }
 
     //!
     //! Set spline as unbounded.
     //! When evaluated if parameter is outside the domain
     //! an extrapolated value is used.
     //!
-    void make_unbounded() { m_spline->make_unbounded(); }
+    void make_unbounded() { spl().make_unbounded(); }
     //!
     //! Set spline as bounded.
     //! When evaluated if parameter is outside the domain
     //! an error is issued.
     //!
-    void make_bounded() { m_spline->make_bounded(); }
+    void make_bounded() { spl().make_bounded(); }
 
     //!
     //! \return `true` if the spline extend with a constant value
     //!
-    [[nodiscard]] bool is_extended_constant() const { return m_spline->is_extended_constant(); }
+    [[nodiscard]] bool is_extended_constant() const { return spl().is_extended_constant(); }
     //!
     //! Set spline to extend constant.
     //! When evaluated if parameter is outside the domain
     //! the value returned is the value of the closed border.
     //!
-    void make_extended_constant() { m_spline->make_extended_constant(); }
+    void make_extended_constant() { spl().make_extended_constant(); }
     //!
     //! Set spline to extend NOT constant.
     //! When evaluated if parameter is outside the domain
     //! teh value returned is extrapolated using the last spline polynomial.
     //!
-    void make_extended_not_constant() { m_spline->make_extended_not_constant(); }
+    void make_extended_not_constant() { spl().make_extended_not_constant(); }
 
     ///@}
 
     //!
     //! Return the number of support points of the spline.
     //!
-    [[nodiscard]] integer num_points() const { return m_spline->num_points(); }
+    [[nodiscard]] integer num_points() const { return spl().num_points(); }
 
     //!
     //! Return the i-th node of the spline (x component).
     //!
-    [[nodiscard]] real_type x_node( integer const i ) const { return m_spline->x_node( i ); }
+    [[nodiscard]] real_type x_node( integer const i ) const { return spl().x_node( i ); }
 
     //!
     //! Return the i-th node of the spline (y component).
     //!
-    [[nodiscard]] real_type y_node( integer const i ) const { return m_spline->y_node( i ); }
+    [[nodiscard]] real_type y_node( integer const i ) const { return spl().y_node( i ); }
 
     //!
     //! Return first node of the spline (x component).
     //!
-    [[nodiscard]] real_type x_begin() const { return m_spline->x_begin(); }
+    [[nodiscard]] real_type x_begin() const { return spl().x_begin(); }
 
     //!
     //! Return first node of the spline (y component).
     //!
-    [[nodiscard]] real_type y_begin() const { return m_spline->y_begin(); }
+    [[nodiscard]] real_type y_begin() const { return spl().y_begin(); }
 
     //!
     //! Return last node of the spline (x component).
     //!
-    [[nodiscard]] real_type x_end() const { return m_spline->x_end(); }
+    [[nodiscard]] real_type x_end() const { return spl().x_end(); }
 
     //!
     //! Return last node of the spline (y component).
     //!
-    [[nodiscard]] real_type y_end() const { return m_spline->y_end(); }
+    [[nodiscard]] real_type y_end() const { return spl().y_end(); }
 
     //!
     //! Allocate memory for `npts` points.
     //!
-    void reserve( integer const npts ) { m_spline->reserve( npts ); }
+    void reserve( integer const npts ) { spl().reserve( npts ); }
 
     //!
     //! Add a support point (x,y) to the spline.
     //!
-    void push_back( real_type const x, real_type const y ) { m_spline->push_back( x, y ); }
+    void push_back( real_type const x, real_type const y ) { spl().push_back( x, y ); }
     //!
     //! Drop last inserted point of the spline.
     //!
-    void drop_back() { m_spline->drop_back(); }
+    void drop_back() { spl().drop_back(); }
 
     //!
     //! Build a spline.
     //!
     // must be defined in derived classes
-    void build() { m_spline->build(); }
+    void build() { spl().build(); }
 
     //!
     //! Build a spline using data in `GenericContainer`
@@ -236,6 +248,12 @@ namespace Splines
     //!
     void build( SplineType1D tp, vector<real_type> const & x, vector<real_type> const & y )
     {
+      SPLINE_assert(
+        x.size() == y.size(),
+        "Spline1D[{}]::build: x and y must have the same size, x.size()={} y.size()={}\n",
+        m_name,
+        x.size(),
+        y.size() );
       integer n = integer( x.size() );
       this->build( tp, x.data(), y.data(), n );
     }
@@ -243,51 +261,51 @@ namespace Splines
     //!
     //! Cancel the support points, empty the spline.
     //!
-    void clear() { m_spline->clear(); }
+    void clear() { spl().clear(); }
 
     //!
     //! Return x-minumum spline value.
     //!
-    [[nodiscard]] real_type x_min() const { return m_spline->x_min(); }
+    [[nodiscard]] real_type x_min() const { return spl().x_min(); }
 
     //!
     //! Return x-maximum spline value.
     //!
-    [[nodiscard]] real_type x_max() const { return m_spline->x_max(); }
+    [[nodiscard]] real_type x_max() const { return spl().x_max(); }
 
     //!
     //! Return y-minumum spline value (on the support point of the spline).
     //!
-    [[nodiscard]] real_type y_min() const { return m_spline->y_min(); }
+    [[nodiscard]] real_type y_min() const { return spl().y_min(); }
 
     //!
     //! Return y-maximum spline value (on the support point of the spline).
     //!
-    [[nodiscard]] real_type y_max() const { return m_spline->y_max(); }
+    [[nodiscard]] real_type y_max() const { return spl().y_max(); }
 
     ///////////////////////////////////////////////////////////////////////////
     //!
     //! Change X-origin of the spline.
     //!
-    void set_origin( real_type const x0 ) const { m_spline->set_origin( x0 ); }
+    void set_origin( real_type const x0 ) const { spl().set_origin( x0 ); }
 
     //!
     //! Change X-range of the spline.
     //!
-    void set_range( real_type const xmin, real_type const xmax ) { m_spline->set_range( xmin, xmax ); }
+    void set_range( real_type const xmin, real_type const xmax ) { spl().set_range( xmin, xmax ); }
 
     ///////////////////////////////////////////////////////////////////////////
     //!
     //! dump a sample of the spline
     //!
     void dump( ostream_type & s, integer nintervals, string_view header = "x\ty" ) const
-    { m_spline->dump( s, nintervals, header ); }
+    { spl().dump( s, nintervals, header ); }
 
     //!
     //! dump a sample of the spline
     //!
     void dump( string_view fname, integer nintervals, string_view header = "x\ty" ) const
-    { m_spline->dump( fname, nintervals, header ); }
+    { spl().dump( fname, nintervals, header ); }
 
     ///////////////////////////////////////////////////////////////////////////
     //! \name Evaluation
@@ -296,35 +314,35 @@ namespace Splines
     //!
     //! Evaluate spline value at `x`.
     //!
-    [[nodiscard]] real_type eval( real_type const x ) const { return m_spline->eval( x ); }
+    [[nodiscard]] real_type eval( real_type const x ) const { return spl().eval( x ); }
 
     //!
     //! First derivative at `x`.
     //!
-    [[nodiscard]] real_type D( real_type const x ) const { return m_spline->D( x ); }
+    [[nodiscard]] real_type D( real_type const x ) const { return spl().D( x ); }
 
     //!
     //! Second derivative at `x`.
     //!
-    [[nodiscard]] real_type DD( real_type const x ) const { return m_spline->DD( x ); }
+    [[nodiscard]] real_type DD( real_type const x ) const { return spl().DD( x ); }
 
     //!
     //! Third derivative at `x`.
     //!
-    [[nodiscard]] real_type DDD( real_type const x ) const { return m_spline->DDD( x ); }
+    [[nodiscard]] real_type DDD( real_type const x ) const { return spl().DDD( x ); }
 
     //!
     //! 4th derivative at `x`.
     //!
-    [[nodiscard]] real_type DDDD( real_type const x ) const { return m_spline->DDDD( x ); }
+    [[nodiscard]] real_type DDDD( real_type const x ) const { return spl().DDDD( x ); }
 
     //!
     //! 5th derivative at `x`.
     //!
-    [[nodiscard]] real_type DDDDD( real_type const x ) const { return m_spline->DDDDD( x ); }
+    [[nodiscard]] real_type DDDDD( real_type const x ) const { return spl().DDDDD( x ); }
 
-    void D( real_type const x, std::span<real_type,2> dd ) const { m_spline->D( x, dd ); }
-    void DD( real_type const x, std::span<real_type,3> dd ) const { m_spline->DD( x, dd ); }
+    void D( real_type const x, std::span<real_type,2> dd ) const { spl().D( x, dd ); }
+    void DD( real_type const x, std::span<real_type,3> dd ) const { spl().DD( x, dd ); }
 
     ///@}
 
@@ -360,22 +378,22 @@ namespace Splines
     //!
     ///@{
     //! the value of the spline at `x`
-    [[nodiscard]] real_type operator()( real_type const x ) const { return m_spline->eval( x ); }
+    [[nodiscard]] real_type operator()( real_type const x ) const { return spl().eval( x ); }
 
     //! the value of the first derivative of the spline at `x`
-    [[nodiscard]] real_type eval_D( real_type const x ) const { return m_spline->D( x ); }
+    [[nodiscard]] real_type eval_D( real_type const x ) const { return spl().D( x ); }
 
     //! the value of the second derivative of the spline at `x`
-    [[nodiscard]] real_type eval_DD( real_type const x ) const { return m_spline->DD( x ); }
+    [[nodiscard]] real_type eval_DD( real_type const x ) const { return spl().DD( x ); }
 
     //! the value of the third derivative of the spline at `x`
-    [[nodiscard]] real_type eval_DDD( real_type const x ) const { return m_spline->DDD( x ); }
+    [[nodiscard]] real_type eval_DDD( real_type const x ) const { return spl().DDD( x ); }
 
     //! the value of the 4-th derivative of the spline at `x`
-    [[nodiscard]] real_type eval_DDDD( real_type const x ) const { return m_spline->DDDD( x ); }
+    [[nodiscard]] real_type eval_DDDD( real_type const x ) const { return spl().DDDD( x ); }
 
     //! the value of the 5-th derivative of the spline at `x`
-    [[nodiscard]] real_type eval_DDDDD( real_type const x ) const { return m_spline->DDDDD( x ); }
+    [[nodiscard]] real_type eval_DDDDD( real_type const x ) const { return spl().DDDDD( x ); }
     ///@}
 
     ///////////////////////////////////////////////////////////////////////////
@@ -387,42 +405,42 @@ namespace Splines
     //! \param x  value at which spline is evaluated
     //! \param ni select the component
     //!
-    [[nodiscard]] real_type id_eval( integer const ni, real_type const x ) const { return m_spline->id_eval( ni, x ); }
+    [[nodiscard]] real_type id_eval( integer const ni, real_type const x ) const { return spl().id_eval( ni, x ); }
 
     //!
     //! First derivative at `x`.
     //! \param x  value at which spline is evaluated
     //! \param ni select the component
     //!
-    [[nodiscard]] real_type id_D( integer const ni, real_type const x ) const { return m_spline->id_D( ni, x ); }
+    [[nodiscard]] real_type id_D( integer const ni, real_type const x ) const { return spl().id_D( ni, x ); }
 
     //!
     //! Second derivative at `x`.
     //! \param x  value at which spline is evaluated
     //! \param ni select the component
     //!
-    [[nodiscard]] real_type id_DD( integer const ni, real_type const x ) const { return m_spline->id_DD( ni, x ); }
+    [[nodiscard]] real_type id_DD( integer const ni, real_type const x ) const { return spl().id_DD( ni, x ); }
 
     //!
     //! Third derivative at `x`.
     //! \param x  value at which spline is evaluated
     //! \param ni select the component
     //!
-    [[nodiscard]] real_type id_DDD( integer const ni, real_type const x ) const { return m_spline->id_DDD( ni, x ); }
+    [[nodiscard]] real_type id_DDD( integer const ni, real_type const x ) const { return spl().id_DDD( ni, x ); }
 
     //!
     //! 4th derivative at `x`.
     //! \param x  value at which spline is evaluated
     //! \param ni select the component
     //!
-    [[nodiscard]] real_type id_DDDD( integer const ni, real_type const x ) const { return m_spline->id_DDDD( ni, x ); }
+    [[nodiscard]] real_type id_DDDD( integer const ni, real_type const x ) const { return spl().id_DDDD( ni, x ); }
 
     //!
     //! 5th derivative at `x`.
     //! \param x  value at which spline is evaluated
     //! \param ni select the component
     //!
-    [[nodiscard]] real_type id_DDDDD( integer const ni, real_type const x ) const { return m_spline->id_DDDDD( ni, x ); }
+    [[nodiscard]] real_type id_DDDDD( integer const ni, real_type const x ) const { return spl().id_DDDDD( ni, x ); }
 
     ///@}
 
@@ -431,40 +449,40 @@ namespace Splines
     //!
     integer  // order
     coeffs( real_type cfs[], real_type nodes[], bool transpose = false ) const
-    { return m_spline->coeffs( cfs, nodes, transpose ); }
+    { return spl().coeffs( cfs, nodes, transpose ); }
 
     //!
     //! \return the order of the spline (`degree+1`)
     //!
-    [[nodiscard]] integer order() const { return m_spline->order(); }
+    [[nodiscard]] integer order() const { return spl().order(); }
 
     //!
     //! Print spline coefficients.
     //!
-    void write_to_stream( ostream_type & s ) const { return m_spline->write_to_stream( s ); }
+    void write_to_stream( ostream_type & s ) const { return spl().write_to_stream( s ); }
 
     //!
     //! Return spline typename.
     //!
-    [[nodiscard]] char const * type_name() const { return m_spline->type_name(); }
+    [[nodiscard]] char const * type_name() const { return spl().type_name(); }
 
     //!
     //! Return spline type (as number).
     //!
-    [[nodiscard]] SplineType1D type() const { return m_spline->type(); }
+    [[nodiscard]] SplineType1D type() const { return spl().type(); }
 
     //!
     //! String information of the kind and order of the spline
     //!
-    [[nodiscard]] string info() const { return m_spline->info(); }
+    [[nodiscard]] string info() const { return spl().info(); }
 
     //!
     //! Print information of the kind and order of the spline
     //!
-    void info( ostream_type & stream ) const { m_spline->info( stream ); }
+    void info( ostream_type & stream ) const { spl().info( stream ); }
 
 #ifdef SPLINES_BACK_COMPATIBILITY
-    [[nodiscard]] integer   numPoints() const { return m_spline->num_points(); }
+    [[nodiscard]] integer   numPoints() const { return spl().num_points(); }
     [[nodiscard]] real_type xNode( integer i ) const { return this->x_node( i ); }
     [[nodiscard]] real_type yNode( integer i ) const { return this->y_node( i ); }
     [[nodiscard]] real_type xBegin() const { return this->x_begin(); }

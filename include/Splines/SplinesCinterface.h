@@ -58,12 +58,12 @@ extern "C" {
   /*!
    * Print the actual `Spline`
    */
-  int SPLINE_print();
+  int SPLINE_print( void );
 
   /*!
    * Get type of actual pointed element of `Spline`
    */
-  char const * SPLINE_get_type_name();
+  char const * SPLINE_get_type_name( void );
 
   /*!
    * Get pointer to the internal `Spline` object 'id'
@@ -73,7 +73,7 @@ extern "C" {
   /*!
    * Set actual pointed element of `Spline` to an empty spline.
    */
-  int SPLINE_init();
+  int SPLINE_init( void );
 
   /*!
    * Push `(x,y)` interpolation point to a spline `bool`
@@ -83,7 +83,7 @@ extern "C" {
   /*!
    * Build a Spline with the points previously inserted
    */
-  int SPLINE_build();
+  int SPLINE_build( void );
 
   /*!
    * Build a Spline with the points passed as arguments

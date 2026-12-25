@@ -165,34 +165,8 @@ namespace Splines
     else
       mY = StridedMapVectorC( y, ny, VectorStride( incy ) );
 
-    // -----------------------------------------------------------
-    // OTTIMIZZAZIONE 2: Mapping intelligente di Z
-    // -----------------------------------------------------------
-    // Invece di passare pointer grezzi, creiamo una Map che gestisce
-    // il "Leading Dimension" (ldZ) tramite OuterStride.
-
-    integer nr = nx;
-    integer nc = ny;
-    if ( transposed ) std::swap( nr, nc );
-
-    if ( fortran_storage )
-    {
-      // Fortran = Column Major.
-      // ldZ è la distanza tra l'inizio di due colonne consecutive.
-      StridedMapMatrixC mapZ( z, nr, nc, MatrixStride( ldZ, 1 ) );  // Assumo nx righe, ny colonne logiche
-
-      // Chiama il tuo load_Z generico (che accetta Eigen::Ref)
-      load_Z( mapZ, transposed );
-    }
-    else
-    {
-      // C = Row Major.
-      // ldZ è la distanza tra l'inizio di due righe consecutive.
-      StridedMapMatrixC mapZ( z, nr, nc, MatrixStride( 1, ldZ ) );  // Assumo nx righe, ny colonne logiche
-
-      // Chiama il tuo load_Z generico (che accetta Eigen::Ref)
-      load_Z( mapZ, transposed );
-    }
+    // load_Z maps z with the leading dimension ldZ and checks it is large enough.
+    load_Z( z, ldZ, fortran_storage, transposed );
 
     make_spline();
   }
@@ -257,6 +231,11 @@ namespace Splines
 
     // integer const LD = fortran_storage ? NR : NC;
 
+    // Nested zdata (JSON/YAML): GenericContainer collapses a vector of vectors into a
+    // matrix whose COLUMNS are the inner arrays.  With transposed = false the expected
+    // matrix is nx x ny, hence zdata[j][i] = z(x_i, y_j): ny inner arrays of nx values
+    // (a table with one row per y), as in test08 and toolbox/tests/test_surf.json.
+    // With transposed = true the nesting is zdata[i][j] (nx inner arrays of ny values).
     auto read_mat = [this, &transposed, &where]( GenericContainer const & M ) -> void
     {
       // NOTE: `fortran_storage` only disambiguates the memory layout of a *flat*

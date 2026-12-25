@@ -59,14 +59,14 @@ namespace Splines
     // FASE 3: Parsing e conversione dei tipi di spline
     // ===================================================================
     gc_stype.copyto_vec_string( spline_type_vec, ( where + "in reading 'spline_type'\n" ) );
-    m_nspl = static_cast<integer>( spline_type_vec.size() );
+    integer const nspl = static_cast<integer>( spline_type_vec.size() );
 
     // Validazione: almeno una spline richiesta
-    SPLINE_assert( m_nspl > 0, "{} expected at least one spline, got nspl = {}\n", where, m_nspl );
+    SPLINE_assert( nspl > 0, "{} expected at least one spline, got nspl = {}\n", where, nspl );
 
     // Conversione da stringhe a enum SplineType1D
-    stype.resize( m_nspl );
-    for ( integer spl = 0; spl < m_nspl; ++spl )
+    stype.resize( nspl );
+    for ( integer spl = 0; spl < nspl; ++spl )
     {
       // NOTA: string_to_splineType1D lancia eccezione se tipo non riconosciuto
       stype[spl] = string_to_splineType1D( spline_type_vec[spl] );
@@ -87,14 +87,14 @@ namespace Splines
 
       // Validazione: numero di headers deve corrispondere al numero di spline
       SPLINE_assert(
-        headers.size() == static_cast<size_t>( m_nspl ),
+        headers.size() == static_cast<size_t>( nspl ),
         "{} field 'headers' expected to be of size {} found of size {}\n",
         where,
-        m_nspl,
+        nspl,
         headers.size() );
 
       // Validazione: nessun header può essere vuoto o null
-      for ( integer spl = 0; spl < m_nspl; ++spl )
+      for ( integer spl = 0; spl < nspl; ++spl )
       {
         SPLINE_assert( !headers[spl].empty(), "{} header[{}] cannot be empty\n", where, spl );
       }
@@ -108,13 +108,13 @@ namespace Splines
     // FASE 5: Lettura e validazione dei dati X (condivisi)
     // ===================================================================
     gc_xdata.copyto_vec_real( X, ( where + "reading 'xdata'" ) );
-    m_npts = static_cast<integer>( X.size() );
+    integer const npts = static_cast<integer>( X.size() );
 
     // Validazione: almeno 2 punti necessari per una spline
-    SPLINE_assert( m_npts > 1, "{} expected at least 2 points, got npts = {}\n", where, m_npts );
+    SPLINE_assert( npts > 1, "{} expected at least 2 points, got npts = {}\n", where, npts );
 
     // Validazione: X deve essere monotona crescente
-    for ( integer i = 1; i < m_npts; ++i )
+    for ( integer i = 1; i < npts; ++i )
     {
       SPLINE_assert(
         X[i] >= X[i - 1],
@@ -127,8 +127,8 @@ namespace Splines
     }
 
     // Pre-allocazione per le Y e Yp di tutte le spline
-    Y.resize( m_nspl );
-    Yp.resize( m_nspl );
+    Y.resize( nspl );
+    Yp.resize( nspl );
 
     // ===================================================================
     // FASE 6: Lettura dei dati Y (supporta formati multipli)
@@ -149,13 +149,13 @@ namespace Splines
 
         // Deve esserci esattamente una spline
         SPLINE_assert(
-          m_nspl == 1,
+          nspl == 1,
           "{} number of splines [{}] is incompatible with ydata as vector (expected 1 spline)\n",
           where,
-          m_nspl );
+          nspl );
 
         // Numero di punti deve corrispondere (o n-1 per CONSTANT)
-        integer expected_npts = ( stype[0] == SplineType1D::CONSTANT ) ? m_npts - 1 : m_npts;
+        integer expected_npts = ( stype[0] == SplineType1D::CONSTANT ) ? npts - 1 : npts;
         SPLINE_assert(
           static_cast<size_t>( expected_npts ) == data.size(),
           "{} number of points [{}] differs from ydata size [{}] for spline type '{}'\n",
@@ -181,22 +181,22 @@ namespace Splines
 
         // Numero colonne deve corrispondere al numero di spline
         SPLINE_assert(
-          static_cast<size_t>( m_nspl ) == data.num_cols(),
+          static_cast<size_t>( nspl ) == data.num_cols(),
           "{} number of splines [{}] differs from ydata columns [{}]\n",
           where,
-          m_nspl,
+          nspl,
           data.num_cols() );
 
         // Numero righe deve corrispondere al numero di punti
         SPLINE_assert(
-          static_cast<size_t>( m_npts ) == data.num_rows(),
+          static_cast<size_t>( npts ) == data.num_rows(),
           "{} number of points [{}] differs from ydata rows [{}]\n",
           where,
-          m_npts,
+          npts,
           data.num_rows() );
 
         // Estrazione delle colonne
-        for ( integer i = 0; i < m_nspl; ++i ) { data.get_column( static_cast<unsigned>( i ), Y[i] ); }
+        for ( integer i = 0; i < nspl; ++i ) { data.get_column( static_cast<unsigned>( i ), Y[i] ); }
       }
       break;
 
@@ -209,19 +209,19 @@ namespace Splines
 
         // Dimensione del vettore deve corrispondere al numero di spline
         SPLINE_assert(
-          static_cast<size_t>( m_nspl ) == data.size(),
+          static_cast<size_t>( nspl ) == data.size(),
           "{} field 'ydata' expected of size {} found of size {}\n",
           where,
-          m_nspl,
+          nspl,
           data.size() );
 
         string msg1 = where + " reading 'ydata' columns";
-        for ( integer spl = 0; spl < m_nspl; ++spl )
+        for ( integer spl = 0; spl < nspl; ++spl )
         {
           GenericContainer const & datai = data[spl];
 
           // Calcola numero atteso di righe (n-1 per CONSTANT, n altrimenti)
-          integer expected_npts = m_npts;
+          integer expected_npts = npts;
           if ( stype[spl] == SplineType1D::CONSTANT ) { --expected_npts; }
 
           datai.copyto_vec_real( Y[spl], msg1 );
@@ -248,10 +248,10 @@ namespace Splines
 
         // Dimensione mappa deve corrispondere al numero di spline
         SPLINE_assert(
-          data.size() == static_cast<size_t>( m_nspl ),
+          data.size() == static_cast<size_t>( nspl ),
           "{} field 'ydata' expected of size {} found of size {}\n",
           where,
-          m_nspl,
+          nspl,
           data.size() );
 
         string  msg1 = where + " reading 'ydata' columns";
@@ -266,7 +266,7 @@ namespace Splines
             headers.emplace_back( name );
             SPLINE_assert( !name.empty(), "{} spline name cannot be empty in ydata map\n", where );
 
-            integer expected_npts = m_npts;
+            integer expected_npts = npts;
             if ( stype[spl] == SplineType1D::CONSTANT ) { --expected_npts; }
 
             container.copyto_vec_real( Y[spl], msg1 );
@@ -285,7 +285,7 @@ namespace Splines
         }
         else
         {
-          for ( integer spl = 0; spl < m_nspl; ++spl )
+          for ( integer spl = 0; spl < nspl; ++spl )
           {
             string const & name = headers[spl];
             auto const     it   = data.find( name );
@@ -293,7 +293,7 @@ namespace Splines
             SPLINE_assert( !name.empty(), "{} header[{}] cannot be empty\n", where, spl );
             SPLINE_assert( it != data.end(), "{} column '{}' listed in 'headers' was not found in 'ydata'\n", where, name );
 
-            integer expected_npts = m_npts;
+            integer expected_npts = npts;
             if ( stype[spl] == SplineType1D::CONSTANT ) { --expected_npts; }
 
             it->second.copyto_vec_real( Y[spl], msg1 );
@@ -367,7 +367,7 @@ namespace Splines
         integer spl = it_pos->second;
 
         // Calcola numero atteso di punti
-        integer expected_npts = m_npts;
+        integer expected_npts = npts;
         if ( stype[spl] == SplineType1D::CONSTANT ) { --expected_npts; }
 
         container.copyto_vec_real( Yp[spl], msg1 );
@@ -385,6 +385,22 @@ namespace Splines
       }
     }
 
+    // Validate the 'boundary' block before build(): setup() must not leave a
+    // built-but-unconfigured set behind when the boundary data are malformed.
+    if ( gc.exists( "boundary" ) )
+    {
+      GenericContainer const & gc_boundary = gc( "boundary", where );
+      integer const            ne          = static_cast<integer>( gc_boundary.get_num_elements() );
+      SPLINE_assert(
+        ne == nspl,
+        "{} field 'boundary' expected a generic vector of size: {} but is of size: {}\n",
+        where,
+        nspl,
+        ne );
+      for ( integer ispl = 0; ispl < ne; ++ispl )
+        (void) gc_boundary( ispl, "SplineSet boundary data" ).get_map( where );
+    }
+
     // ===================================================================
     // FASE 8: Preparazione puntatori per chiamata a build()
     // ===================================================================
@@ -392,15 +408,15 @@ namespace Splines
     // Questa sezione prepara questi array dai vettori C++ moderni
 
     Utils::Malloc<void *> mem( where );
-    mem.allocate( 3 * m_nspl );
+    mem.allocate( 3 * nspl );
 
-    void ** pp__headers = mem( m_nspl );
-    void ** pp__Y       = mem( m_nspl );
-    void ** pp__Yp      = mem( m_nspl );
+    void ** pp__headers = mem( nspl );
+    void ** pp__Y       = mem( nspl );
+    void ** pp__Yp      = mem( nspl );
 
     // Conversione da vector<string>/vector<vector<real_type>> a puntatori C
     // ATTENZIONE: headers deve rimanere valido fino alla fine di build()
-    for ( integer spl = 0; spl < m_nspl; ++spl )
+    for ( integer spl = 0; spl < nspl; ++spl )
     {
       // Puntatore al nome della spline (const char*)
       // SICUREZZA: headers[spl] deve rimanere valido durante build()
@@ -419,8 +435,8 @@ namespace Splines
     // NOTA: I cast multipli sono necessari per l'interfaccia C-style di build()
     // ma sono sicuri perché i dati sorgente rimangono validi per tutta la chiamata
     this->build(
-      m_nspl,
-      m_npts,
+      nspl,
+      npts,
       reinterpret_cast<char const **>( const_cast<void const **>( pp__headers ) ),
       stype.data(),
       X.data(),
@@ -442,10 +458,10 @@ namespace Splines
       // Validazione: una configurazione boundary per ogni spline
       // FIXED: Ordine corretto dei parametri nel messaggio
       SPLINE_assert(
-        ne == m_nspl,
+        ne == nspl,
         "{} field 'boundary' expected a generic vector of size: {} but is of size: {}\n",
         where,
-        m_nspl,
+        nspl,
         ne );
 
       // Configurazione boundary per ogni spline
@@ -560,22 +576,26 @@ namespace Splines
     SPLINE_assert( X != nullptr, "{} X array is null\n", msg );
     SPLINE_assert( Y != nullptr, "{} Y array is null\n", msg );
 
-    m_nspl = nspl;
-    m_npts = npts;
-
-    // Allocazione memoria per le strutture principali
-    m_splines.resize( m_nspl );
-    m_is_monotone = m_mem_int.realloc( m_nspl );
-    m_header_to_position.clear();
-
     // ===================================================================
-    // FASE 1: Calcolo della memoria totale necessaria
+    // FASE 0/1: Validazione completa dell'input (nessuna modifica dello stato)
+    // e calcolo della memoria totale necessaria
     // ===================================================================
     integer mem = npts;  // Spazio base per X
 
+    std::set<string_view> seen_headers;
     for ( integer spl = 0; spl < nspl; ++spl )
     {
       SPLINE_assert( headers[spl] != nullptr, "{} headers[{}] array is null\n", msg, spl );
+      SPLINE_assert( headers[spl][0] != '\0', "{} headers[{}] cannot be empty\n", msg, spl );
+      SPLINE_assert( seen_headers.insert( headers[spl] ).second, "{} duplicated header '{}' (spline n.{})\n", msg, headers[spl], spl );
+      SPLINE_assert( Y[spl] != nullptr, "{} Y[{}] array is null\n", msg, spl );
+      if ( stype[spl] == SplineType1D::HERMITE )
+        SPLINE_assert(
+          Yp != nullptr && Yp[spl] != nullptr,
+          "{} At spline n.{} named {}\nexpect to find derivative values",
+          msg,
+          spl,
+          headers[spl] );
 
       switch ( stype[spl] )
       {
@@ -617,274 +637,308 @@ namespace Splines
     // ===================================================================
     // FASE 2: Allocazione memoria
     // ===================================================================
-    m_mem.reallocate( mem + 2 * nspl );
-    m_mem_p.reallocate( 3 * nspl );  // Per Y, Yp, Ypp pointers
-
-    // Assegnazione dei puntatori alle sezioni di memoria
-    m_Y    = m_mem_p( m_nspl );
-    m_Yp   = m_mem_p( m_nspl );
-    m_Ypp  = m_mem_p( m_nspl );
-    m_X    = m_mem( m_npts );
-    m_Ymin = m_mem( m_nspl );
-    m_Ymax = m_mem( m_nspl );
-
-    // Copia dei nodi X (condivisi da tutte le spline)
-    if ( npts > 0 ) std::memcpy( m_X, X, npts * sizeof( *m_X ) );
-
-    // ===================================================================
-    // FASE 3: Costruzione delle singole spline
-    // ===================================================================
-    for ( integer spl = 0; spl < nspl; ++spl )
+    // From here on the state is modified: any failure leaves the set empty
+    // (and therefore consistent) instead of half built.
+    try
     {
-      SPLINE_assert( Y[spl] != nullptr, "{} Y[{}] array is null\n", msg, spl );
+      // spline objects reference the buffers below: drop them before the buffers are reallocated
+      m_splines.clear();
+      m_header_to_position.clear();
+      m_nspl = nspl;
+      m_npts = npts;
+      m_splines.resize( m_nspl );
+      m_is_monotone = m_mem_int.realloc( m_nspl );
 
-      // Riferimenti ai puntatori per questa spline
-      real_type *& pY   = m_Y[spl];
-      real_type *& pYp  = m_Yp[spl];
-      real_type *& pYpp = m_Ypp[spl];
+      m_mem.reallocate( mem + 2 * nspl );
+      m_mem_p.reallocate( 3 * nspl );  // Per Y, Yp, Ypp pointers
 
-      // Allocazione e copia dei valori Y
-      pY = m_mem( m_npts );
-      integer y_npts = npts;
-      if ( stype[spl] == SplineType1D::CONSTANT ) --y_npts;
-      if ( y_npts > 0 ) std::memcpy( pY, Y[spl], y_npts * sizeof( *pY ) );
-      if ( stype[spl] == SplineType1D::CONSTANT ) pY[npts - 1] = pY[y_npts - 1];
+      // Assegnazione dei puntatori alle sezioni di memoria
+      m_Y    = m_mem_p( m_nspl );
+      m_Yp   = m_mem_p( m_nspl );
+      m_Ypp  = m_mem_p( m_nspl );
+      m_X    = m_mem( m_npts );
+      m_Ymin = m_mem( m_nspl );
+      m_Ymax = m_mem( m_nspl );
 
-      // ---------------------------------------------------------------
-      // Calcolo min/max per questa spline
-      // ---------------------------------------------------------------
-      // NOTA: Per CONSTANT si esclude l'ultimo punto (comportamento corretto?)
-      if ( stype[spl] == SplineType1D::CONSTANT )
+      // Copia dei nodi X (condivisi da tutte le spline)
+      if ( npts > 0 ) std::memcpy( m_X, X, npts * sizeof( *m_X ) );
+
+      // ===================================================================
+      // FASE 3: Costruzione delle singole spline
+      // ===================================================================
+      for ( integer spl = 0; spl < nspl; ++spl )
       {
-        m_Ymin[spl] = *std::min_element( pY, pY + npts - 1 );
-        m_Ymax[spl] = *std::max_element( pY, pY + npts - 1 );
-      }
-      else
-      {
-        m_Ymin[spl] = *std::min_element( pY, pY + npts );
-        m_Ymax[spl] = *std::max_element( pY, pY + npts );
-      }
+        SPLINE_assert( Y[spl] != nullptr, "{} Y[{}] array is null\n", msg, spl );
 
-      // Inizializzazione puntatori derivate
-      pYpp = pYp = nullptr;
+        // Riferimenti ai puntatori per questa spline
+        real_type *& pY   = m_Y[spl];
+        real_type *& pYp  = m_Yp[spl];
+        real_type *& pYpp = m_Ypp[spl];
 
-      // ---------------------------------------------------------------
-      // Allocazione memoria per derivate se necessario
-      // ---------------------------------------------------------------
-      switch ( stype[spl] )
-      {
-        case SplineType1D::QUINTIC_CUBIC:
-        case SplineType1D::QUINTIC_AKIMA:
-        case SplineType1D::QUINTIC_VANLEER:
-        case SplineType1D::QUINTIC_PCHIP:
-          pYpp = m_mem( m_npts );  // Alloca seconda derivata
-          [[fallthrough]];
+        // Allocazione e copia dei valori Y
+        pY = m_mem( m_npts );
+        integer y_npts = npts;
+        if ( stype[spl] == SplineType1D::CONSTANT ) --y_npts;
+        if ( y_npts > 0 ) std::memcpy( pY, Y[spl], y_npts * sizeof( *pY ) );
+        if ( stype[spl] == SplineType1D::CONSTANT ) pY[npts - 1] = pY[y_npts - 1];
 
-        case SplineType1D::CUBIC:
-        case SplineType1D::AKIMA:
-        case SplineType1D::VANLEER:
-        case SplineType1D::PCHIP:
-        case SplineType1D::HERMITE:
-          pYp = m_mem( m_npts );  // Alloca prima derivata
+        // ---------------------------------------------------------------
+        // Calcolo min/max per questa spline
+        // ---------------------------------------------------------------
+        // NOTA: Per CONSTANT si esclude l'ultimo punto (comportamento corretto?)
+        if ( stype[spl] == SplineType1D::CONSTANT )
+        {
+          m_Ymin[spl] = *std::min_element( pY, pY + npts - 1 );
+          m_Ymax[spl] = *std::max_element( pY, pY + npts - 1 );
+        }
+        else
+        {
+          m_Ymin[spl] = *std::min_element( pY, pY + npts );
+          m_Ymax[spl] = *std::max_element( pY, pY + npts );
+        }
 
-          // Per HERMITE le derivate devono essere fornite dall'utente
-          if ( stype[spl] == SplineType1D::HERMITE )
+        // Inizializzazione puntatori derivate
+        pYpp = pYp = nullptr;
+
+        // ---------------------------------------------------------------
+        // Allocazione memoria per derivate se necessario
+        // ---------------------------------------------------------------
+        switch ( stype[spl] )
+        {
+          case SplineType1D::QUINTIC_CUBIC:
+          case SplineType1D::QUINTIC_AKIMA:
+          case SplineType1D::QUINTIC_VANLEER:
+          case SplineType1D::QUINTIC_PCHIP:
+            pYpp = m_mem( m_npts );  // Alloca seconda derivata
+            [[fallthrough]];
+
+          case SplineType1D::CUBIC:
+          case SplineType1D::AKIMA:
+          case SplineType1D::VANLEER:
+          case SplineType1D::PCHIP:
+          case SplineType1D::HERMITE:
+            pYp = m_mem( m_npts );  // Alloca prima derivata
+
+            // Per HERMITE le derivate devono essere fornite dall'utente
+            if ( stype[spl] == SplineType1D::HERMITE )
+            {
+              SPLINE_assert(
+                Yp != nullptr && Yp[spl] != nullptr,
+                "{} At spline n.{} named {}\n"
+                "expect to find derivative values",
+                msg,
+                spl,
+                headers[spl] );
+              if ( npts > 0 ) std::memcpy( pYp, Yp[spl], npts * sizeof( *pYp ) );
+            }
+            [[fallthrough]];
+
+          case SplineType1D::CONSTANT:
+          case SplineType1D::LINEAR:
+          case SplineType1D::SPLINE_SET:
+          case SplineType1D::SPLINE_VEC: break;
+        }
+
+        // ---------------------------------------------------------------
+        // Creazione e costruzione della spline specifica
+        // ---------------------------------------------------------------
+        string_view               h = headers[spl];
+        std::unique_ptr<Spline> & s = m_splines[spl];
+
+        m_is_monotone[spl] = -1;  // Valore di default (sconosciuto)
+
+        // MIGLIORAMENTO: Questo switch è molto ripetitivo
+        // Potrebbe essere refactorizzato con template o funzioni helper
+        switch ( stype[spl] )
+        {
+          case SplineType1D::CONSTANT:
           {
-            SPLINE_assert(
-              Yp != nullptr && Yp[spl] != nullptr,
+            auto S = std::make_unique<ConstantSpline>( h );
+            S->reserve_external( m_npts, m_X, pY );
+            S->m_npts = m_npts;
+            S->build();
+            s = std::move( S );
+          }
+          break;
+
+          case SplineType1D::LINEAR:
+          {
+            auto S = std::make_unique<LinearSpline>( h );
+            S->reserve_external( m_npts, m_X, pY );
+            S->m_npts = m_npts;
+            S->build();
+
+            // Check manuale monotonia per spline lineari
+            // NOTA: Potrebbe essere spostato in LinearSpline::is_monotone()
+            integer flag = 1;  // 1 = strettamente monotona crescente
+            for ( integer j = 1; j < m_npts; ++j )
+            {
+              if ( pY[j - 1] > pY[j] )
+              {
+                flag = -1;  // Non monotona
+                break;
+              }
+              // MIGLIORAMENTO: La condizione è complicata, meglio separare
+              if ( Utils::is_zero( pY[j - 1] - pY[j] ) && m_X[j - 1] < m_X[j] )
+                flag = 0;  // Monotona non stretta (plateau)
+            }
+            m_is_monotone[spl] = flag;
+            s                  = std::move( S );
+          }
+          break;
+
+          // NOTA: Tutti i casi seguenti sono quasi identici
+          // Solo il tipo di spline cambia
+          case SplineType1D::CUBIC:
+          {
+            auto S = std::make_unique<CubicSpline>( h );
+            S->reserve_external( m_npts, m_X, pY, pYp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::AKIMA:
+          {
+            auto S = std::make_unique<AkimaSpline>( h );
+            S->reserve_external( m_npts, m_X, pY, pYp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::VANLEER:
+          {
+            auto S = std::make_unique<VanLeerSpline>( h );
+            S->reserve_external( m_npts, m_X, pY, pYp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::PCHIP:
+          {
+            auto S = std::make_unique<PchipSpline>( h );
+            S->reserve_external( m_npts, m_X, pY, pYp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::HERMITE:
+          {
+            auto S = std::make_unique<HermiteSpline>( h );
+            S->reserve_external( m_npts, m_X, pY, pYp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          // Casi quintic con seconda derivata
+          case SplineType1D::QUINTIC_CUBIC:
+          {
+            auto S = std::make_unique<QuinticSpline>( Spline_sub_type::CUBIC, h );
+            S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::QUINTIC_AKIMA:
+          {
+            auto S = std::make_unique<QuinticSpline>( Spline_sub_type::AKIMA, h );
+            S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::QUINTIC_VANLEER:
+          {
+            auto S = std::make_unique<QuinticSpline>( Spline_sub_type::VANLEER, h );
+            S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::QUINTIC_PCHIP:
+          {
+            auto S = std::make_unique<QuinticSpline>( Spline_sub_type::PCHIP, h );
+            S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
+            S->m_npts = m_npts;
+            S->build();
+            m_is_monotone[spl] = S->monotonicity();
+            s                  = std::move( S );
+          }
+          break;
+
+          case SplineType1D::SPLINE_SET:
+          case SplineType1D::SPLINE_VEC:
+            SPLINE_error(
               "{} At spline n.{} named {}\n"
-              "expect to find derivative values",
+              "{} not allowed as spline type\n"
+              "in SplineSet::build for {}-th spline\n",
               msg,
               spl,
-              headers[spl] );
-            if ( npts > 0 ) std::memcpy( pYp, Yp[spl], npts * sizeof( *pYp ) );
-          }
-          [[fallthrough]];
+              headers[spl],
+              to_string( stype[spl] ),
+              spl );
+        }
 
-        case SplineType1D::CONSTANT:
-        case SplineType1D::LINEAR:
-        case SplineType1D::SPLINE_SET:
-        case SplineType1D::SPLINE_VEC: break;
+        // ---------------------------------------------------------------
+        // Registrazione del mapping nome -> indice
+        // ---------------------------------------------------------------
+        // headers are validated to be unique before any state is modified
+        m_header_to_position.emplace( string( s->name() ), static_cast<integer>( spl ) );
       }
 
-      // ---------------------------------------------------------------
-      // Creazione e costruzione della spline specifica
-      // ---------------------------------------------------------------
-      string_view               h = headers[spl];
-      std::unique_ptr<Spline> & s = m_splines[spl];
-
-      m_is_monotone[spl] = -1;  // Valore di default (sconosciuto)
-
-      // MIGLIORAMENTO: Questo switch è molto ripetitivo
-      // Potrebbe essere refactorizzato con template o funzioni helper
-      switch ( stype[spl] )
-      {
-        case SplineType1D::CONSTANT:
-        {
-          auto S = std::make_unique<ConstantSpline>( h );
-          S->reserve_external( m_npts, m_X, pY );
-          S->m_npts = m_npts;
-          S->build();
-          s = std::move( S );
-        }
-        break;
-
-        case SplineType1D::LINEAR:
-        {
-          auto S = std::make_unique<LinearSpline>( h );
-          S->reserve_external( m_npts, m_X, pY );
-          S->m_npts = m_npts;
-          S->build();
-
-          // Check manuale monotonia per spline lineari
-          // NOTA: Potrebbe essere spostato in LinearSpline::is_monotone()
-          integer flag = 1;  // 1 = strettamente monotona crescente
-          for ( integer j = 1; j < m_npts; ++j )
-          {
-            if ( pY[j - 1] > pY[j] )
-            {
-              flag = -1;  // Non monotona
-              break;
-            }
-            // MIGLIORAMENTO: La condizione è complicata, meglio separare
-            if ( Utils::is_zero( pY[j - 1] - pY[j] ) && m_X[j - 1] < m_X[j] )
-              flag = 0;  // Monotona non stretta (plateau)
-          }
-          m_is_monotone[spl] = flag;
-          s                  = std::move( S );
-        }
-        break;
-
-        // NOTA: Tutti i casi seguenti sono quasi identici
-        // Solo il tipo di spline cambia
-        case SplineType1D::CUBIC:
-        {
-          auto S = std::make_unique<CubicSpline>( h );
-          S->reserve_external( m_npts, m_X, pY, pYp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::AKIMA:
-        {
-          auto S = std::make_unique<AkimaSpline>( h );
-          S->reserve_external( m_npts, m_X, pY, pYp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::VANLEER:
-        {
-          auto S = std::make_unique<VanLeerSpline>( h );
-          S->reserve_external( m_npts, m_X, pY, pYp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::PCHIP:
-        {
-          auto S = std::make_unique<PchipSpline>( h );
-          S->reserve_external( m_npts, m_X, pY, pYp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::HERMITE:
-        {
-          auto S = std::make_unique<HermiteSpline>( h );
-          S->reserve_external( m_npts, m_X, pY, pYp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        // Casi quintic con seconda derivata
-        case SplineType1D::QUINTIC_CUBIC:
-        {
-          auto S = std::make_unique<QuinticSpline>( Spline_sub_type::CUBIC, h );
-          S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::QUINTIC_AKIMA:
-        {
-          auto S = std::make_unique<QuinticSpline>( Spline_sub_type::AKIMA, h );
-          S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::QUINTIC_VANLEER:
-        {
-          auto S = std::make_unique<QuinticSpline>( Spline_sub_type::VANLEER, h );
-          S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::QUINTIC_PCHIP:
-        {
-          auto S = std::make_unique<QuinticSpline>( Spline_sub_type::PCHIP, h );
-          S->reserve_external( m_npts, m_X, pY, pYp, pYpp );
-          S->m_npts = m_npts;
-          S->build();
-          m_is_monotone[spl] = S->is_monotone();
-          s                  = std::move( S );
-        }
-        break;
-
-        case SplineType1D::SPLINE_SET:
-        case SplineType1D::SPLINE_VEC:
-          SPLINE_error(
-            "{} At spline n.{} named {}\n"
-            "{} not allowed as spline type\n"
-            "in SplineSet::build for {}-th spline\n",
-            msg,
-            spl,
-            headers[spl],
-            to_string( stype[spl] ),
-            spl );
-      }
-
-      // ---------------------------------------------------------------
-      // Registrazione del mapping nome -> indice
-      // ---------------------------------------------------------------
-      // ERRORE POTENZIALE: .data() potrebbe non essere sicuro
-      // MIGLIORAMENTO: Usare s->name() direttamente se possibile
-      // ATTENZIONE: Possibile duplicazione di nomi non gestita
-      m_header_to_position.insert( { s->name().data(), static_cast<integer>( spl ) } );
+      // ===================================================================
+      // FASE 4: Verifica finale allocazione memoria
+      // ===================================================================
+      // Controllo che tutta la memoria allocata sia stata effettivamente usata
+      m_mem.must_be_empty( "SplineSet::build, baseValue" );
+      m_mem_p.must_be_empty( "SplineSet::build, basePointer" );
     }
+    catch ( ... )
+    {
+      reset_empty();
+      throw;
+    }
+  }
 
-    // ===================================================================
-    // FASE 4: Verifica finale allocazione memoria
-    // ===================================================================
-    // Controllo che tutta la memoria allocata sia stata effettivamente usata
-    m_mem.must_be_empty( "SplineSet::build, baseValue" );
-    m_mem_p.must_be_empty( "SplineSet::build, basePointer" );
+  void SplineSet::reset_empty() noexcept
+  {
+    m_splines.clear();
+    m_header_to_position.clear();
+    m_nspl        = 0;
+    m_npts        = 0;
+    m_X           = nullptr;
+    m_Y           = nullptr;
+    m_Yp          = nullptr;
+    m_Ypp         = nullptr;
+    m_Ymin        = nullptr;
+    m_Ymax        = nullptr;
+    m_is_monotone = nullptr;
+    m_mem.free();
+    m_mem_p.free();
+    m_mem_int.free();
   }
 
   void SplineSet::eval( real_type const x, GenericContainer & gc ) const
@@ -1122,10 +1176,9 @@ namespace Splines
     real_type       vals[],
     integer const   incy ) const
   {
-    Spline const *  S  = intersect( spl, zeta, x );
-    real_type const ds = S->D( x );
-    size_t          ii = 0;
-    for ( integer i = 0; i < m_nspl; ++i, ii += incy ) vals[ii] = m_splines[i]->D( x ) / ds;
+    auto const chain = eval2_chain( spl, zeta, x, 1 );
+    size_t     ii    = 0;
+    for ( integer i = 0; i < m_nspl; ++i, ii += incy ) vals[ii] = chain.D( m_splines[i].get(), x );
   }
 
   void SplineSet::eval2_DD(
@@ -1135,16 +1188,9 @@ namespace Splines
     real_type       vals[],
     integer const   incy ) const
   {
-    Spline const *  S   = intersect( spl, zeta, x );
-    real_type const dt  = 1 / S->D( x );
-    real_type const dt2 = dt * dt;
-    real_type const ddt = -S->DD( x ) * ( dt * dt2 );
-    size_t          ii  = 0;
-    for ( integer i = 0; i < m_nspl; ++i, ii += incy )
-    {
-      auto & Si = m_splines[i];
-      vals[ii]  = Si->DD( x ) * dt2 + Si->D( x ) * ddt;
-    }
+    auto const chain = eval2_chain( spl, zeta, x, 2 );
+    size_t     ii    = 0;
+    for ( integer i = 0; i < m_nspl; ++i, ii += incy ) vals[ii] = chain.DD( m_splines[i].get(), x );
   }
 
   void SplineSet::eval2_DDD(
@@ -1154,17 +1200,9 @@ namespace Splines
     real_type       vals[],
     integer const   incy ) const
   {
-    Spline const *  S    = intersect( spl, zeta, x );
-    real_type const dt   = 1 / S->D( x );
-    real_type const dt3  = dt * dt * dt;
-    real_type const ddt  = -S->DD( x ) * dt3;
-    real_type const dddt = 3 * ( ddt * ddt ) / dt - S->DDD( x ) * ( dt * dt3 );
-    size_t          ii   = 0;
-    for ( integer i = 0; i < m_nspl; ++i, ii += incy )
-    {
-      auto & Si = m_splines[i];
-      vals[ii]  = Si->DDD( x ) * dt3 + 3 * Si->DD( x ) * dt * ddt + Si->D( x ) * dddt;
-    }
+    auto const chain = eval2_chain( spl, zeta, x, 3 );
+    size_t     ii    = 0;
+    for ( integer i = 0; i < m_nspl; ++i, ii += incy ) vals[ii] = chain.DDD( m_splines[i].get(), x );
   }
 
 }  // namespace Splines

@@ -40,7 +40,7 @@ namespace Splines
   //!
   //! Compute nodes for the spline using uniform distribution
   //!
-  //! Uniform parameterization: t_k = (k-1)/(n-1)
+  //! Uniform parameterization: t_k = k/(n-1), k = 0..n-1
   //! Reference: de Boor, C. (1978). A Practical Guide to Splines. Springer-Verlag.
   //!
   //! \param[in]  dim     dimension of the points
@@ -56,9 +56,10 @@ namespace Splines
     integer /* ld_pnts */,
     real_type t[] )
   {
+    SPLINE_assert( npts >= 2, "Splines::uniform: npts={} must be >= 2\n", npts );
     t[0]        = 0;
     t[npts - 1] = 1;
-    for ( integer k = 1; k < npts - 1; ++k ) t[k] = static_cast<real_type>( k ) / static_cast<real_type>( npts );
+    for ( integer k = 1; k < npts - 1; ++k ) t[k] = static_cast<real_type>( k ) / static_cast<real_type>( npts - 1 );
   }
 
   //!
@@ -73,6 +74,9 @@ namespace Splines
   //! \param[in]  pnts    matrix whose columns are the points
   //! \param[in]  ld_pnts leading dimension of the matrix (fortran storage)
   //! \param[out] t       vector of the computed nodes
+  //!
+  //! If all the points coincide (zero total length) every parametrization below
+  //! falls back to the uniform one, `t_k = k/(npts-1)`, instead of producing NaN.
   //!
   void chordal( integer const dim, integer const npts, real_type const pnts[], integer const ld_pnts, real_type t[] );
 

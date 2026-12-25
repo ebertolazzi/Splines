@@ -705,6 +705,36 @@ namespace Splines
 namespace Splines
 {
 
+  //!
+  //! Chain rule for a scalar function f evaluated at a first order dual number.
+  //! `f0`, `f1` are f(a) and f'(a) at a = x.val.
+  //!
+  [[nodiscard]] inline autodiff::dual1st chain_dual( autodiff::dual1st const & x, real_type const f0, real_type const f1 )
+  {
+    autodiff::dual1st r;
+    r.val  = f0;
+    r.grad = f1 * x.grad;
+    return r;
+  }
+
+  //!
+  //! Chain rule for a scalar function f evaluated at a second order dual number.
+  //! `f0`, `f1`, `f2` are f(a), f'(a), f''(a) at a = x.val.val.
+  //! With x = ( (a, b), (c, d) ) the result is
+  //! ( ( f, f' b ), ( f' c, f'' b c + f' d ) ): the two seeds b and c are kept
+  //! distinct, so mixed second derivatives (Hessians) are correct.
+  //!
+  [[nodiscard]] inline autodiff::dual2nd
+  chain_dual( autodiff::dual2nd const & x, real_type const f0, real_type const f1, real_type const f2 )
+  {
+    autodiff::dual2nd r;
+    r.val.val   = f0;
+    r.val.grad  = f1 * x.val.grad;
+    r.grad.val  = f1 * x.grad.val;
+    r.grad.grad = f2 * x.val.grad * x.grad.val + f1 * x.grad.grad;
+    return r;
+  }
+
   /*\
    |   ____        _ _
    |  / ___| _ __ | (_)_ __   ___
@@ -1098,17 +1128,22 @@ namespace Splines
     //!
     //! change X-origin of the spline
     //!
-    void set_origin( real_type const x0 ) const
+    void set_origin( real_type const x0 )
     {
+      SPLINE_assert( m_npts > 0, "Spline[{}]::set_origin: empty spline", m_name );
       real_type const Tx = x0 - m_X[0];
       real_type *     ix = m_X;
       while ( ix < m_X + m_npts ) *ix++ += Tx;
+      m_search.must_reset();
     }
 
     //!
-    //! change X-range of the spline
+    //! Change X-range of the spline: with `S = (xmax-xmin)/(x_max()-x_min())`
+    //! the new nodes are `xmin + S*(X-X[0])`, the spline satisfies
+    //! `s_new(xmin+S*(x-X[0])) = s_old(x)` (stored derivatives are rescaled
+    //! by the derived classes).
     //!
-    void set_range( real_type xmin, real_type xmax );
+    virtual void set_range( real_type xmin, real_type xmax );
 
     ///@}
 

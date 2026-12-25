@@ -34,9 +34,13 @@ namespace Splines
   /**
    * @brief Check if a cubic spline is monotone
    *
-   * This function verifies monotonicity of a cubic Hermite spline using the
-   * Fritsch-Carlson conditions. It checks both the input data and the resulting
-   * spline interpolant.
+   * This function verifies monotonicity of a cubic Hermite spline. On each interval
+   * the derivative is a quadratic polynomial; the spline is monotone iff its minimum
+   * on the interval is non-negative (this is the exact Fritsch-Carlson region, tested
+   * without dividing by the interval slope, so flat intervals are handled). Both the
+   * input data and the resulting spline interpolant are checked.
+   * Only non-decreasing data are considered monotone: non-increasing data
+   * (Y[i] < Y[i-1]) are reported as -2.
    *
    * @param[in] X     Array of x-coordinates (assumed monotonically increasing)
    * @param[in] Y     Array of y-coordinates
@@ -46,7 +50,8 @@ namespace Splines
    * @return Monotonicity status:
    *         - -2: Non-monotone data (Y values are not monotone)
    *         - -1: Non-monotone spline (violations of Fritsch-Carlson conditions)
-   *         -  0: Monotone but not strictly (some flat regions exist)
+   *         -  0: Monotone but not strictly (flat data interval, or derivative vanishing
+   *               at an interior node or inside an interval)
    *         -  1: Strictly monotone (increasing throughout)
    *
    * @note Based on Fritsch & Carlson (1980), "Monotone Piecewise Cubic Interpolation"
@@ -63,9 +68,11 @@ namespace Splines
   /**
    * @brief Check if a quintic spline is monotone
    *
-   * This function verifies monotonicity of a quintic Hermite spline by checking
-   * extended Fritsch-Carlson-type conditions that account for both first and
-   * second derivatives.
+   * This function verifies monotonicity of a quintic Hermite spline. On each interval
+   * the derivative is a quartic polynomial, determined by the end values of Yp, Ypp and
+   * by the data increment; the spline is monotone iff this quartic is non-negative on
+   * the interval, which is checked exactly at the end points and at the real roots of
+   * its (cubic) derivative. Non-increasing data (Y[i] < Y[i-1]) are reported as -2.
    *
    * @param[in] X     Array of x-coordinates (assumed monotonically increasing)
    * @param[in] Y     Array of y-coordinates
@@ -76,7 +83,8 @@ namespace Splines
    * @return Monotonicity status:
    *         - -2: Non-monotone data (Y values are not monotone)
    *         - -1: Non-monotone spline (derivative becomes negative in some interval)
-   *         -  0: Monotone but not strictly (some flat regions exist)
+   *         -  0: Monotone but not strictly (flat data interval, or derivative vanishing
+   *               at an interior node or inside an interval)
    *         -  1: Strictly monotone (increasing throughout)
    *
    * @note Based on shape-preserving quintic Hermite interpolation theory.

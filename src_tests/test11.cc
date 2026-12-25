@@ -24,7 +24,12 @@
 
 using Utils::m_pi;
 
+#include <algorithm>
+#include <cmath>
+#include <functional>
+#include <limits>
 #include <random>
+#include <vector>
 
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wunused-parameter"
@@ -44,6 +49,346 @@ namespace SplinesTest
   using autodiff::dual1st;
   using autodiff::dual2nd;
 
+// ============================================================================
+// Checks (pass/fail bookkeeping, same pattern as test03.cc / test07.cc)
+// ============================================================================
+
+static int fails  = 0;
+static int checks = 0;
+
+static void check( bool ok, string const & what )
+{
+  ++checks;
+  fmt::print( "{} {}\n", ok ? "ok  " : "FAIL", what );
+  if ( !ok ) ++fails;
+}
+
+static real_type ipow( real_type dx, int k )
+{
+  real_type r = 1;
+  for ( int i = 0; i < k; ++i ) r *= dx;
+  return r;
+}
+
+// ============================================================================
+// 2D checks (surfaces): common to every 2D test of this file
+// ============================================================================
+
+struct Worst2
+{
+  real_type ratio = 0;
+  real_type wx    = 0;
+  real_type wy    = 0;
+  void update( real_type err, real_type tol, real_type x, real_type y )
+  {
+    // a NaN error must fail
+    real_type const r = std::isnan( err ) ? std::numeric_limits<real_type>::infinity() : err / tol;
+    if ( r > ratio )
+    {
+      ratio = r;
+      wx    = x;
+      wy    = y;
+    }
+  }
+};
+
+static void check_ratio2( Worst2 const & w, string const & what )
+{
+  bool const   ok  = w.ratio <= 1;
+  string const msg = fmt::format( "{} (max error/tolerance = {:.2e})", what, w.ratio );
+  check( ok, msg );
+  if ( !ok ) fmt::print( "     worst error/tolerance = {:.3e} near (x,y) = ({:.12g},{:.12g})\n", w.ratio, w.wx, w.wy );
+}
+
+// d^(a+b)/dx^a dy^b of a surface, (a,b) in { (0,0), (1,0), (0,1), (2,0), (1,1), (0,2) }
+template <typename Surf> static real_type dab( Surf const & sp, int a, int b, real_type x, real_type y )
+{
+  if ( a == 0 && b == 0 ) return sp.eval( x, y );
+  if ( a == 1 && b == 0 ) return sp.Dx( x, y );
+  if ( a == 0 && b == 1 ) return sp.Dy( x, y );
+  if ( a == 2 && b == 0 ) return sp.Dxx( x, y );
+  if ( a == 1 && b == 1 ) return sp.Dxy( x, y );
+  return sp.Dyy( x, y );
+}
+
+// 5-point central difference, along x (dir = 0) or y (dir = 1), of the derivative (a,b)
+template <typename Surf>
+static real_type fd5( Surf const & sp, int a, int b, int dir, real_type x, real_type y, real_type h )
+{
+  auto f = [&]( real_type t ) { return dir == 0 ? dab( sp, a, b, x + t, y ) : dab( sp, a, b, x, y + t ); };
+  return ( -f( 2 * h ) + 8 * f( h ) - 8 * f( -h ) + f( -2 * h ) ) / ( 12 * h );
+}
+
+// Checks of a bivariate spline.
+//  zdata(i,j) : the data the surface was built from (independent copy of the input)
+//  cont       : class of continuity across the grid lines guaranteed by the construction
+//               (0 bilinear: value; 1 bicubic Hermite: value, Dx, Dy, Dxy; 2 biquintic Hermite: also Dxx, Dyy)
+//  - interpolation of the data at the nodes
+//  - Dx, Dy, Dxx, Dxy, Dyy against 5-point finite differences taken strictly inside ONE cell (h = cell/200)
+//  - D(x,y,d) and DD(x,y,dd) agree with the single derivative methods
+//  - the derivatives of eval( dual ) (autodiff) agree with Dx, Dy, Dxx, Dxy, Dyy
+//  - continuity across the interior grid lines up to the guaranteed class
+//  stride > 1 only visits every stride-th cell / grid line of the finite difference, D/DD, autodiff and continuity
+//  checks (the interpolation check always visits every node)
+template <typename Surf>
+static void surface_checks(
+  Surf const &                                           sp,
+  string const &                                         nm,
+  int const                                              cont,
+  std::function<real_type( integer, integer )> const &   zdata,
+  integer const                                          stride = 1 )
+{
+  integer const nx = sp.num_point_x();
+  integer const ny = sp.num_point_y();
+
+  real_type zmin = zdata( 0, 0 ), zmax = zdata( 0, 0 ), zabs = 0;
+  for ( integer i = 0; i < nx; ++i )
+    for ( integer j = 0; j < ny; ++j )
+    {
+      zmin = std::min( zmin, zdata( i, j ) );
+      zmax = std::max( zmax, zdata( i, j ) );
+      zabs = std::max( zabs, std::abs( zdata( i, j ) ) );
+    }
+  real_type const zr = zmax - zmin;  // scale of the variation of the data
+
+  {
+    Worst2 w;
+    for ( integer i = 0; i < nx; ++i )
+      for ( integer j = 0; j < ny; ++j )
+        w.update( std::abs( sp.eval( sp.x_node( i ), sp.y_node( j ) ) - zdata( i, j ) ), 1e-12 * zabs, sp.x_node( i ), sp.y_node( j ) );
+    check_ratio2( w, nm + ": interpolates the nodes" );
+  }
+
+  static int const orders[5][2] = { { 1, 0 }, { 0, 1 }, { 2, 0 }, { 1, 1 }, { 0, 2 } };
+  static char const * const names[5] = { "Dx", "Dy", "Dxx", "Dxy", "Dyy" };
+
+  // finite differences inside one cell
+  for ( int q = 0; q < 5; ++q )
+  {
+    int const a = orders[q][0], b = orders[q][1];
+    Worst2    w;
+    for ( integer i = 0; i + 1 < nx; i += stride )
+      for ( integer j = 0; j + 1 < ny; j += stride )
+      {
+        real_type const dx = sp.x_node( i + 1 ) - sp.x_node( i );
+        real_type const dy = sp.y_node( j + 1 ) - sp.y_node( j );
+        if ( dx <= 0 || dy <= 0 ) continue;
+        real_type const tol = 1e-6 * zr / ( ipow( dx, a ) * ipow( dy, b ) );
+        for ( real_type fx : { 0.3, 0.7 } )
+          for ( real_type fy : { 0.3, 0.7 } )
+          {
+            real_type const x = sp.x_node( i ) + fx * dx;
+            real_type const y = sp.y_node( j ) + fy * dy;
+            real_type const v = dab( sp, a, b, x, y );
+            if ( a + b == 1 )
+              w.update( std::abs( v - fd5( sp, 0, 0, a == 1 ? 0 : 1, x, y, ( a == 1 ? dx : dy ) / 200 ) ), tol, x, y );
+            else if ( a == 2 )
+              w.update( std::abs( v - fd5( sp, 1, 0, 0, x, y, dx / 200 ) ), tol, x, y );
+            else if ( b == 2 )
+              w.update( std::abs( v - fd5( sp, 0, 1, 1, x, y, dy / 200 ) ), tol, x, y );
+            else
+            {
+              w.update( std::abs( v - fd5( sp, 1, 0, 1, x, y, dy / 200 ) ), tol, x, y );
+              w.update( std::abs( v - fd5( sp, 0, 1, 0, x, y, dx / 200 ) ), tol, x, y );
+            }
+          }
+      }
+    check_ratio2( w, nm + ": " + names[q] + " vs finite differences" );
+  }
+
+  // D(x,y,d), DD(x,y,dd) against single derivatives and autodiff
+  {
+    Worst2 wd, wa;
+    for ( integer i = 0; i + 1 < nx; i += stride )
+      for ( integer j = 0; j + 1 < ny; j += stride )
+      {
+        real_type const dx = sp.x_node( i + 1 ) - sp.x_node( i );
+        real_type const dy = sp.y_node( j + 1 ) - sp.y_node( j );
+        if ( dx <= 0 || dy <= 0 ) continue;
+        real_type const x = sp.x_node( i ) + 0.37 * dx;
+        real_type const y = sp.y_node( j ) + 0.61 * dy;
+        real_type       d[3], dd[6];
+        sp.D( x, y, d );
+        sp.DD( x, y, dd );
+        real_type const ex[6] = { sp.eval( x, y ), sp.Dx( x, y ), sp.Dy( x, y ), sp.Dxx( x, y ), sp.Dxy( x, y ), sp.Dyy( x, y ) };
+        real_type const sc[6] = { zabs,
+                                  zr / dx,
+                                  zr / dy,
+                                  zr / ( dx * dx ),
+                                  zr / ( dx * dy ),
+                                  zr / ( dy * dy ) };
+        for ( int q = 0; q < 3; ++q ) wd.update( std::abs( d[q] - ex[q] ), 1e-12 * sc[q], x, y );
+        for ( int q = 0; q < 6; ++q ) wd.update( std::abs( dd[q] - ex[q] ), 1e-12 * sc[q], x, y );
+
+        // autodiff: first derivatives with one seed, second derivatives with the two nested seeds
+        {
+          autodiff::dual1st xd = x, yd = y;
+          xd.grad = 1;
+          yd.grad = 0;
+          autodiff::dual1st const vx = sp.eval( xd, yd );
+          xd.grad                    = 0;
+          yd.grad                    = 1;
+          autodiff::dual1st const vy = sp.eval( xd, yd );
+          wa.update( std::abs( vx.val - ex[0] ), 1e-12 * sc[0], x, y );
+          wa.update( std::abs( vx.grad - ex[1] ), 1e-10 * sc[1], x, y );
+          wa.update( std::abs( vy.grad - ex[2] ), 1e-10 * sc[2], x, y );
+        }
+        {
+          autodiff::dual2nd xx, yy;
+          xx.val.val = x;  xx.val.grad = 1;  xx.grad.val = 1;  xx.grad.grad = 0;
+          yy.val.val = y;  yy.val.grad = 0;  yy.grad.val = 0;  yy.grad.grad = 0;
+          autodiff::dual2nd const vxx = sp.eval( xx, yy );
+          wa.update( std::abs( vxx.grad.grad - ex[3] ), 1e-9 * sc[3], x, y );
+          autodiff::dual2nd xy, yx;
+          xy.val.val = x;  xy.val.grad = 1;  xy.grad.val = 0;  xy.grad.grad = 0;
+          yx.val.val = y;  yx.val.grad = 0;  yx.grad.val = 1;  yx.grad.grad = 0;
+          autodiff::dual2nd const vxy = sp.eval( xy, yx );
+          wa.update( std::abs( vxy.grad.grad - ex[4] ), 1e-9 * sc[4], x, y );
+          autodiff::dual2nd x0, y0;
+          x0.val.val = x;  x0.val.grad = 0;  x0.grad.val = 0;  x0.grad.grad = 0;
+          y0.val.val = y;  y0.val.grad = 1;  y0.grad.val = 1;  y0.grad.grad = 0;
+          autodiff::dual2nd const vyy = sp.eval( x0, y0 );
+          wa.update( std::abs( vyy.grad.grad - ex[5] ), 1e-9 * sc[5], x, y );
+        }
+      }
+    check_ratio2( wd, nm + ": D() and DD() agree with the single derivatives" );
+    check_ratio2( wa, nm + ": autodiff derivatives agree with the analytic ones" );
+  }
+
+  // continuity across the interior grid lines, one-sided values taken 1e-11 cells (at least 64 ulp) away from the line
+  {
+    // derivatives (a,b) that the construction makes continuous across a grid line
+    vector<std::pair<int, int>> cd = { { 0, 0 } };
+    if ( cont >= 1 )
+    {
+      cd.push_back( { 1, 0 } );
+      cd.push_back( { 0, 1 } );
+      cd.push_back( { 1, 1 } );
+    }
+    if ( cont >= 2 )
+    {
+      cd.push_back( { 2, 0 } );
+      cd.push_back( { 0, 2 } );
+    }
+    for ( auto const & [a, b] : cd )
+    {
+      Worst2 w;
+      for ( integer i = 1; i + 1 < nx; i += stride )  // crossing the line x = x_i
+      {
+        real_type const dl = sp.x_node( i ) - sp.x_node( i - 1 ), dr = sp.x_node( i + 1 ) - sp.x_node( i );
+        real_type const dm = std::min( dl, dr );
+        real_type const delta = std::max( 1e-11 * dm, 64 * std::numeric_limits<real_type>::epsilon() * std::abs( sp.x_node( i ) ) );
+        for ( integer j = 0; j + 1 < ny; j += stride )
+        {
+          real_type const dy = sp.y_node( j + 1 ) - sp.y_node( j );
+          for ( real_type fy : { 0.0, 0.43, 1.0 } )
+          {
+            real_type const y = sp.y_node( j ) + fy * dy;
+            w.update(
+              std::abs( dab( sp, a, b, sp.x_node( i ) + delta, y ) - dab( sp, a, b, sp.x_node( i ) - delta, y ) ),
+              1e-7 * zr / ( ipow( dm, a ) * ipow( dy, b ) ),
+              sp.x_node( i ),
+              y );
+          }
+        }
+      }
+      for ( integer j = 1; j + 1 < ny; j += stride )  // crossing the line y = y_j
+      {
+        real_type const dl = sp.y_node( j ) - sp.y_node( j - 1 ), dr = sp.y_node( j + 1 ) - sp.y_node( j );
+        real_type const dm = std::min( dl, dr );
+        real_type const delta = std::max( 1e-11 * dm, 64 * std::numeric_limits<real_type>::epsilon() * std::abs( sp.y_node( j ) ) );
+        for ( integer i = 0; i + 1 < nx; i += stride )
+        {
+          real_type const dx = sp.x_node( i + 1 ) - sp.x_node( i );
+          for ( real_type fx : { 0.0, 0.43, 1.0 } )
+          {
+            real_type const x = sp.x_node( i ) + fx * dx;
+            w.update(
+              std::abs( dab( sp, a, b, x, sp.y_node( j ) + delta ) - dab( sp, a, b, x, sp.y_node( j ) - delta ) ),
+              1e-7 * zr / ( ipow( dx, a ) * ipow( dm, b ) ),
+              x,
+              sp.y_node( j ) );
+          }
+        }
+      }
+      string const dn = a == 0 && b == 0 ? "value" : a == 1 && b == 0 ? "Dx" : a == 0 && b == 1 ? "Dy" : a == 2 ? "Dxx" : b == 2 ? "Dyy" : "Dxy";
+      check_ratio2( w, nm + ": " + dn + " is continuous across the grid lines" );
+    }
+  }
+}
+
+// Reproduction of polynomials on a non uniform grid
+//  - every type reproduces a bilinear polynomial (the slope estimators return the secant of collinear data, and
+//    the mixed derivative is the x-slope of the exact y-slopes)
+//  - BiCubic and BiQuintic with CUBIC slopes reproduce polynomials of degree <= 3 in each variable: the cubic
+//    spline with extrapolated end conditions is exact for cubics, and so are all the derivatives built from it
+//    (for the biquintic every derivative used is again a polynomial of degree <= 3 in the variable it is
+//    differentiated by)
+template <typename SurfaceMaker> static void surface_polynomial_checks( SurfaceMaker const & make )
+{
+  vector<real_type> const x = { 0.0, 0.4, 1.1, 1.5, 2.6, 3.0 };
+  vector<real_type> const y = { -1.0, -0.7, 0.1, 0.9, 1.2, 2.0, 2.2 };
+  integer const           nx = static_cast<integer>( x.size() ), ny = static_cast<integer>( y.size() );
+
+  // f = sum c[p][q] x^p y^q,  derivatives by direct differentiation of the monomials
+  struct Poly
+  {
+    string                     name;
+    int                        deg;
+    vector<vector<real_type>> c;
+    real_type                  d( int a, int b, real_type X, real_type Y ) const
+    {
+      real_type s = 0;
+      for ( int p = a; p <= deg; ++p )
+        for ( int q = b; q <= deg; ++q )
+        {
+          real_type fp = 1, fq = 1;
+          for ( int k = 0; k < a; ++k ) fp *= ( p - k );
+          for ( int k = 0; k < b; ++k ) fq *= ( q - k );
+          s += c[static_cast<size_t>( p )][static_cast<size_t>( q )] * fp * fq * std::pow( X, p - a ) * std::pow( Y, q - b );
+        }
+      return s;
+    }
+  };
+  vector<Poly> const polys = {
+    { "bilinear 1+2x-3y+0.5xy", 1, { { 1, -3 }, { 2, 0.5 } } },
+    { "bicubic polynomial", 3, { { 1, -0.5, 0.25, 0.1 }, { 0.3, 0.8, -0.2, 0.05 }, { -0.4, 0.1, 0.6, -0.07 }, { 0.2, -0.15, 0.03, 0.04 } } }
+  };
+
+  for ( auto const & P : polys )
+  {
+    for ( int t = 0; t < 9; ++t )
+    {
+      bool const is_cubic_slopes = t == 1 || t == 5;  // BICUBIC_CUBIC, BIQUINTIC_CUBIC
+      if ( P.deg == 3 && !is_cubic_slopes ) continue;
+      auto sp = make( t );
+      vector<real_type> z( static_cast<size_t>( nx * ny ) );
+      for ( integer i = 0; i < nx; ++i )
+        for ( integer j = 0; j < ny; ++j ) z[static_cast<size_t>( i * ny + j )] = P.d( 0, 0, x[static_cast<size_t>( i )], y[static_cast<size_t>( j )] );
+      sp->build( x, y, z, false, false );
+      string const nm = fmt::format( "{} reproduces {}", sp->type_name(), P.name );
+      // bounds of f and its derivatives over the domain are below 25 for these coefficients
+      static int const ord[6][2] = { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 2, 0 }, { 1, 1 }, { 0, 2 } };
+      for ( auto const & o : ord )
+      {
+        Worst2 w;
+        for ( integer i = 0; i + 1 < nx; ++i )
+          for ( integer j = 0; j + 1 < ny; ++j )
+            for ( real_type fx : { 0.11, 0.5, 0.93 } )
+              for ( real_type fy : { 0.07, 0.5, 0.89 } )
+              {
+                real_type const X = x[static_cast<size_t>( i )] + fx * ( x[static_cast<size_t>( i + 1 )] - x[static_cast<size_t>( i )] );
+                real_type const Y = y[static_cast<size_t>( j )] + fy * ( y[static_cast<size_t>( j + 1 )] - y[static_cast<size_t>( j )] );
+                w.update( std::abs( dab( *sp, o[0], o[1], X, Y ) - P.d( o[0], o[1], X, Y ) ), 1e-10 * 25, X, Y );
+              }
+        static char const * const dn[6] = { "value", "Dx", "Dy", "Dxx", "Dxy", "Dyy" };
+        int const                 idx   = o[0] == 0 && o[1] == 0 ? 0 : o[0] == 1 && o[1] == 0 ? 1 : o[0] == 0 && o[1] == 1 ? 2 : o[0] == 2 ? 3 : o[1] == 2 ? 5 : 4;
+        check_ratio2( w, nm + ": " + dn[idx] );
+      }
+    }
+  }
+}
+
   // ===========================================================================
   // TEST FUNCTIONS - Well-behaved smooth functions for spline testing
   // ===========================================================================
@@ -59,6 +404,13 @@ namespace SplinesTest
   // Function 3: Gentle sine-cosine product (for accuracy tests)
   real_type trig_function( real_type x, real_type y )
   { return sin( 0.5 * x ) * cos( 0.5 * y ); }
+
+  // exact derivatives of trig_function: |d^(a+b) f / dx^a dy^b| <= 0.5^(a+b)
+  real_type trig_Dx( real_type x, real_type y ) { return 0.5 * cos( 0.5 * x ) * cos( 0.5 * y ); }
+  real_type trig_Dy( real_type x, real_type y ) { return -0.5 * sin( 0.5 * x ) * sin( 0.5 * y ); }
+  real_type trig_Dxx( real_type x, real_type y ) { return -0.25 * sin( 0.5 * x ) * cos( 0.5 * y ); }
+  real_type trig_Dxy( real_type x, real_type y ) { return -0.25 * cos( 0.5 * x ) * sin( 0.5 * y ); }
+  real_type trig_Dyy( real_type x, real_type y ) { return -0.25 * sin( 0.5 * x ) * cos( 0.5 * y ); }
 
   // ===========================================================================
   // UTILITY FUNCTIONS - AUTODIFF
@@ -503,6 +855,10 @@ namespace SplinesTest
     VectorXd x_test = VectorXd::NullaryExpr( n_test_points, [&]() { return dist_x( rng ); } );
     VectorXd y_test = VectorXd::NullaryExpr( n_test_points, [&]() { return dist_y( rng ); } );
 
+    // largest distance of the spline derivatives from the exact ones (value, Dx, Dy, Dxx, Dxy, Dyy)
+    real_type err_true[6] = { 0, 0, 0, 0, 0, 0 };
+    integer   n_used      = 0;
+
     for ( integer i_test = 0; i_test < n_test_points; ++i_test )
     {
       real_type x = x_test( i_test );
@@ -526,6 +882,14 @@ namespace SplinesTest
       // Update accuracy stats for function value
       results.value.update( x, y, exact_val, spline_val );
 
+      ++n_used;
+      err_true[0] = max( err_true[0], abs( spline_val - exact_val ) );
+      err_true[1] = max( err_true[1], abs( spline_dx - trig_Dx( x, y ) ) );
+      err_true[2] = max( err_true[2], abs( spline_dy - trig_Dy( x, y ) ) );
+      err_true[3] = max( err_true[3], abs( spline_dxx - trig_Dxx( x, y ) ) );
+      err_true[4] = max( err_true[4], abs( spline_dxy - trig_Dxy( x, y ) ) );
+      err_true[5] = max( err_true[5], abs( spline_dyy - trig_Dyy( x, y ) ) );
+
       // Autodiff consistency check
       // Calcoliamo le derivate con autodiff
       auto ad_derivs = compute_autodiff_derivatives( spline, x, y );
@@ -544,6 +908,49 @@ namespace SplinesTest
 
     results.finalize();
     results.print_table();
+
+    // ---- checks
+    int const t = static_cast<int>( spline_type );  // 0 bilinear, 1..4 bicubic, 5..8 biquintic
+    fmt::print( "  worst errors vs the exact function: value {:.2e}, Dx {:.2e}, Dy {:.2e}, Dxx {:.2e}, Dxy {:.2e}, Dyy {:.2e}\n",
+                err_true[0], err_true[1], err_true[2], err_true[3], err_true[4], err_true[5] );
+    check( n_used > 300, type_name + ": enough random test points are inside the domain" );
+    check( results.grid_interp.max_abs_error < 1e-12, type_name + ": interpolates the grid data" );
+
+    // The accuracy bounds follow from the interpolation error of the construction on the grid
+    // hx = 2 pi/50, hy = 2 pi/62 for f = sin(x/2) cos(y/2), |d^k f/dx^i dy^j| <= 2^-k:
+    //  - bilinear: |error| <= (hx^2 + hy^2)/8 * 1/4 = 8.1e-4, |Dx error| <= hx/2 * 1/4 + hy^2/8 * 1/8 = 1.7e-2
+    //  - Hermite pieces with the slopes of a cubic spline: O(h^4) value, O(h^3) first and O(h^2) second derivatives
+    //  - Hermite pieces with Akima, VanLeer, PCHIP slopes: the slope is O(h^2) accurate (O(h) at the extrema
+    //    for PCHIP and VanLeer), hence the value is within the O(h^2) bound of the linear interpolation
+    // The bounds below are those orders with a safety factor of at least 10 on the constants.
+    static real_type const bound_value[9] = { 1e-3, 1e-6, 1e-3, 1e-3, 1e-3, 1e-7, 1e-3, 1e-3, 1e-3 };
+    static real_type const bound_d1[9]    = { 2e-2, 1e-5, 2e-2, 2e-2, 2e-2, 1e-6, 2e-2, 2e-2, 2e-2 };
+    // second derivatives only where the slopes come from the cubic spline (the other estimators do not control them)
+    static real_type const bound_d2[9] = { 0, 1e-3, 0, 0, 0, 1e-4, 0, 0, 0 };
+    check( err_true[0] < bound_value[t], type_name + fmt::format( ": value is within {:.0e} of the exact function", bound_value[t] ) );
+    check(
+      err_true[1] < bound_d1[t] && err_true[2] < bound_d1[t],
+      type_name + fmt::format( ": Dx and Dy are within {:.0e} of the exact derivatives", bound_d1[t] ) );
+    if ( bound_d2[t] > 0 )
+      check(
+        err_true[3] < bound_d2[t] && err_true[4] < bound_d2[t] && err_true[5] < bound_d2[t],
+        type_name + fmt::format( ": Dxx, Dxy and Dyy are within {:.0e} of the exact derivatives", bound_d2[t] ) );
+
+    // the analytic derivatives are those of the autodiff evaluation (first derivatives at any point, second
+    // derivatives for every type but the bilinear, whose second derivatives are not smooth)
+    check( results.dx_ad.max_abs_error < 1e-9 && results.dy_ad.max_abs_error < 1e-9, type_name + ": Dx and Dy agree with autodiff" );
+    if ( spline_type != SplineType2D::BILINEAR )
+      check(
+        results.dxx_ad.max_abs_error < 1e-8 && results.dyy_ad.max_abs_error < 1e-8 && results.dxy_ad.max_abs_error < 1e-8,
+        type_name + ": Dxx, Dyy and Dxy agree with autodiff" );
+
+    // finite differences inside the cells, D()/DD() consistency, autodiff, continuity across the grid lines
+    surface_checks(
+      spline,
+      type_name + " 51x63",
+      t == 0 ? 0 : t <= 4 ? 1 : 2,
+      [&]( integer i, integer j ) { return z_data( i, j ); },
+      7 );  // every 7th cell and grid line: the grid is 51 x 63
   }
 
   // Test interpolation at grid points
@@ -611,6 +1018,9 @@ namespace SplinesTest
     fmt::print( "  Exact value at max error: {:.6e}\n", exact_val_at_max );
     fmt::print( "  Difference: {:.2e}\n", max_error );
     fmt::print( "  Average error: {:12.2e}\n", avg_error );
+
+    check( count == nx * ny, "Biquintic: all grid nodes tested" );
+    check( max_error < 1e-12, "Biquintic: interpolation is exact at grid points (max error < 1e-12)" );
 
     if ( max_error < 1e-10 ) { fmt::print( fg( fmt::color::green ), "  ✅ Interpolation is exact at grid points\n" ); }
     else if ( max_error < 1e-6 )
@@ -877,6 +1287,13 @@ namespace SplinesTest
       all_good = false;
     }
 
+    // checks: spline derivatives and autodiff derivatives are the same piecewise polynomials, the only
+    // difference is the order of the floating point operations
+    check( stats.count > 30, "Autodiff consistency: enough random points inside the domain" );
+    check( stats.max_Dx_error < 1e-9 && stats.max_Dy_error < 1e-9, "Autodiff consistency: Dx and Dy" );
+    check( stats.max_Dxx_error < 1e-8 && stats.max_Dyy_error < 1e-8, "Autodiff consistency: Dxx and Dyy" );
+    check( stats.max_Dxy_error < 1e-8, "Autodiff consistency: Dxy" );
+
     if ( all_good ) { fmt::print( fg( fmt::color::green ), "\n  ✅ All autodiff consistency tests passed!\n" ); }
     else
     {
@@ -971,5 +1388,6 @@ int main()
     "Grid interpolation test: Checks if the spline exactly matches\n"
     "the input data at the grid points (as expected for interpolating splines).\n" );
 
-  return 0;
+  fmt::print( "{} check(s), {} failure(s)\n", SplinesTest::checks, SplinesTest::fails );
+  return SplinesTest::fails ? 1 : 0;
 }

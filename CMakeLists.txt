@@ -1186,7 +1186,10 @@ if ( BUILD_TESTING AND PROJECT_IS_TOP_LEVEL )
       ${S} PROPERTIES
       RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/bin"
     )
-    add_test( NAME "${S}" COMMAND "${CMAKE_CURRENT_SOURCE_DIR}/bin/${S}" WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} )
+    # COMMAND names the target, so CTest runs the real executable path also with
+    # multi-config generators (Visual Studio, Ninja Multi-Config, Xcode), which
+    # put it in a per-configuration subfolder of bin/.
+    add_test( NAME "${S}" COMMAND ${S} WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} )
     add_dependencies( "${PROJECT_NAME}_all_tests" ${S} )
   endforeach()
 endif()
@@ -1230,6 +1233,7 @@ if ( SPLINES_INSTALL )
   install(
     DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/"
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+    PATTERN ".DS_Store" EXCLUDE
   )
 
   set( CPACK_PACKAGE_NAME "${PROJECT_NAME}" )

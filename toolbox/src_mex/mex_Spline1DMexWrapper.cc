@@ -70,7 +70,9 @@ namespace Splines
 
     Spline * ptr = nullptr;
 
-    if ( tname == "linear" )
+    if ( tname == "constant" )
+      ptr = new Splines::ConstantSpline();
+    else if ( tname == "linear" )
       ptr = new Splines::LinearSpline();
     else if ( tname == "cubic" )
       ptr = new Splines::CubicSpline();
@@ -96,7 +98,7 @@ namespace Splines
         false,
         CMD
         ": second argument must be one of the strings:\n"
-        "'linear', 'cubic', 'akima', 'vanleer', 'hermite', 'pchip', 'quintic', 'quintic_pchip', 'quintic_akima', 'quintic_vanleer'" );
+        "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'hermite', 'pchip', 'quintic', 'quintic_pchip', 'quintic_akima', 'quintic_vanleer'" );
     }
 
     arg_out_0 = Utils::mex_convert_ptr_to_mx<Spline>( ptr );

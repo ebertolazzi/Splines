@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstring>
 #include <iostream>
+#include <memory>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -18,10 +19,12 @@ namespace
   real_type constexpr EPS_D = 1e-10;
 
   int failures = 0;
+  int n_checks = 0;
 
   void
   check_true( bool const cond, std::string const & msg )
   {
+    ++n_checks;
     if ( cond ) return;
     ++failures;
     std::cerr << "FAIL: " << msg << '\n';
@@ -30,6 +33,8 @@ namespace
   void
   check_near( real_type const got, real_type const expected, real_type const tol, std::string const & msg )
   {
+    ++n_checks;
+    // a NaN result must fail
     if ( std::abs( got - expected ) <= tol ) return;
     ++failures;
     std::cerr << "FAIL: " << msg << " got=" << got << " expected=" << expected << " tol=" << tol << '\n';
@@ -123,6 +128,15 @@ namespace
     real_type const y_cubic[] = { 0, 1, 4, 9 };
     check_true( SPLINE_new( "second", "cubic" ) == 0, "SPLINE_new cubic spline" );
     check_true( SPLINE_build2( x, y_cubic, 4 ) == 0, "SPLINE_build2 cubic spline" );
+    // the data are y = x^2 and the cubic spline (end conditions that extrapolate the third derivative) reproduces
+    // every polynomial of degree <= 3
+    check_true( std::string( SPLINE_get_type_name() ) == "SPLINE_CUBIC", "SPLINE_get_type_name for the cubic spline" );
+    check_near( SPLINE_eval( 1.5 ), 2.25, EPS_D, "SPLINE_eval on cubic spline reproducing x^2" );
+    check_near( SPLINE_eval( 0.2 ), 0.04, EPS_D, "SPLINE_eval on cubic spline reproducing x^2 (first interval)" );
+    check_near( SPLINE_eval( 2.9 ), 8.41, EPS_D, "SPLINE_eval on cubic spline reproducing x^2 (last interval)" );
+    check_near( SPLINE_eval_D( 1.5 ), 3.0, EPS_D, "SPLINE_eval_D on cubic spline reproducing x^2" );
+    check_near( SPLINE_eval_DD( 1.5 ), 2.0, EPS_D, "SPLINE_eval_DD on cubic spline reproducing x^2" );
+    check_near( SPLINE_eval_DDD( 1.5 ), 0.0, EPS_D, "SPLINE_eval_DDD on cubic spline reproducing x^2" );
     check_true( SPLINE_select( "first" ) == 0, "SPLINE_select first spline" );
     check_true( SPLINE_delete( "second" ) == 0, "SPLINE_delete on unselected spline" );
     check_near( SPLINE_eval( 1.5 ), 1.5, EPS, "Deleting another spline must not reset the selected head" );
@@ -1021,6 +1035,380 @@ namespace
     curve_foley.catmull_rom();
     check_true( curve_foley.x_max() > curve_foley.x_min(), "SplineVec set_knots_foley" );
   }
+
+  // ---------------------------------------------------------------------------
+  // Spline1Dblend / Spline2D / Spline2Dblend against polynomials the splines reproduce exactly
+  // ---------------------------------------------------------------------------
+
+  real_type
+  poly2d( real_type const x, real_type const y )
+  {
+    return 1 + 0.5 * x - 0.25 * y + 0.1 * x * x * y - 0.05 * x * y * y + 0.02 * x * x * x * y * y * y + 0.3 * x * x * x -
+           0.2 * y * y * y + 0.07 * x * x * y * y;
+  }
+
+  real_type
+  poly2d_x( real_type const x, real_type const y )
+  {
+    return 0.5 + 0.2 * x * y - 0.05 * y * y + 0.06 * x * x * y * y * y + 0.9 * x * x + 0.14 * x * y * y;
+  }
+
+  real_type
+  poly2d_y( real_type const x, real_type const y )
+  {
+    return -0.25 + 0.1 * x * x - 0.1 * x * y + 0.06 * x * x * x * y * y - 0.6 * y * y + 0.14 * x * x * y;
+  }
+
+  real_type
+  poly2d_xx( real_type const x, real_type const y )
+  {
+    return 0.2 * y + 0.12 * x * y * y * y + 1.8 * x + 0.14 * y * y;
+  }
+
+  real_type
+  poly2d_xy( real_type const x, real_type const y )
+  {
+    return 0.2 * x - 0.1 * y + 0.18 * x * x * y * y + 0.28 * x * y;
+  }
+
+  real_type
+  poly2d_yy( real_type const x, real_type const y )
+  {
+    return -0.1 * x + 0.12 * x * x * x * y - 1.2 * y + 0.14 * x * x;
+  }
+
+  void
+  test_blend_and_surface_oracles()
+  {
+    std::cout << "test16: blends and surfaces against polynomials\n";
+
+    // --- Spline1Dblend of two cubic splines: the cubic spline reproduces x^2 and 3 x^2 exactly, so
+    //     eval(x,s) = (1+2s) x^2, D = 2 (1+2s) x, DD = 2 (1+2s), DDD = 0
+    {
+      real_type const xn[] = { 0, 0.4, 1.3, 1.5, 2.9, 3.0 };
+      real_type       a[6], b[6];
+      for ( int i = 0; i < 6; ++i )
+      {
+        a[i] = xn[i] * xn[i];
+        b[i] = 3 * xn[i] * xn[i];
+      }
+      Spline1Dblend blend( "blend_cubic" );
+      blend.build( SplineType1D::CUBIC, xn, a, 6, SplineType1D::CUBIC, xn, b, 6 );
+      for ( real_type const s : { 0.0, 0.25, 1.0 } )
+        for ( real_type const x : { 0.1, 0.9, 1.4, 2.2, 2.95 } )
+        {
+          std::string const w = " at x=" + std::to_string( x ) + " s=" + std::to_string( s );
+          check_near( blend.eval( x, s ), ( 1 + 2 * s ) * x * x, 1e-12, "Spline1Dblend cubic eval" + w );
+          check_near( blend.D( x, s ), 2 * ( 1 + 2 * s ) * x, 1e-11, "Spline1Dblend cubic D" + w );
+          check_near( blend.DD( x, s ), 2 * ( 1 + 2 * s ), 1e-10, "Spline1Dblend cubic DD" + w );
+          check_near( blend.DDD( x, s ), 0.0, 1e-9, "Spline1Dblend cubic DDD" + w );
+        }
+      for ( int i = 0; i < 6; ++i )
+        check_near( blend.eval( xn[i], 0.5 ), 2 * xn[i] * xn[i], 1e-12, "Spline1Dblend interpolates the mean of the data at a node" );
+    }
+
+    // --- bicubic polynomial on a non uniform grid, reproduced by BiCubic and BiQuintic with cubic slopes
+    std::vector<real_type> const x = { 0.0, 0.3, 0.9, 1.2, 2.0 };
+    std::vector<real_type> const y = { -1.0, -0.4, 0.2, 0.5, 1.1, 1.5 };
+    std::vector<real_type>       z0, z1;
+    for ( real_type const xi : x )
+      for ( real_type const yj : y )
+      {
+        z0.push_back( poly2d( xi, yj ) );
+        z1.push_back( 2 * poly2d( xi, yj ) - 1 );
+      }
+
+    for ( SplineType2D const tp : { SplineType2D::BICUBIC_CUBIC, SplineType2D::BIQUINTIC_CUBIC } )
+    {
+      Spline2D surf( "poly" );
+      surf.build( tp, x, y, z0, false, false );
+      std::string const nm = std::string( surf.type_name() ) + " reproducing a bicubic polynomial";
+      for ( size_t i = 0; i + 1 < x.size(); ++i )
+        for ( size_t j = 0; j + 1 < y.size(); ++j )
+          for ( real_type const fx : { 0.15, 0.6 } )
+            for ( real_type const fy : { 0.35, 0.9 } )
+            {
+              real_type const X = x[i] + fx * ( x[i + 1] - x[i] ), Y = y[j] + fy * ( y[j + 1] - y[j] );
+              std::string const w = " at (" + std::to_string( X ) + "," + std::to_string( Y ) + ")";
+              check_near( surf.eval( X, Y ), poly2d( X, Y ), 1e-11, nm + ": value" + w );
+              check_near( surf.Dx( X, Y ), poly2d_x( X, Y ), 1e-10, nm + ": Dx" + w );
+              check_near( surf.Dy( X, Y ), poly2d_y( X, Y ), 1e-10, nm + ": Dy" + w );
+              check_near( surf.Dxx( X, Y ), poly2d_xx( X, Y ), 1e-9, nm + ": Dxx" + w );
+              check_near( surf.Dxy( X, Y ), poly2d_xy( X, Y ), 1e-9, nm + ": Dxy" + w );
+              check_near( surf.Dyy( X, Y ), poly2d_yy( X, Y ), 1e-9, nm + ": Dyy" + w );
+            }
+      for ( size_t i = 0; i < x.size(); ++i )
+        for ( size_t j = 0; j < y.size(); ++j )
+          check_near( surf.eval( x[i], y[j] ), poly2d( x[i], y[j] ), 1e-12, nm + ": value at a node" );
+
+      // Spline2Dblend of the polynomial f and 2 f - 1: (1-s) f + s (2 f - 1) = (1+s) f - s
+      Spline2Dblend blend( "blend_poly" );
+      blend.build( tp, x, y, z0, false, false, tp, x, y, z1, false, false );
+      for ( real_type const s : { 0.0, 0.3, 1.0 } )
+        for ( real_type const X : { 0.17, 0.55, 1.05, 1.6 } )
+          for ( real_type const Y : { -0.7, 0.0, 0.35, 0.8, 1.3 } )
+          {
+            std::string const w = " at (" + std::to_string( X ) + "," + std::to_string( Y ) + ") s=" + std::to_string( s );
+            check_near( blend.eval( X, Y, s ), ( 1 + s ) * poly2d( X, Y ) - s, 1e-11, "Spline2Dblend " + nm + ": value" + w );
+            check_near( blend.Dx( X, Y, s ), ( 1 + s ) * poly2d_x( X, Y ), 1e-10, "Spline2Dblend " + nm + ": Dx" + w );
+            check_near( blend.Dy( X, Y, s ), ( 1 + s ) * poly2d_y( X, Y ), 1e-10, "Spline2Dblend " + nm + ": Dy" + w );
+            check_near( blend.Dxx( X, Y, s ), ( 1 + s ) * poly2d_xx( X, Y ), 1e-9, "Spline2Dblend " + nm + ": Dxx" + w );
+            check_near( blend.Dxy( X, Y, s ), ( 1 + s ) * poly2d_xy( X, Y ), 1e-9, "Spline2Dblend " + nm + ": Dxy" + w );
+            check_near( blend.Dyy( X, Y, s ), ( 1 + s ) * poly2d_yy( X, Y ), 1e-9, "Spline2Dblend " + nm + ": Dyy" + w );
+          }
+    }
+
+    // --- bilinear spline of f = x y: every cell is the bilinear interpolant, Dxy = 1, Dxx = Dyy = 0
+    {
+      std::vector<real_type> zb;
+      for ( real_type const xi : x )
+        for ( real_type const yj : y ) zb.push_back( xi * yj );
+      Spline2D surf( "bilinear_xy" );
+      surf.build( SplineType2D::BILINEAR, x, y, zb, false, false );
+      check_near( surf.eval( 0.6, 0.35 ), 0.6 * 0.35, 1e-14, "Bilinear x*y: value" );
+      check_near( surf.Dx( 0.6, 0.35 ), 0.35, 1e-13, "Bilinear x*y: Dx = y" );
+      check_near( surf.Dy( 0.6, 0.35 ), 0.6, 1e-13, "Bilinear x*y: Dy = x" );
+      check_near( surf.Dxy( 0.6, 0.35 ), 1.0, 1e-12, "Bilinear x*y: Dxy = 1" );
+      check_near( surf.Dxx( 0.6, 0.35 ), 0.0, 1e-13, "Bilinear x*y: Dxx = 0" );
+      check_near( surf.Dyy( 0.6, 0.35 ), 0.0, 1e-13, "Bilinear x*y: Dyy = 0" );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // SplineSet: every column equals the standalone spline built from the same data
+  // ---------------------------------------------------------------------------
+
+  void
+  test_splineset_vs_standalone()
+  {
+    std::cout << "test16: SplineSet columns against standalone splines\n";
+
+    integer const    npts = 8;
+    real_type const  x[]  = { 0, 0.5, 1.4, 2.0, 3.3, 3.9, 5.0, 6.2 };
+    real_type const  yv[] = { 1, 2.5, 2.0, 3.8, 3.1, 5.0, 4.2, 4.5 };  // not monotone
+    real_type const  ym[] = { 0, 1, 1.5, 3, 3.2, 4, 6, 10 };           // strictly increasing: independent variable
+
+    struct Col
+    {
+      char const * name;
+      SplineType1D type;
+      bool         mono;
+    };
+    std::vector<Col> const cols = { { "mono", SplineType1D::LINEAR, true },
+                                    { "linear", SplineType1D::LINEAR, false },
+                                    { "cubic", SplineType1D::CUBIC, false },
+                                    { "akima", SplineType1D::AKIMA, false },
+                                    { "vanleer", SplineType1D::VANLEER, false },
+                                    { "pchip", SplineType1D::PCHIP, false },
+                                    { "q_cubic", SplineType1D::QUINTIC_CUBIC, false },
+                                    { "q_akima", SplineType1D::QUINTIC_AKIMA, false },
+                                    { "q_vanleer", SplineType1D::QUINTIC_VANLEER, false },
+                                    { "q_pchip", SplineType1D::QUINTIC_PCHIP, false } };
+    integer const nspl = static_cast<integer>( cols.size() );
+
+    std::vector<char const *>      headers;
+    std::vector<SplineType1D>      types;
+    std::vector<real_type const *> ys;
+    for ( auto const & c : cols )
+    {
+      headers.push_back( c.name );
+      types.push_back( c.type );
+      ys.push_back( c.mono ? ym : yv );
+    }
+    SplineSet set( "set_vs_standalone" );
+    set.build( nspl, npts, headers.data(), types.data(), x, ys.data() );
+
+    std::vector<std::unique_ptr<Spline>> refs;
+    for ( auto const & c : cols )
+    {
+      std::unique_ptr<Spline> sp;
+      switch ( c.type )
+      {
+        case SplineType1D::LINEAR: sp = std::make_unique<LinearSpline>(); break;
+        case SplineType1D::CUBIC: sp = std::make_unique<CubicSpline>(); break;
+        case SplineType1D::AKIMA: sp = std::make_unique<AkimaSpline>(); break;
+        case SplineType1D::VANLEER: sp = std::make_unique<VanLeerSpline>(); break;
+        case SplineType1D::PCHIP: sp = std::make_unique<PchipSpline>(); break;
+        case SplineType1D::QUINTIC_CUBIC: sp = std::make_unique<QuinticSpline>( Spline_sub_type::CUBIC ); break;
+        case SplineType1D::QUINTIC_AKIMA: sp = std::make_unique<QuinticSpline>( Spline_sub_type::AKIMA ); break;
+        case SplineType1D::QUINTIC_VANLEER: sp = std::make_unique<QuinticSpline>( Spline_sub_type::VANLEER ); break;
+        default: sp = std::make_unique<QuinticSpline>( Spline_sub_type::PCHIP ); break;
+      }
+      sp->reserve( npts );
+      for ( integer i = 0; i < npts; ++i ) sp->push_back( x[i], c.mono ? ym[i] : yv[i] );
+      sp->build();
+      refs.emplace_back( std::move( sp ) );
+    }
+
+    check_true( set.num_splines() == nspl && set.num_points() == npts, "SplineSet vs standalone: size" );
+    for ( integer c = 0; c < nspl; ++c )
+    {
+      std::string const nm = std::string( "SplineSet column " ) + cols[static_cast<size_t>( c )].name;
+      Spline const &    r  = *refs[static_cast<size_t>( c )];
+      real_type const * yd = cols[static_cast<size_t>( c )].mono ? ym : yv;
+      for ( integer i = 0; i < npts; ++i )
+        check_near( set.eval( x[i], c ), yd[i], 1e-12, nm + " interpolates node " + std::to_string( i ) );
+      for ( integer i = 0; i + 1 < npts; ++i )
+        for ( real_type const f : { 0.1, 0.5, 0.85 } )
+        {
+          real_type const X = x[i] + f * ( x[i + 1] - x[i] );
+          std::string const w = " at x=" + std::to_string( X );
+          // same polynomial pieces: the two evaluations differ by roundoff only, relative to the size of the value
+          auto const tol = []( real_type const v ) { return 1e-11 * ( 1 + std::abs( v ) ); };
+          check_near( set.eval( X, c ), r.eval( X ), tol( r.eval( X ) ), nm + " eval" + w );
+          check_near( set.eval_D( X, c ), r.D( X ), tol( r.D( X ) ), nm + " eval_D" + w );
+          check_near( set.eval_DD( X, c ), r.DD( X ), tol( r.DD( X ) ), nm + " eval_DD" + w );
+          check_near( set.eval_DDD( X, c ), r.DDD( X ), tol( r.DDD( X ) ), nm + " eval_DDD" + w );
+          check_near( set.eval_DDDD( X, c ), r.DDDD( X ), tol( r.DDDD( X ) ), nm + " eval_DDDD" + w );
+          check_near( set.eval_DDDDD( X, c ), r.DDDDD( X ), tol( r.DDDDD( X ) ), nm + " eval_DDDDD" + w );
+        }
+    }
+
+    // inverse evaluation with the strictly increasing piecewise linear column as independent variable: zeta lies
+    // in the interval [x_2, x_3] of the data where ym goes from 1.5 to 3, so  x = x_2 + (zeta-1.5)/1.5 (x_3 - x_2),
+    // and z_1 = 1.5/(x_3 - x_2) with z_2 = z_3 = 0, hence dy/dz = y_1/z_1, d2y/dz2 = y_2/z_1^2, d3y/dz3 = y_3/z_1^3
+    {
+      real_type const zeta = 2.3;
+      real_type const xe   = x[2] + ( zeta - ym[2] ) / ( ym[3] - ym[2] ) * ( x[3] - x[2] );
+      real_type const zp   = ( ym[3] - ym[2] ) / ( x[3] - x[2] );
+      for ( integer c = 0; c < nspl; ++c )
+      {
+        std::string const nm = std::string( "SplineSet eval2 column " ) + cols[static_cast<size_t>( c )].name;
+        Spline const &    r  = *refs[static_cast<size_t>( c )];
+        real_type         xh = -1;
+        auto const tol = []( real_type const v ) { return 1e-11 * ( 1 + std::abs( v ) ); };
+        check_near( set.eval2( zeta, 0, xh, c ), r.eval( xe ), tol( r.eval( xe ) ), nm + " value" );
+        check_near( xh, xe, 1e-12, nm + " abscissa" );
+        check_near( set.eval2_D( zeta, 0, xh, c ), r.D( xe ) / zp, tol( r.D( xe ) / zp ), nm + " eval2_D" );
+        check_near( set.eval2_DD( zeta, 0, xh, c ), r.DD( xe ) / ( zp * zp ), tol( r.DD( xe ) / ( zp * zp ) ), nm + " eval2_DD" );
+        check_near(
+          set.eval2_DDD( zeta, 0, xh, c ),
+          r.DDD( xe ) / ( zp * zp * zp ),
+          tol( r.DDD( xe ) / ( zp * zp * zp ) ),
+          nm + " eval2_DDD" );
+      }
+    }
+  }
+
+  // inverse evaluation with a NON linear independent spline: z = x^3 and y = x^2 are reproduced exactly by the cubic
+  // spline, so x = zeta^(1/3), y = zeta^(2/3) and
+  //   dy/dz = (2/3) z^(-1/3),  d2y/dz2 = -(2/9) z^(-4/3),  d3y/dz3 = (8/27) z^(-7/3)
+  void
+  test_splineset_eval2_nonlinear()
+  {
+    std::cout << "test16: SplineSet eval2 with a cubic independent spline\n";
+
+    real_type const x[] = { 0.5, 1.0, 1.7, 2.2, 3.0, 3.5 };
+    real_type       z[6], y[6];
+    for ( int i = 0; i < 6; ++i )
+    {
+      z[i] = x[i] * x[i] * x[i];
+      y[i] = x[i] * x[i];
+    }
+    char const *            headers[] = { "z", "y" };
+    SplineType1D const      types[]   = { SplineType1D::CUBIC, SplineType1D::CUBIC };
+    real_type const * const ys[]      = { z, y };
+    SplineSet               set( "eval2_nonlinear" );
+    set.build( 2, 6, headers, types, x, ys );
+
+    for ( real_type const zeta : { 1.3, 4.0, 7.5, 20.0 } )
+    {
+      real_type const   r = std::cbrt( zeta );
+      real_type         xh = -1;
+      std::string const w  = " at zeta=" + std::to_string( zeta );
+      check_near( set.eval2( zeta, 0, xh, 1 ), r * r, 1e-12, "SplineSet eval2 cubic independent: value" + w );
+      check_near( xh, r, 1e-12, "SplineSet eval2 cubic independent: abscissa" + w );
+      check_near( set.eval2_D( zeta, 0, xh, 1 ), ( 2.0 / 3 ) / r, 1e-12, "SplineSet eval2_D cubic independent" + w );
+      check_near( set.eval2_DD( zeta, 0, xh, 1 ), -( 2.0 / 9 ) / ( r * r * r * r ), 1e-12, "SplineSet eval2_DD cubic independent" + w );
+      check_near(
+        set.eval2_DDD( zeta, 0, xh, 1 ),
+        ( 8.0 / 27 ) / ( r * r * r * r * r * r * r ),
+        1e-12,
+        "SplineSet eval2_DDD cubic independent" + w );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // SplineVec: Catmull-Rom tangents are the derivative of the parabola through three points
+  // ---------------------------------------------------------------------------
+
+  void
+  test_splinevec_oracles()
+  {
+    std::cout << "test16: SplineVec against exact curves\n";
+
+    integer const   dim        = 2;
+    integer const   npts       = 4;
+    real_type const pts[]      = { 0, 0, 1, 1, 2, 4, 3, 9 };  // (t, t^2), one point per pair
+    real_type const knots[]    = { 0, 1, 2, 3 };
+
+    // with the knots equal to t, x(t) = t and y(t) = t^2 are polynomials of degree <= 2: the tangents, three point
+    // parabola derivatives (also at the two end points), are exact and so the Hermite cubic pieces are the curve
+    SplineVec curve( "parabola" );
+    curve.setup( dim, npts, pts, dim );
+    curve.set_knots( knots );
+    curve.catmull_rom();
+    for ( real_type const t : { 0.0, 0.3, 1.0, 1.5, 2.25, 2.99, 3.0 } )
+    {
+      std::string const w = " at t=" + std::to_string( t );
+      check_near( curve.eval( t, 0 ), t, 1e-13, "SplineVec parabola x" + w );
+      check_near( curve.eval( t, 1 ), t * t, 1e-13, "SplineVec parabola y" + w );
+      check_near( curve.eval_D( t, 0 ), 1.0, 1e-12, "SplineVec parabola x first derivative" + w );
+      check_near( curve.eval_D( t, 1 ), 2 * t, 1e-12, "SplineVec parabola y first derivative" + w );
+      check_near( curve.eval_DD( t, 0 ), 0.0, 1e-11, "SplineVec parabola x second derivative" + w );
+      check_near( curve.eval_DD( t, 1 ), 2.0, 1e-11, "SplineVec parabola y second derivative" + w );
+      check_near( curve.eval_DDD( t, 1 ), 0.0, 1e-10, "SplineVec parabola y third derivative" + w );
+      // signed curvature (x' y'' - y' x'')/|r'|^3 of the parabola and its derivative with respect to t
+      real_type const q = 1 + 4 * t * t;
+      check_near( curve.curvature( t ), 2 / ( q * std::sqrt( q ) ), 1e-12, "SplineVec parabola curvature" + w );
+      check_near( curve.curvature_D( t ), -24 * t / ( q * q * std::sqrt( q ) ), 1e-11, "SplineVec parabola curvature_D" + w );
+    }
+
+    // knot parametrizations are normalised to [0,1]: the knot i is the cumulative sum of the chord lengths
+    // (or of their square roots for the centripetal one) divided by the total
+    real_type const chord[] = { std::sqrt( 2.0 ), std::sqrt( 10.0 ), std::sqrt( 26.0 ) };
+    for ( int kind = 0; kind < 2; ++kind )
+    {
+      SplineVec c( kind == 0 ? "chord" : "centripetal" );
+      c.setup( dim, npts, pts, dim );
+      if ( kind == 0 ) c.set_knots_chord_length(); else c.set_knots_centripetal();
+      real_type len[3], total = 0;
+      for ( int i = 0; i < 3; ++i )
+      {
+        len[i] = kind == 0 ? chord[i] : std::sqrt( chord[i] );
+        total += len[i];
+      }
+      std::string const nm = kind == 0 ? "SplineVec chord length knots" : "SplineVec centripetal knots";
+      real_type         acc = 0;
+      for ( int i = 0; i < npts; ++i )
+      {
+        check_near( c.x_node( i ), acc / total, 1e-14, nm + " node " + std::to_string( i ) );
+        if ( i < 3 ) acc += len[i];
+      }
+      // the curve passes through the data at the knots
+      c.catmull_rom();
+      for ( int i = 0; i < npts; ++i )
+      {
+        check_near( c.eval( c.x_node( i ), 0 ), pts[2 * i], 1e-13, nm + ": curve interpolates x at node " + std::to_string( i ) );
+        check_near( c.eval( c.x_node( i ), 1 ), pts[2 * i + 1], 1e-13, nm + ": curve interpolates y at node " + std::to_string( i ) );
+      }
+    }
+    {
+      SplineVec c( "foley" );
+      c.setup( dim, npts, pts, dim );
+      c.set_knots_foley();
+      check_near( c.x_node( 0 ), 0.0, 1e-14, "SplineVec Foley knots start at 0" );
+      bool increasing = true;
+      for ( int i = 0; i + 1 < npts; ++i ) increasing = increasing && c.x_node( i + 1 ) > c.x_node( i );
+      check_true( increasing, "SplineVec Foley knots are strictly increasing" );
+      c.catmull_rom();
+      for ( int i = 0; i < npts; ++i )
+      {
+        check_near( c.eval( c.x_node( i ), 0 ), pts[2 * i], 1e-13, "SplineVec Foley curve interpolates x" );
+        check_near( c.eval( c.x_node( i ), 1 ), pts[2 * i + 1], 1e-13, "SplineVec Foley curve interpolates y" );
+      }
+    }
+  }
 }  // namespace
 
 int
@@ -1034,6 +1422,10 @@ main()
     test_spline2dblend_api();
     test_splineset_regressions();
     test_splinevec_api();
+    test_blend_and_surface_oracles();
+    test_splineset_vs_standalone();
+    test_splineset_eval2_nonlinear();
+    test_splinevec_oracles();
   }
   catch ( std::exception const & exc )
   {
@@ -1041,6 +1433,7 @@ main()
     return EXIT_KO;
   }
 
+  std::cout << "test16: " << n_checks << " check(s), " << failures << " failure(s)\n";
   if ( failures == 0 )
   {
     std::cout << "test16: all regression and API smoke checks passed\n";

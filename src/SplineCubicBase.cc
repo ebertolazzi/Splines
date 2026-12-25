@@ -108,31 +108,20 @@ namespace Splines
     }
 
     copy_flags( S );
+    m_search.must_reset();
   }
 
   void CubicSplineBase::set_range( real_type xmin, real_type xmax )
   {
-    // 1. Calcola il fattore di scala PRIMA che m_X venga modificato.
-    //    Se stiamo scalando le derivate (y' = dy/dx), il fattore è OldRange / NewRange.
+    SPLINE_assert( xmax > xmin, "CubicSplineBase[{}]::set_range({},{}) bad range ", m_name, xmin, xmax );
+    SPLINE_assert( m_npts > 1, "CubicSplineBase[{}]::set_range: empty spline or only one point", m_name );
     real_type const dx_old = m_X[m_npts - 1] - m_X[0];
-    real_type const dx_new = xmax - xmin;
+    SPLINE_assert( dx_old > 0, "CubicSplineBase[{}]::set_range: degenerate old range", m_name );
 
-    // Protezione divisione per zero e calcolo rapporto
-    // Se dx_new è 0, evitiamo NaN.
-    real_type const recS = ( std::abs( dx_new ) > 1e-12 ) ? dx_new / dx_old : 1.0;
-
-    // 2. Chiama la classe base per scalare m_X
+    // x_new = xmin + S * ( x_old - X0 ), s_new(x_new) = s_old(x_old) => s'_new = s'_old / S
+    real_type const S = ( xmax - xmin ) / dx_old;
     Spline::set_range( xmin, xmax );
-
-    // 3. Check ottimizzazione: Se il fattore è 1 (nessun cambio scala), esci.
-    if ( std::abs( recS - 1.0 ) < 1e-12 ) return;
-
-    // 4. Applica il fattore di scala usando Eigen (SIMD)
-    MapVector map_vals{ m_X, m_npts };
-    map_vals -= m_X[0];
-    map_vals *= recS;
-    map_vals += xmin;
-    m_X[m_npts - 1] = xmax;
+    for ( integer i = 0; i < m_npts; ++i ) m_Yp[i] /= S;
   }
 
 
@@ -265,7 +254,8 @@ namespace Splines
       real_type const & DP2 = m_Yp[i + 1];
       real_type         A1, B1, C1, D1;
       Hermite3_to_poly( X2 - X1, P1, P2, DP1, DP2, A1, B1, C1, D1 );
-      real_type const DD = 2 * A * H + B;
+      // second derivative of A t^3 + B t^2 + C t + D at t = H is 6 A H + 2 B = 2 ( 3 A H + B )
+      real_type const DD = 3 * A * H + B;
       if ( DD >= 0 && B1 >= 0 )
       {
         y_min.emplace_back( P1 );
@@ -283,7 +273,7 @@ namespace Splines
     {
       y_min.emplace_back( m_Y[m_npts - 1] );
       x_min_pos.emplace_back( m_X[m_npts - 1] );
-      i_min_pos.emplace_back( 0 );
+      i_min_pos.emplace_back( m_npts - 1 );
     }
     if ( m_Yp[m_npts - 1] >= 0 )
     {
@@ -293,36 +283,25 @@ namespace Splines
     }
   }
 
+  // All the evaluation paths (scalar, span, dual) go through `find` followed by
+  // `id_eval`/`id_D`/`id_DD`, which honour `extended_constant` after the abscissa
+  // has been (possibly) wrapped for closed splines.
+
   void CubicSplineBase::D( real_type const x, std::span<real_type,2> dd ) const
   {
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
-    integer const   ni = res.first;
-    real_type const X  = res.second;
-    real_type       dx = X - m_X[ni];
-    real_type       DX = m_X[ni + 1] - m_X[ni];
-    real_type       base[4], base_D[4];
-    Splines::Hermite3( dx, DX, base );
-    Splines::Hermite3_D( dx, DX, base_D );
-    dd[0] = base[0] * m_Y[ni] + base[1] * m_Y[ni + 1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni + 1];
-    dd[1] = base_D[0] * m_Y[ni] + base_D[1] * m_Y[ni + 1] + base_D[2] * m_Yp[ni] + base_D[3] * m_Yp[ni + 1];
+    dd[0] = this->id_eval( res.first, res.second );
+    dd[1] = this->id_D( res.first, res.second );
   }
 
   void CubicSplineBase::DD( real_type const x, std::span<real_type,3> dd ) const
   {
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
-    integer const   ni = res.first;
-    real_type const X  = res.second;
-    real_type       base[4], base_D[4], base_DD[4];
-    real_type       dx = X - m_X[ni];
-    real_type       DX = m_X[ni + 1] - m_X[ni];
-    Splines::Hermite3( dx, DX, base );
-    Splines::Hermite3_D( dx, DX, base_D );
-    Splines::Hermite3_DD( dx, DX, base_DD );
-    dd[0] = base[0] * m_Y[ni] + base[1] * m_Y[ni + 1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni + 1];
-    dd[1] = base_D[0] * m_Y[ni] + base_D[1] * m_Y[ni + 1] + base_D[2] * m_Yp[ni] + base_D[3] * m_Yp[ni + 1];
-    dd[2] = base_DD[0] * m_Y[ni] + base_DD[1] * m_Y[ni + 1] + base_DD[2] * m_Yp[ni] + base_DD[3] * m_Yp[ni + 1];
+    dd[0] = this->id_eval( res.first, res.second );
+    dd[1] = this->id_D( res.first, res.second );
+    dd[2] = this->id_DD( res.first, res.second );
   }
 
   real_type CubicSplineBase::id_eval( integer const ni, real_type const x ) const
@@ -455,6 +434,7 @@ namespace Splines
       m_Y[i]  = y[i * incy];
       m_Yp[i] = yp[i * incyp];
     }
+    check_X_nondecreasing( m_X, n, std::format( "CubicSplineBase[{}]::build():", m_name ) );
     m_npts = n;
     m_search.must_reset();
   }
@@ -519,87 +499,22 @@ namespace Splines
 
   autodiff::dual1st CubicSplineBase::eval( autodiff::dual1st const & x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // Estendo solo quando esco effettivamente
-      if ( x.val < m_X[0] )
-      {
-        autodiff::dual1st res;
-        res.val  = m_Y[0];
-        res.grad = 0;
-        return res;
-      }
-      if ( x.val > m_X[m_npts - 1] )
-      {
-        autodiff::dual1st res;
-        res.val  = m_Y[m_npts - 1];
-        res.grad = 0;
-        return res;
-      }
-    }
-
-    std::pair<integer, real_type> X( 0, x.val );
-    m_search.find( X );
-    integer ni  = X.first;
-    integer ni1 = ni + 1;
-
-    autodiff::dual1st XX;
-    XX.val  = X.second - m_X[ni];
-    XX.grad = x.grad;
-
-    autodiff::dual1st base[4];
-    Splines::Hermite3<autodiff::dual1st>( XX, m_X[ni1] - m_X[ni], base );
-
-    return base[0] * m_Y[ni] + base[1] * m_Y[ni1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni1];
+    std::pair<integer, real_type> res( 0, x.val );
+    m_search.find( res );
+    return chain_dual( x, this->id_eval( res.first, res.second ), this->id_D( res.first, res.second ) );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   autodiff::dual2nd CubicSplineBase::eval( autodiff::dual2nd const & x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // Estendo solo quando esco effettivamente
-      if ( x.val.val < m_X[0] )
-      {
-        autodiff::dual2nd res;
-        res.val.val   = m_Y[0];
-        res.val.grad  = 0;
-        res.grad.val  = 0;
-        res.grad.grad = 0;
-        return res;
-      }
-      if ( x.val.val > m_X[m_npts - 1] )
-      {
-        autodiff::dual2nd res;
-        res.val.val   = m_Y[m_npts - 1];
-        res.val.grad  = 0;
-        res.grad.val  = 0;
-        res.grad.grad = 0;
-        return res;
-      }
-    }
-
-    std::pair<integer, real_type> X( 0, x.val.val );
-    m_search.find( X );
-    integer ni  = X.first;
-    integer ni1 = ni + 1;
-
-    autodiff::dual2nd XX;
-    // Costruzione corretta di XX = (x - m_X[ni])
-    // Dobbiamo impostare tutti i campi
-    XX.val.val  = X.second - m_X[ni];  // valore
-    XX.val.grad = x.val.grad;          // derivata prima del valore
-
-    // La derivata prima di XX è la stessa di x
-    XX.grad.val = x.grad.val;  // derivata prima
-    // La derivata seconda di XX è la stessa di x
-    XX.grad.grad = x.grad.grad;  // derivata seconda
-
-    autodiff::dual2nd base[4];
-    Splines::Hermite3<autodiff::dual2nd>( XX, m_X[ni1] - m_X[ni], base );
-
-    return base[0] * m_Y[ni] + base[1] * m_Y[ni1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni1];
+    std::pair<integer, real_type> res( 0, x.val.val );
+    m_search.find( res );
+    return chain_dual(
+      x,
+      this->id_eval( res.first, res.second ),
+      this->id_D( res.first, res.second ),
+      this->id_DD( res.first, res.second ) );
   }
 
 }  // namespace Splines

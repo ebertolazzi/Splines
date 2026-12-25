@@ -42,6 +42,15 @@ namespace Splines
     MapVectorC X_vec( X, npts );
     MapVectorC Y_vec( Y, npts );
 
+    // Due punti: l'unica cubica sensata e' la retta (Z = 0 per qualunque BC;
+    // NOT_A_KNOT non e' definita perche' manca X[2]).
+    if ( npts == 2 )
+    {
+      Yp[0] = Yp[1] = ( Y[1] - Y[0] ) / ( X[1] - X[0] );
+      if ( Ypp != nullptr ) Ypp[0] = Ypp[1] = 0;
+      return;
+    }
+
     // --- 1. Allocazione vettori per il sistema tridiagonale ---
     EigenVector sub( n );    ///< Diagonale inferiore (coefficienti a_i)
     EigenVector diag( m );   ///< Diagonale principale (coefficienti b_i)
@@ -70,9 +79,14 @@ namespace Splines
       rhs( i )                = 6 * ( slope_R - slope_L ) / HH;
     }
 
-    // Variabili per elementi extra-diagonali (usate solo per NOT_A_KNOT)
-    real_type UU = 0;
-    real_type LL = 0;
+    // Con NOT_A_KNOT la prima (ultima) riga del sistema e' una condizione con tre
+    // incognite Z0, Z1, Z2 (Z_n, Z_{n-1}, Z_{n-2}): invece di inserirla in forma
+    // tridiagonale la si usa per eliminare Z0 (Z_n) dalla riga 1 (n-1), ottenendo
+    // un sistema tridiagonale ridotto ESATTO.  Z0 (Z_n) si recupera poi a posteriori.
+    bool const nak0 = bc0 == CubicSpline_BC::NOT_A_KNOT;
+    bool const nakn = bcn == CubicSpline_BC::NOT_A_KNOT;
+    real_type  r0   = 0;  // h_0 / h_1
+    real_type  rn   = 0;  // h_{n-1} / h_{n-2}
 
     // --- 3. Applicazione condizioni al contorno iniziali (x = X[0]) ---
     switch ( bc0 )
@@ -120,17 +134,14 @@ namespace Splines
 
       case CubicSpline_BC::NOT_A_KNOT:
         /**
-         * Not-a-knot: la derivata terza è continua in X[1]
-         * Equivale a Z[0] - (1+r)Z[1] + r*Z[2] = 0, con r = h_0/h_1
-         * L'elemento extra (r*Z[2]) viene gestito separatamente
+         * Not-a-knot: la derivata terza e' continua in X[1], cioe'
+         *   h_1 Z0 - (h_0+h_1) Z1 + h_0 Z2 = 0  <=>  Z0 = (1+r) Z1 - r Z2,  r = h_0/h_1.
+         * Sostituendo Z0 nella riga 1 (mu_1 Z0 + 2 Z1 + lambda_1 Z2 = rhs_1):
+         *   (2 + r) Z1 + (1 - r) Z2 = rhs_1      (riga strettamente dominante)
          */
-        {
-          real_type const r = DX( 0 ) / DX( 1 );
-          diag( 0 )         = 1;
-          super( 0 )        = -( 1 + r );
-          UU                = r;  // Elemento extra-diagonale in posizione (0,2)
-          rhs( 0 )          = 0;
-        }
+        r0         = DX( 0 ) / DX( 1 );
+        diag( 1 )  = 2 + r0;
+        super( 1 ) = 1 - r0;
         break;
     }
 
@@ -184,45 +195,51 @@ namespace Splines
 
       case CubicSpline_BC::NOT_A_KNOT:
         /**
-         * Not-a-knot all'estremo finale: continuità della derivata terza in X[n-1]
+         * Not-a-knot all'estremo finale: derivata terza continua in X[n-1], cioe'
+         *   h_{n-2} Zn - (h_{n-2}+h_{n-1}) Z_{n-1} + h_{n-1} Z_{n-2} = 0
+         *   <=>  Zn = (1+rho) Z_{n-1} - rho Z_{n-2},  rho = h_{n-1}/h_{n-2}.
+         * Sostituendo Zn nella riga n-1:
+         *   (1 - rho) Z_{n-2} + (2 + rho) Z_{n-1} = rhs_{n-1}
          */
-        {
-          real_type const r = DX( n - 2 ) / DX( n - 1 );
-          diag( n )         = 1;
-          sub( n - 1 )      = -( 1 + r );
-          LL                = r;  // Elemento extra-diagonale in posizione (n,n-2)
-          rhs( n )          = 0;
-        }
+        rn            = DX( n - 1 ) / DX( n - 2 );
+        diag( n - 1 ) = 2 + rn;
+        sub( n - 2 )  = 1 - rn;
         break;
     }
 
-    // --- 5. Risoluzione del sistema tridiagonale ---
-    Utils::TridiagonalSolver<real_type> solver;
-    solver.resize( m );
-
-    // Fattorizzazione LU del sistema tridiagonale
-    solver.factorize( sub, diag, super );
-
-    // Prima risoluzione (senza correzione per elementi extra-diagonali)
+    // --- 5. Risoluzione del sistema tridiagonale (ridotto se NOT_A_KNOT) ---
     EigenVector Z( m );  ///< Vettore delle derivate seconde
-    solver.solve( sub, diag, rhs, Z );
 
-    // --- 6. Correzione per condizioni NOT_A_KNOT ---
-    /**
-     * Per NOT_A_KNOT, il sistema ha elementi extra-diagonali che non sono
-     * nella struttura tridiagonale standard. Usiamo un approccio iterativo:
-     * 1. Risolviamo ignorando i termini extra
-     * 2. Correggiamo il termine noto usando la soluzione ottenuta
-     * 3. Risolviamo nuovamente (convergenza in una iterazione per questo caso)
-     */
-    if ( UU != 0.0 || LL != 0.0 )
+    if ( npts == 3 && nak0 && nakn )
     {
-      // Aggiorna il termine noto con i contributi extra-diagonali
-      if ( UU != 0.0 ) rhs( 0 ) -= UU * Z( 2 );      // Correzione al bordo iniziale
-      if ( LL != 0.0 ) rhs( n ) -= LL * Z( n - 2 );  // Correzione al bordo finale
+      // Entrambe le condizioni not-a-knot coincidono (h_0 Z0 - (h_0+h_1) Z1 + h_1 Z2 = 0):
+      // il problema e' sottodeterminato, si sceglie (come MATLAB) la parabola interpolante,
+      // cioe' Z0 = Z1 = Z2 = 2 f[x0,x1,x2] = rhs_1 / 3.
+      Z.setConstant( rhs( 1 ) / 3 );
+    }
+    else
+    {
+      integer const k0 = nak0 ? 1 : 0;      // prima incognita del sistema ridotto
+      integer const kn = nakn ? n - 1 : n;  // ultima incognita del sistema ridotto
+      integer const nu = kn - k0 + 1;       // numero di incognite
 
-      // Risolvi nuovamente con il termine noto corretto
-      solver.solve( sub, diag, rhs, Z );
+      Utils::TridiagonalSolver<real_type> solver;
+      solver.resize( nu );
+
+      auto const sub_r   = sub.segment( k0, nu - 1 );
+      auto const diag_r  = diag.segment( k0, nu );
+      auto const super_r = super.segment( k0, nu - 1 );
+      auto const rhs_r   = rhs.segment( k0, nu );
+
+      solver.factorize( sub_r, diag_r, super_r );
+
+      EigenVector W( nu );
+      solver.solve( sub_r, diag_r, rhs_r, W );
+      Z.segment( k0, nu ) = W;
+
+      // Recupero degli estremi eliminati
+      if ( nak0 ) Z( 0 ) = ( 1 + r0 ) * Z( 1 ) - r0 * Z( 2 );
+      if ( nakn ) Z( n ) = ( 1 + rn ) * Z( n - 1 ) - rn * Z( n - 2 );
     }
 
     // --- 7. Calcolo derivate prime usando operazioni vettoriali Eigen ---
@@ -259,6 +276,7 @@ namespace Splines
 
     Utils::check_NaN( m_X, msg + " X", m_npts, __LINE__, __FILE__ );
     Utils::check_NaN( m_Y, msg + " Y", m_npts, __LINE__, __FILE__ );
+    check_X_nondecreasing( m_X, m_npts, msg );
 
     // Costruzione per segmenti monotoni
     integer ibegin = 0;
@@ -275,6 +293,15 @@ namespace Splines
 
       if ( ibegin == 0 ) seg_bc0 = m_bc0;     // Primo segmento: usa BC iniziale
       if ( iend == m_npts ) seg_bcn = m_bcn;  // Ultimo segmento: usa BC finale
+
+      // Segmento di un solo punto (nodo isolato tra due nodi doppi): nessun intervallo
+      // di lunghezza positiva, la derivata non viene mai usata, si pone a zero.
+      if ( iend - ibegin == 1 )
+      {
+        m_Yp[ibegin] = 0;
+        ibegin       = iend;
+        continue;
+      }
 
       // Costruisci la spline per questo segmento
       CubicSpline_build(

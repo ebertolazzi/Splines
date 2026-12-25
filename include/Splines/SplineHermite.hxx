@@ -56,7 +56,25 @@ namespace Splines
 
     // --------------------------- VIRTUALS -----------------------------------
 
-    void build() override { m_search.must_reset(); }
+    //!
+    //! Finalize the spline. The derivatives `Yp` must have been provided
+    //! (`build(x,y,yp,n)`, `build(x,y,yp)`, `setup()` with `ypdata`, or
+    //! external storage); data-only builds (`build(x,y)`, `push_back(x,y)`)
+    //! leave `Yp` undefined and raise an error.
+    //!
+    void build() override;
+
+    //!
+    //! Allocate memory for `npts` points; `Yp` is filled with NaN so that a
+    //! data-only build is detected by `build()`.
+    //!
+    void reserve( integer npts ) override;
+
+    //!
+    //! Not available: a Hermite spline needs the derivative at each node.
+    //! Always raises an error (use `build(x,y,yp,n)`).
+    //!
+    void push_back( real_type const x, real_type const y );
 
     //!
     //!

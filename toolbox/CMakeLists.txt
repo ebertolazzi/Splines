@@ -374,9 +374,11 @@ if(APPLE)
     )
     if(ARCHITECTURE STREQUAL "arm64" OR ARCHITECTURE STREQUAL "aarch64")
         set(MEX_SUFFIX ".mexmaca64")
+        set(MEX_ARCH_DIR "maca64")
         message(STATUS "Detected Apple Silicon (ARM64), using MEX suffix: ${MEX_SUFFIX}")
     else()
         set(MEX_SUFFIX ".mexmaci64")
+        set(MEX_ARCH_DIR "maci64")
         message(STATUS "Detected macOS Intel, using MEX suffix: ${MEX_SUFFIX}")
     endif()
 elseif(WIN32)
@@ -445,8 +447,8 @@ function(add_mex_target MEX_NAME)
     if(APPLE)
         target_link_options(mex_${MEX_NAME} PRIVATE
             "-Wl,-undefined,dynamic_lookup"
-            "-L${Matlab_ROOT_DIR}/bin/maca64"
-            "-Wl,-rpath,${Matlab_ROOT_DIR}/bin/maca64"
+            "-L${Matlab_ROOT_DIR}/bin/${MEX_ARCH_DIR}"
+            "-Wl,-rpath,${Matlab_ROOT_DIR}/bin/${MEX_ARCH_DIR}"
         )
     endif()
     

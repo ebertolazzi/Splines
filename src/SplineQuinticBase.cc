@@ -88,6 +88,7 @@ namespace Splines
 
   void QuinticSplineBase::copy_spline( QuinticSplineBase const & S )
   {
+    if ( this == &S ) return;
     QuinticSplineBase::reserve( S.m_npts );
     m_npts = S.m_npts;
     if ( m_npts > 0 )
@@ -99,6 +100,8 @@ namespace Splines
       std::memcpy( m_Ypp, S.m_Ypp, chunk_size );
     }
     copy_flags( S );
+    m_sub_type = S.m_sub_type;
+    m_search.must_reset();
   }
 
   void QuinticSplineBase::y_min_max(
@@ -253,7 +256,7 @@ namespace Splines
     {
       y_min.emplace_back( m_Y[m_npts - 1] );
       x_min_pos.emplace_back( m_X[m_npts - 1] );
-      i_min_pos.emplace_back( 0 );
+      i_min_pos.emplace_back( m_npts - 1 );
     }
     if ( m_Yp[m_npts - 1] >= 0 )
     {
@@ -337,56 +340,41 @@ namespace Splines
 
   void QuinticSplineBase::set_range( real_type const xmin, real_type const xmax )
   {
-    SPLINE_assert( m_npts > 0, "QuinticSplineBase[{}]::set_range, empty spline", m_name );
-    real_type const L    = m_X[m_npts - 1] - m_X[0];
-    real_type const newL = xmax - xmin;
+    SPLINE_assert( xmax > xmin, "QuinticSplineBase[{}]::set_range({},{}) bad range ", m_name, xmin, xmax );
+    SPLINE_assert( m_npts > 1, "QuinticSplineBase[{}]::set_range: empty spline or only one point", m_name );
+    real_type const dx_old = m_X[m_npts - 1] - m_X[0];
+    SPLINE_assert( dx_old > 0, "QuinticSplineBase[{}]::set_range: degenerate old range", m_name );
+
+    // x_new = xmin + S * ( x_old - X0 ): s' scales by 1/S, s'' by 1/S^2
+    real_type const S = ( xmax - xmin ) / dx_old;
+    Spline::set_range( xmin, xmax );
+    real_type const S2 = S * S;
     for ( integer i = 0; i < m_npts; ++i )
     {
-      real_type const t = ( m_X[i] - m_X[0] ) / L;
-      m_X[i]            = xmin + t * newL;
+      m_Yp[i]  /= S;
+      m_Ypp[i] /= S2;
     }
   }
+
+  // All the evaluation paths (scalar, span, dual) go through `find` followed by
+  // `id_eval`/`id_D`/`id_DD`, which honour `extended_constant` after the abscissa
+  // has been (possibly) wrapped for closed splines.
 
   void QuinticSplineBase::D( real_type const x, std::span<real_type,2> dd ) const
   {
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
-    integer const   ni = res.first;
-    real_type const X  = res.second;
-    real_type       dx = X - m_X[ni];
-    real_type       DX = m_X[ni + 1] - m_X[ni];
-    real_type       base[6], base_D[6];
-    Hermite5( dx, DX, base );
-    Hermite5_D( dx, DX, base_D );
-
-    dd[0] = base[0] * m_Y[ni] + base[1] * m_Y[ni + 1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni + 1] +
-            base[4] * m_Ypp[ni] + base[5] * m_Ypp[ni + 1];
-
-    dd[1] = base_D[0] * m_Y[ni] + base_D[1] * m_Y[ni + 1] + base_D[2] * m_Yp[ni] + base_D[3] * m_Yp[ni + 1] +
-            base_D[4] * m_Ypp[ni] + base_D[5] * m_Ypp[ni + 1];
+    dd[0] = this->id_eval( res.first, res.second );
+    dd[1] = this->id_D( res.first, res.second );
   }
 
   void QuinticSplineBase::DD( real_type const x, std::span<real_type,3> dd ) const
   {
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
-    integer const   ni = res.first;
-    real_type const X  = res.second;
-    real_type       dx = X - m_X[ni];
-    real_type       DX = m_X[ni + 1] - m_X[ni];
-    real_type       base[6], base_D[6], base_DD[6];
-    Hermite5( dx, DX, base );
-    Hermite5_D( dx, DX, base_D );
-    Hermite5_DD( dx, DX, base_DD );
-
-    dd[0] = base[0] * m_Y[ni] + base[1] * m_Y[ni + 1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni + 1] +
-            base[4] * m_Ypp[ni] + base[5] * m_Ypp[ni + 1];
-
-    dd[1] = base_D[0] * m_Y[ni] + base_D[1] * m_Y[ni + 1] + base_D[2] * m_Yp[ni] + base_D[3] * m_Yp[ni + 1] +
-            base_D[4] * m_Ypp[ni] + base_D[5] * m_Ypp[ni + 1];
-
-    dd[2] = base_DD[0] * m_Y[ni] + base_DD[1] * m_Y[ni + 1] + base_DD[2] * m_Yp[ni] + base_DD[3] * m_Yp[ni + 1] +
-            base_DD[4] * m_Ypp[ni] + base_DD[5] * m_Ypp[ni + 1];
+    dd[0] = this->id_eval( res.first, res.second );
+    dd[1] = this->id_D( res.first, res.second );
+    dd[2] = this->id_DD( res.first, res.second );
   }
 
   real_type QuinticSplineBase::id_eval( integer const ni, real_type const x ) const
@@ -518,82 +506,20 @@ namespace Splines
 
   autodiff::dual1st QuinticSplineBase::eval( autodiff::dual1st const & x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // estendo solo quando esco effettivamente
-      if ( x.val < m_X[0] )
-      {
-        autodiff::dual1st res;
-        res.val  = m_Y[0];
-        res.grad = 0;
-        return res;
-      }
-      if ( x.val > m_X[m_npts - 1] )
-      {
-        autodiff::dual1st res;
-        res.val  = m_Y[m_npts - 1];
-        res.grad = 0;
-        return res;
-      }
-    }
-
     std::pair<integer, real_type> res( 0, x.val );
     m_search.find( res );
-    integer ni  = res.first;
-    integer ni1 = ni + 1;
-
-    autodiff::dual1st xx;
-    xx.val  = res.second;  // Potrebbe essere clampato se x.val è fuori dall'intervallo
-    xx.grad = x.grad;
-
-    autodiff::dual1st base[6];
-    Hermite5<autodiff::dual1st>( xx - m_X[ni], m_X[ni1] - m_X[ni], base );
-
-    return base[0] * m_Y[ni] + base[1] * m_Y[ni1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni1] + base[4] * m_Ypp[ni] +
-           base[5] * m_Ypp[ni1];
+    return chain_dual( x, this->id_eval( res.first, res.second ), this->id_D( res.first, res.second ) );
   }
 
   autodiff::dual2nd QuinticSplineBase::eval( autodiff::dual2nd const & x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // estendo solo quando esco effettivamente
-      if ( x.val.val < m_X[0] )
-      {
-        autodiff::dual2nd res;
-        res.val.val   = m_Y[0];
-        res.val.grad  = 0;
-        res.grad.val  = 0;
-        res.grad.grad = 0;
-        return res;
-      }
-      if ( x.val.val > m_X[m_npts - 1] )
-      {
-        autodiff::dual2nd res;
-        res.val.val   = m_Y[m_npts - 1];
-        res.val.grad  = 0;
-        res.grad.val  = 0;
-        res.grad.grad = 0;
-        return res;
-      }
-    }
-
     std::pair<integer, real_type> res( 0, x.val.val );
     m_search.find( res );
-    integer ni  = res.first;
-    integer ni1 = ni + 1;
-
-    autodiff::dual2nd xx;
-    xx.val.val   = res.second;  // Potrebbe essere clampato se x.val.val è fuori dall'intervallo
-    xx.val.grad  = x.val.grad;
-    xx.grad.val  = x.grad.val;
-    xx.grad.grad = x.grad.grad;
-
-    autodiff::dual2nd base[6];
-    Hermite5<autodiff::dual2nd>( xx - m_X[ni], m_X[ni1] - m_X[ni], base );
-
-    return base[0] * m_Y[ni] + base[1] * m_Y[ni1] + base[2] * m_Yp[ni] + base[3] * m_Yp[ni1] + base[4] * m_Ypp[ni] +
-           base[5] * m_Ypp[ni1];
+    return chain_dual(
+      x,
+      this->id_eval( res.first, res.second ),
+      this->id_D( res.first, res.second ),
+      this->id_DD( res.first, res.second ) );
   }
 
 }  // namespace Splines

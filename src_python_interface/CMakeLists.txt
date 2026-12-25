@@ -11,9 +11,9 @@ project(Splines VERSION 1.0 LANGUAGES CXX)
 
 # -----------------------------------------------------------------------------
 # C++ standard
-# Utils in lib3rd requires C++17.
+# Splines headers require C++20 (std::span, std::format).
 # -----------------------------------------------------------------------------
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
@@ -43,10 +43,20 @@ message(STATUS "Python version:    ${Python_VERSION}")
 find_package(pybind11 REQUIRED)
 
 # -----------------------------------------------------------------------------
-# Paths
+# Splines library
+#
+# Build the main project (and its dependencies: GenericContainer, UtilsLite,
+# quarticRootsFlocke, ...) from the parent directory and link its target
+# Splines::Splines, which carries the include directories, compile definitions
+# and transitive libraries.  Linking prebuilt archives by hand missed UtilsLite
+# and expected header folders (../lib/include, ../lib3rd/include) that the
+# build does not create.
 # -----------------------------------------------------------------------------
-set(SPLINES "${CMAKE_CURRENT_SOURCE_DIR}/../lib")
-set(GENERIC_CONTAINER "${CMAKE_CURRENT_SOURCE_DIR}/../lib3rd")
+# The C++ tests of Splines are not built: they are registered only when Splines
+# is the top-level project.
+if(NOT TARGET Splines::Splines)
+  add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/.." splines_main)
+endif()
 
 set(SOURCES
   "src/py-Splines.cc"
@@ -59,60 +69,33 @@ set(SOURCES
   "src/py-PchipSplines.cc"
   "src/py-QuinticSplines.cc")
 
-pybind11_add_module(${PROJECT_NAME} MODULE ${SOURCES} NO_EXTRAS)
+# The C++ library target is already called "Splines": the module target gets a
+# different name, while the produced module file (and the import name, fixed by
+# PYBIND11_MODULE) stays "Splines".
+set(PY_TARGET SplinesPy)
+pybind11_add_module(${PY_TARGET} MODULE ${SOURCES} NO_EXTRAS)
 
-target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
-set_target_properties(${PROJECT_NAME} PROPERTIES
-  CXX_STANDARD 17
+target_compile_features(${PY_TARGET} PUBLIC cxx_std_20)
+set_target_properties(${PY_TARGET} PROPERTIES
+  OUTPUT_NAME Splines
+  CXX_STANDARD 20
   CXX_STANDARD_REQUIRED ON
   CXX_EXTENSIONS OFF
   POSITION_INDEPENDENT_CODE ON)
 
-target_include_directories(${PROJECT_NAME}
-  PUBLIC "${SPLINES}/include"
-  PUBLIC "${GENERIC_CONTAINER}/include"
-  PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_include_directories(${PY_TARGET} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 if(APPLE)
-  set_property(TARGET ${PROJECT_NAME} PROPERTY CXX_VISIBILITY_PRESET default)
-  set(GENERIC_CONTAINER_LIB "${GENERIC_CONTAINER}/lib/libGenericContainer_osx_static.a")
-  set(SPLINES_LIB "${SPLINES}/lib/libSplines_osx_static.a")
-  set(QUARTIC_ROOTS_LIB "${GENERIC_CONTAINER}/lib/libquarticRootsFlocke_osx_static.a")
-elseif(UNIX)
-  set(GENERIC_CONTAINER_LIB "${GENERIC_CONTAINER}/lib/libGenericContainer_linux_static.a")
-  set(SPLINES_LIB "${SPLINES}/lib/libSplines_linux_static.a")
-  set(QUARTIC_ROOTS_LIB "${GENERIC_CONTAINER}/lib/libquarticRootsFlocke_linux_static.a")
-else()
-  set(GENERIC_CONTAINER_LIB "${GENERIC_CONTAINER}/lib/GenericContainer_win__static.lib")
-  set(SPLINES_LIB "${SPLINES}/lib/Splines_win__static.lib")
-  set(QUARTIC_ROOTS_LIB "${GENERIC_CONTAINER}/lib/quarticRootsFlocke_win__static.lib")
+  set_property(TARGET ${PY_TARGET} PROPERTY CXX_VISIBILITY_PRESET default)
 endif()
 
-if(NOT EXISTS "${GENERIC_CONTAINER_LIB}")
-  message(FATAL_ERROR
-    "GenericContainer library not found: ${GENERIC_CONTAINER_LIB}\n"
-    "Expected headers in: ${GENERIC_CONTAINER}/include\n"
-    "Expected library in: ${GENERIC_CONTAINER}/lib")
-endif()
-
-if(NOT EXISTS "${SPLINES_LIB}")
-  message(FATAL_ERROR "Splines library not found: ${SPLINES_LIB}")
-endif()
-
-if(NOT EXISTS "${QUARTIC_ROOTS_LIB}")
-  message(FATAL_ERROR "quarticRootsFlocke library not found: ${QUARTIC_ROOTS_LIB}")
-endif()
-
-target_link_libraries(${PROJECT_NAME}
-  PUBLIC "${GENERIC_CONTAINER_LIB}"
-  PUBLIC "${SPLINES_LIB}"
-  PUBLIC "${QUARTIC_ROOTS_LIB}")
+target_link_libraries(${PY_TARGET} PRIVATE Splines::Splines)
 
 # -----------------------------------------------------------------------------
 # Install
 # -----------------------------------------------------------------------------
 set(INSTALL_PREFIX "${CMAKE_CURRENT_SOURCE_DIR}/../lib/lib")
-install(TARGETS ${PROJECT_NAME} DESTINATION "${INSTALL_PREFIX}")
+install(TARGETS ${PY_TARGET} DESTINATION "${INSTALL_PREFIX}")
 
 # -----------------------------------------------------------------------------
 # Tests
@@ -120,19 +103,26 @@ install(TARGETS ${PROJECT_NAME} DESTINATION "${INSTALL_PREFIX}")
 enable_testing()
 
 set(TEST_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/test_splines.py")
+if(WIN32)
+  set(PY_PATH_SEP "\\;")
+else()
+  set(PY_PATH_SEP ":")
+endif()
 if(EXISTS "${TEST_SCRIPT}")
   add_test(
     NAME python_import_splines
-    COMMAND "${Python_EXECUTABLE}" "${TEST_SCRIPT}" --module-dir "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+    COMMAND "${Python_EXECUTABLE}" "${TEST_SCRIPT}" --module-dir "$<TARGET_FILE_DIR:${PY_TARGET}>"
   )
 
   set_tests_properties(python_import_splines PROPERTIES
-    ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:${PROJECT_NAME}>;${INSTALL_PREFIX};$ENV{PYTHONPATH}"
+    # ";" separates ctest ENVIRONMENT entries: join the path list with the
+    # platform path separator instead.
+    ENVIRONMENT "PYTHONPATH=$<TARGET_FILE_DIR:${PY_TARGET}>${PY_PATH_SEP}${INSTALL_PREFIX}${PY_PATH_SEP}$ENV{PYTHONPATH}"
   )
 
   add_custom_target(tests
     COMMAND "${CMAKE_CTEST_COMMAND}" --output-on-failure
-    DEPENDS ${PROJECT_NAME}
+    DEPENDS ${PY_TARGET}
     WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
   )
 endif()

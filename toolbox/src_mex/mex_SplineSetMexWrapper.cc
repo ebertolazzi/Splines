@@ -106,7 +106,9 @@ namespace Splines
     {
       string                tname = mxArrayToString( arg_in_2 );
       Splines::SplineType1D st;
-      if ( tname == "linear" )
+      if ( tname == "constant" )
+        st = SplineType1D::CONSTANT;
+      else if ( tname == "linear" )
         st = SplineType1D::LINEAR;
       else if ( tname == "cubic" )
         st = SplineType1D::CUBIC;
@@ -130,7 +132,7 @@ namespace Splines
           false,
           CMD
           ": cell array of strings must contains the strings:\n"
-          "'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic'" );
+          "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic', 'quintic_akima', 'quintic_vanleer', 'quintic_pchip'" );
       }
       for ( mwSize i{ 0 }; i < nspl; ++i ) types.push_back( st );
     }
@@ -150,7 +152,9 @@ namespace Splines
         UTILS_MEX_ASSERT0( mxIsChar( cell ), CMD ": third argument expected to be cell array of strings" );
         string                tname = mxArrayToString( cell );
         Splines::SplineType1D st;
-        if ( tname == "linear" )
+        if ( tname == "constant" )
+          st = SplineType1D::CONSTANT;
+        else if ( tname == "linear" )
           st = SplineType1D::LINEAR;
         else if ( tname == "cubic" )
           st = SplineType1D::CUBIC;
@@ -174,7 +178,7 @@ namespace Splines
             false,
             CMD
             ": cell array of strings must contains the strings:\n"
-            "'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic'" );
+            "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic', 'quintic_akima', 'quintic_vanleer', 'quintic_pchip'" );
         }
         types.push_back( st );
       }

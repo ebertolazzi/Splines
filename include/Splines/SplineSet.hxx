@@ -277,6 +277,9 @@ namespace Splines
     /// Map from spline name to its index for O(1) lookup
     std::map<string, integer> m_header_to_position;
 
+    /// Drop every spline and buffer pointer, leaving the set empty and consistent
+    void reset_empty() noexcept;
+
   private:
     /**
      * \brief Find x-value where monotone spline intersects given y-value
@@ -343,7 +346,79 @@ namespace Splines
 
       // compute intersection
       x = HN.eval( m_X[interval], m_X[interval + 1], &fun );
+      if ( !HN.converged() )
+      {
+        // The bracketing test uses S(X[i]) - zeta, which can be off by a few
+        // roundings from Y[i] - zeta when zeta sits on a node: accept the
+        // endpoint whose residual is at rounding level, otherwise fail loudly
+        // (HN returns the left endpoint when there is no sign change).
+        real_type const scale = std::max( { std::abs( Y[0] ), std::abs( Y[m_npts - 1] ), std::abs( zeta ), real_type( 1 ) } );
+        real_type const tol   = 64 * std::numeric_limits<real_type>::epsilon() * scale;
+        real_type const ra    = std::abs( HN.fa() );
+        real_type const rb    = std::abs( HN.fb() );
+        real_type const rmin  = std::min( ra, rb );
+        SPLINE_assert(
+          rmin <= tol,
+          "{} root finding did not converge for zeta = {} in x-interval [{},{}] (residual {})\n",
+          msg,
+          zeta,
+          m_X[interval],
+          m_X[interval + 1],
+          rmin );
+        x = ra <= rb ? HN.a() : HN.b();
+      }
       return S;
+    }
+
+    /**
+     * \brief Derivatives of the dependent variable w.r.t. the independent spline value
+     *
+     * Given the independent spline S (zeta = S(x)), evaluates the chain rule factors so that,
+     * for a dependent spline Y,  dY/dzeta, d²Y/dzeta², d³Y/dzeta³ can be computed.
+     * The independent spline must have a non-zero first derivative at x.
+     */
+    class Eval2Chain
+    {
+      real_type m_ds   = 1;
+      real_type m_dt   = 1;
+      real_type m_dt2  = 1;
+      real_type m_dt3  = 1;
+      real_type m_ddt  = 0;
+      real_type m_dddt = 0;
+
+    public:
+      Eval2Chain( string_view name, Spline const * S, real_type const x, int const order )
+      {
+        m_ds = S->D( x );
+        SPLINE_assert(
+          m_ds != 0 && std::isfinite( m_ds ),
+          "SplineSet[{}]::eval2_D*(...): independent spline has derivative {} at x = {}, dependent derivatives are undefined\n",
+          name,
+          m_ds,
+          x );
+        if ( order < 2 ) return;
+        m_dt  = 1 / m_ds;
+        m_dt2 = m_dt * m_dt;
+        m_dt3 = m_dt * m_dt2;
+        m_ddt = -S->DD( x ) * m_dt3;
+        if ( order < 3 ) return;
+        m_dddt = 3 * ( m_ddt * m_ddt ) / m_dt - S->DDD( x ) * ( m_dt * m_dt3 );
+      }
+
+      //! dY/dzeta
+      real_type D( Spline const * Y, real_type const x ) const { return Y->D( x ) / m_ds; }
+      //! d²Y/dzeta²
+      real_type DD( Spline const * Y, real_type const x ) const { return Y->DD( x ) * m_dt2 + Y->D( x ) * m_ddt; }
+      //! d³Y/dzeta³
+      real_type DDD( Spline const * Y, real_type const x ) const
+      { return Y->DDD( x ) * m_dt3 + 3 * Y->DD( x ) * m_dt * m_ddt + Y->D( x ) * m_dddt; }
+    };
+
+    //! Evaluate chain-rule factors of the independent spline `indep` at zeta
+    Eval2Chain eval2_chain( integer const indep, real_type const zeta, real_type & x, int const order ) const
+    {
+      Spline const * S = intersect( indep, zeta, x );
+      return Eval2Chain( m_name, S, x, order );
     }
 
   public:
@@ -479,15 +554,16 @@ namespace Splines
      */
     integer get_position( string_view hdr ) const
     {
-      integer const pos = m_header_to_position.at( hdr.data() );
-      SPLINE_assert(
-        pos >= 0 && pos < m_nspl,
-        "SplineSet[{}]::get_position(\"{}\") not found!\n"
-        "available keys: {}\n",
-        m_name,
-        hdr,
-        name_list() );
-      return pos;
+      // string_view is not guaranteed to be NUL terminated: build a proper key
+      auto const it = m_header_to_position.find( string( hdr ) );
+      if ( it == m_header_to_position.end() || it->second < 0 || it->second >= m_nspl )
+        SPLINE_error(
+          "SplineSet[{}]::get_position(\"{}\") not found!\n"
+          "available keys: {}\n",
+          m_name,
+          hdr,
+          name_list() );
+      return it->second;
     }
 
     /**

@@ -156,14 +156,16 @@ extern "C"
       {
         if ( id == nullptr || type == nullptr ) return -1;
 
+        // validate (and build) the new spline BEFORE touching the stored one:
+        // an invalid type must leave the existing spline with the same id intact
+        std::unique_ptr<Spline> spline( make_spline( Splines::string_to_splineType1D( type ) ) );
+        if ( !spline ) return -1;
+
         if ( auto const it = spline_stored.find( id ); it != spline_stored.end() )
         {
           if ( head == it->second.get() ) head = nullptr;
           spline_stored.erase( it );
         }
-
-        std::unique_ptr<Spline> spline( make_spline( Splines::string_to_splineType1D( type ) ) );
-        if ( !spline ) return -1;
 
         head              = spline.get();
         spline_stored[id] = std::move( spline );

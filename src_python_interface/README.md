@@ -113,6 +113,13 @@ variant exposed in Python is `VanLeerSpline`.
 
 ## Notes
 
-- `libSplines_*` depends on `libquarticRootsFlocke_*`, and the wrapper links it automatically through CMake.
+- The wrapper builds the Splines library from the parent directory (`add_subdirectory(..)`) and links the
+  `Splines::Splines` target, so GenericContainer, UtilsLite and quarticRootsFlocke come along automatically:
+  no prebuilt library is needed. The sibling checkouts (`../../GC`, `../../UtilsLite`, ...) are used as by the
+  main build.
+- On macOS the main build defaults to universal (arm64;x86_64) binaries; pass `-DUTILS_BUILD_FAT=OFF` if your
+  Python or compiler supports only the native architecture.
+- `HermiteSpline.build(x, y, yp)` takes the nodal derivatives; the data-only `build(x, y)` is not available
+  for Hermite splines.
 - If you switch Python environments, remove `build` and reconfigure.
 - Do not install `pybind11` manually from GitHub unless you explicitly need a custom upstream revision.

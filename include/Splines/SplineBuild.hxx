@@ -26,6 +26,18 @@ namespace Splines
 {
 
   /**
+   * @brief Check that the abscissae are non-decreasing (duplicate knots allowed).
+   *
+   * Throws (SPLINE_error) when `X[i-1] > X[i]` for some `i`.  The check is
+   * always active (also in release builds).
+   *
+   * @param[in] X    Array of x-coordinates
+   * @param[in] npts Number of points
+   * @param[in] where Prefix of the error message (e.g. the caller name)
+   */
+  void check_X_nondecreasing( real_type const X[], integer const npts, string_view const where );
+
+  /**
    * @brief Build Akima spline derivative estimates.
    *
    * This function computes the first derivatives for Akima spline interpolation
@@ -46,7 +58,7 @@ namespace Splines
    * @param[in]  Y  Array of y-coordinates
    * @param[out] Yp Array to store computed first derivatives
    * @param[out] m  Temporary workspace (size N-1 for slopes)
-   * @param[in]  N  Number of data points (must be >= 2)
+   * @param[in]  N  Number of data points (N == 1 gives Yp[0] = 0, N >= 2 otherwise)
    */
   void Akima_build(
     real_type const X[],  // pointers to data

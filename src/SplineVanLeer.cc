@@ -37,6 +37,7 @@ namespace Splines
     SPLINE_assert( m_npts > 1, "{} npts={} not enought points\n", msg, m_npts );
     Utils::check_NaN( m_X, msg + " X", m_npts, __LINE__, __FILE__ );
     Utils::check_NaN( m_Y, msg + " Y", m_npts, __LINE__, __FILE__ );
+    check_X_nondecreasing( m_X, m_npts, msg );
     integer ibegin = 0;
     integer iend   = 0;
     do

@@ -155,7 +155,7 @@ namespace Splines
     //!
     //! Change X-range of the spline
     //!
-    void set_range( real_type const xmin, real_type const xmax );
+    void set_range( real_type const xmin, real_type const xmax ) override;
 
     //!
     //! Use externally allocated memory for `npts` points
@@ -170,6 +170,7 @@ namespace Splines
       m_Y              = p_y;
       m_Yp             = p_Yp;
       m_Ypp            = p_Ypp;
+      m_search.must_reset();
     }
 
     // --------------------------- VIRTUALS -----------------------------------
@@ -276,7 +277,12 @@ namespace Splines
 
     [[nodiscard]] integer order() const override { return 6; }
 
-    [[nodiscard]] bool is_monotone() const { return check_quintic_spline_monotonicity( m_X, m_Y, m_Yp, m_Ypp, m_npts ); }
+    //! Monotonicity classification: -2 non-monotone data, -1 non-monotone spline,
+    //! 0 monotone but not strictly, 1 strictly monotone (see check_quintic_spline_monotonicity).
+    [[nodiscard]] integer monotonicity() const { return check_quintic_spline_monotonicity( m_X, m_Y, m_Yp, m_Ypp, m_npts ); }
+
+    //! true only if the spline is strictly monotone (monotonicity() == 1).
+    [[nodiscard]] bool is_monotone() const { return monotonicity() > 0; }
 
 #ifdef SPLINES_BACK_COMPATIBILITY
     void                    copySpline( QuinticSplineBase const & S ) { this->copy_spline( S ); }

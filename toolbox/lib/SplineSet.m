@@ -28,13 +28,14 @@ classdef SplineSet < handle
     %>
     %> |    kind      |   meaning                                                |
     %> | :----------- | :------------------------------------------------------- |
+    %> | 'constant'   | piecewise constant spline (discontinuous)                |
     %> | 'linear'     | linear spline (only continuous)                          |
     %> | 'cubic'      | cubic spline (\f$ C^2 \f$ function)                      |
     %> | 'akima'      | Akima non oscillatory spline (\f$ C^1 \f$ function)      |
-    %> | 'bessel'     | bessel non oscillatory spline (\f$ C^1 \f$ function)     |
+    %> | 'vanleer'    | Van Leer non oscillatory spline (\f$ C^1 \f$ function)     |
     %> | 'pchip'      | Monotone \f$ C^1 \f$ function                            |
     %> | 'hermite'    | Hermite spline (set \f$ p_k \f$ and \f$ p'_k \f$)        |
-    %> | 'quintic'    | Quintic spline (\f$ C^3 \f$ function)                    |
+    %> | 'quintic'    | Quintic spline (\f$ C^2 \f$ function)                    |
     %>
     function self = SplineSet( varargin )
       self.objectHandle = SplineSetMexWrapper( 'new' );

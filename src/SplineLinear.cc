@@ -32,13 +32,21 @@
 namespace Splines
 {
 
+  void LinearSpline::build()
+  {
+    string const msg = std::format( "LinearSpline[{}]::build():", m_name );
+    check_X_nondecreasing( m_X, m_npts, msg );
+    m_search.must_reset();
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  // All the evaluation paths (scalar, span, dual) go through `find` followed by
+  // `id_eval`/`id_D`, which honour `extended_constant` after the abscissa has
+  // been (possibly) wrapped for closed splines.
+
   real_type LinearSpline::D( real_type const x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // metto a 0 solo se esco dalla spline
-      if ( x < m_X[0] || x > m_X[m_npts - 1] ) return 0;
-    }
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
     return this->id_D( res.first, res.second );
@@ -46,31 +54,23 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  void LinearSpline::D( real_type const x, std::span<real_type,2> dd ) const
+  void LinearSpline::D( real_type const x, std::span<real_type, 2> dd ) const
   {
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
-    integer const   ni = res.first;
-    real_type const X  = res.second;
-    real_type       DX = m_X[ni + 1] - m_X[ni];
-    real_type       s  = ( X - m_X[ni] ) / DX;
-    dd[0]              = ( 1 - s ) * m_Y[ni] + s * m_Y[ni + 1];
-    dd[1]              = ( m_Y[ni + 1] - m_Y[ni] ) / DX;
+    dd[0] = this->id_eval( res.first, res.second );
+    dd[1] = this->id_D( res.first, res.second );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  void LinearSpline::DD( real_type const x, std::span<real_type,3> dd ) const
+  void LinearSpline::DD( real_type const x, std::span<real_type, 3> dd ) const
   {
     std::pair<integer, real_type> res( 0, x );
     m_search.find( res );
-    integer const   ni = res.first;
-    real_type const X  = res.second;
-    real_type       DX = m_X[ni + 1] - m_X[ni];
-    real_type       s  = ( X - m_X[ni] ) / DX;
-    dd[0]              = ( 1 - s ) * m_Y[ni] + s * m_Y[ni + 1];
-    dd[1]              = ( m_Y[ni + 1] - m_Y[ni] ) / DX;
-    dd[2]              = 0;
+    dd[0] = this->id_eval( res.first, res.second );
+    dd[1] = this->id_D( res.first, res.second );
+    dd[2] = 0;
   }
 
   real_type LinearSpline::id_eval( integer const ni, real_type const x ) const
@@ -277,6 +277,7 @@ namespace Splines
 
   void LinearSpline::copy_spline( LinearSpline const & S )
   {
+    if ( this == &S ) return;
     LinearSpline::reserve( S.m_npts );
     m_npts = S.m_npts;
     if ( m_npts > 0 )
@@ -286,85 +287,23 @@ namespace Splines
       std::memcpy( m_Y, S.m_Y, size_bytes );
     }
     copy_flags( S );
+    m_search.must_reset();
   }
 
   autodiff::dual1st LinearSpline::eval( autodiff::dual1st const & x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // estendo solo quando esco effettivamente
-      if ( x.val < m_X[0] )
-      {
-        autodiff::dual1st res;
-        res.val  = m_Y[0];
-        res.grad = 0;
-        return res;
-      }
-      if ( x.val > m_X[m_npts - 1] )
-      {
-        autodiff::dual1st res;
-        res.val  = m_Y[m_npts - 1];
-        res.grad = 0;
-        return res;
-      }
-    }
-
     std::pair<integer, real_type> res( 0, x.val );
     m_search.find( res );
-    integer ni  = res.first;
-    integer ni1 = ni + 1;
-
-    autodiff::dual1st xx;
-    xx.val              = res.second;
-    xx.grad             = x.grad;
-    autodiff::dual1st s = ( xx - m_X[ni] ) / ( m_X[ni1] - m_X[ni] );
-
-    return ( 1 - s ) * m_Y[ni] + s * m_Y[ni1];
+    return chain_dual( x, this->id_eval( res.first, res.second ), this->id_D( res.first, res.second ) );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   autodiff::dual2nd LinearSpline::eval( autodiff::dual2nd const & x ) const
   {
-    if ( m_curve_can_extend && m_curve_extended_constant )
-    {
-      // estendo solo quando esco effettivamente
-      if ( x.val.val < m_X[0] )
-      {
-        autodiff::dual2nd res;
-        res.val.val   = m_Y[0];
-        res.val.grad  = 0;
-        res.grad.val  = 0;
-        res.grad.grad = 0;
-        return res;
-      }
-      if ( x.val.val > m_X[m_npts - 1] )
-      {
-        autodiff::dual2nd res;
-        res.val.val   = m_Y[m_npts - 1];
-        res.val.grad  = 0;
-        res.grad.val  = 0;
-        res.grad.grad = 0;
-        return res;
-      }
-    }
-
     std::pair<integer, real_type> res( 0, x.val.val );
     m_search.find( res );
-    integer ni  = res.first;
-    integer ni1 = ni + 1;
-
-    autodiff::dual2nd xx;
-    xx.val.val   = res.second;
-    xx.val.grad  = x.val.grad;
-    xx.grad.val  = x.val.grad;
-    xx.grad.grad = 0;
-
-    // Calcolo di s = (xx - m_X[ni]) / (m_X[ni1] - m_X[ni])
-    // Poiché stiamo sottraendo una costante, le derivate di xx rimangono le stesse
-    autodiff::dual2nd s = ( xx - m_X[ni] ) / ( m_X[ni1] - m_X[ni] );
-
-    return ( 1 - s ) * m_Y[ni] + s * m_Y[ni1];
+    return chain_dual( x, this->id_eval( res.first, res.second ), this->id_D( res.first, res.second ), 0 );
   }
 
 }  // namespace Splines

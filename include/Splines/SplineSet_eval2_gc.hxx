@@ -20,7 +20,7 @@ void eval2( real_type const zeta, integer const indep, real_type & x, GenericCon
  * \brief Evaluate first derivatives using independent spline
  *
  * This method finds the x-value where the independent spline equals zeta,
- * then evaluates the first derivative of all splines at that x-value.
+ * then evaluates the first derivative of all splines with respect to zeta (dy/dzeta).
  *
  * \param[in] zeta Target value of independent spline
  * \param[in] indep Index of independent spline (0-based)
@@ -30,8 +30,8 @@ void eval2( real_type const zeta, integer const indep, real_type & x, GenericCon
 void eval2_D( real_type const zeta, integer const indep, real_type & x, GenericContainer & gc ) const
 {
   map_type & vals = gc.set_map();
-  intersect( indep, zeta, x );
-  for ( auto const & [fst, snd] : m_header_to_position ) vals[fst] = m_splines[snd]->eval_D( x );
+  auto const chain = eval2_chain( indep, zeta, x, 1 );
+  for ( auto const & [fst, snd] : m_header_to_position ) vals[fst] = chain.D( m_splines[snd].get(), x );
 }
 
 /**
@@ -43,13 +43,13 @@ void eval2_D( real_type const zeta, integer const indep, real_type & x, GenericC
  * \param[in] zeta Target value of independent spline
  * \param[in] indep Index of independent spline (0-based)
  * \param[out] x Computed x-value from intersection
- * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dx²)
+ * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dzeta²)
  */
 void eval2_DD( real_type const zeta, integer const indep, real_type & x, GenericContainer & gc ) const
 {
   map_type & vals = gc.set_map();
-  intersect( indep, zeta, x );
-  for ( auto const & [fst, snd] : m_header_to_position ) vals[fst] = m_splines[snd]->eval_DD( x );
+  auto const chain = eval2_chain( indep, zeta, x, 2 );
+  for ( auto const & [fst, snd] : m_header_to_position ) vals[fst] = chain.DD( m_splines[snd].get(), x );
 }
 
 /**
@@ -61,13 +61,13 @@ void eval2_DD( real_type const zeta, integer const indep, real_type & x, Generic
  * \param[in] zeta Target value of independent spline
  * \param[in] indep Index of independent spline (0-based)
  * \param[out] x Computed x-value from intersection
- * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dx³)
+ * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dzeta³)
  */
 void eval2_DDD( real_type const zeta, integer const indep, real_type & x, GenericContainer & gc ) const
 {
   map_type & vals = gc.set_map();
-  intersect( indep, zeta, x );
-  for ( auto const & [fst, snd] : m_header_to_position ) vals[fst] = m_splines[snd]->eval_DDD( x );
+  auto const chain = eval2_chain( indep, zeta, x, 3 );
+  for ( auto const & [fst, snd] : m_header_to_position ) vals[fst] = chain.DDD( m_splines[snd].get(), x );
 }
 
 /**
@@ -108,7 +108,7 @@ void eval2( vec_real_type const & zetas, integer const indep, GenericContainer &
  *
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Index of independent spline (0-based)
- * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dx)
+ * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dzeta)
  */
 void eval2_D( vec_real_type const & zetas, integer const indep, GenericContainer & gc ) const
 {
@@ -121,11 +121,11 @@ void eval2_D( vec_real_type const & zetas, integer const indep, GenericContainer
   for ( integer i = 0; i < npts; ++i )
   {
     real_type x;
-    intersect( indep, zetas[i], x );
+    auto const chain = eval2_chain( indep, zetas[i], x, 1 );
     for ( auto const & [fst, snd] : m_header_to_position )
     {
       vec_real_type & v = vals[fst].get_vec_real();
-      v[i]              = m_splines[snd]->eval_D( x );
+      v[i]              = chain.D( m_splines[snd].get(), x );
     }
   }
 }
@@ -138,7 +138,7 @@ void eval2_D( vec_real_type const & zetas, integer const indep, GenericContainer
  *
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Index of independent spline (0-based)
- * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dx²)
+ * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dzeta²)
  */
 void eval2_DD( vec_real_type const & zetas, integer const indep, GenericContainer & gc ) const
 {
@@ -151,11 +151,11 @@ void eval2_DD( vec_real_type const & zetas, integer const indep, GenericContaine
   for ( integer i = 0; i < npts; ++i )
   {
     real_type x;
-    intersect( indep, zetas[i], x );
+    auto const chain = eval2_chain( indep, zetas[i], x, 2 );
     for ( auto const & [fst, snd] : m_header_to_position )
     {
       vec_real_type & v = vals[fst].get_vec_real();
-      v[i]              = m_splines[snd]->eval_DD( x );
+      v[i]              = chain.DD( m_splines[snd].get(), x );
     }
   }
 }
@@ -168,7 +168,7 @@ void eval2_DD( vec_real_type const & zetas, integer const indep, GenericContaine
  *
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Index of independent spline (0-based)
- * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dx³)
+ * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dzeta³)
  */
 void eval2_DDD( vec_real_type const & zetas, integer const indep, GenericContainer & gc ) const
 {
@@ -181,11 +181,11 @@ void eval2_DDD( vec_real_type const & zetas, integer const indep, GenericContain
   for ( integer i = 0; i < npts; ++i )
   {
     real_type x;
-    intersect( indep, zetas[i], x );
+    auto const chain = eval2_chain( indep, zetas[i], x, 3 );
     for ( auto const & [fst, snd] : m_header_to_position )
     {
       vec_real_type & v = vals[fst].get_vec_real();
-      v[i]              = m_splines[snd]->eval_DDD( x );
+      v[i]              = chain.DDD( m_splines[snd].get(), x );
     }
   }
 }
@@ -226,7 +226,7 @@ void eval2(
  * \param[in] indep Index of independent spline (0-based)
  * \param[out] x Computed x-value from intersection
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with derivative values (map: spline_name -> dy/dx)
+ * \param[out] gc GenericContainer with derivative values (map: spline_name -> dy/dzeta)
  */
 void eval2_D(
   real_type const         zeta,
@@ -236,11 +236,11 @@ void eval2_D(
   GenericContainer &      gc ) const
 {
   map_type & vals = gc.set_map();
-  intersect( indep, zeta, x );
+  auto const chain = eval2_chain( indep, zeta, x, 1 );
   for ( auto const & S : columns )
   {
     Spline const * p_spl = get_spline( S );
-    vals[S]              = p_spl->eval_D( x );
+    vals[S]              = chain.D( p_spl, x );
   }
 }
 
@@ -253,7 +253,7 @@ void eval2_D(
  * \param[in] indep Index of independent spline (0-based)
  * \param[out] x Computed x-value from intersection
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dx²)
+ * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dzeta²)
  */
 void eval2_DD(
   real_type const         zeta,
@@ -263,11 +263,11 @@ void eval2_DD(
   GenericContainer &      gc ) const
 {
   map_type & vals = gc.set_map();
-  intersect( indep, zeta, x );
+  auto const chain = eval2_chain( indep, zeta, x, 2 );
   for ( auto const & S : columns )
   {
     Spline const * p_spl = get_spline( S );
-    vals[S]              = p_spl->eval_DD( x );
+    vals[S]              = chain.DD( p_spl, x );
   }
 }
 
@@ -280,7 +280,7 @@ void eval2_DD(
  * \param[in] indep Index of independent spline (0-based)
  * \param[out] x Computed x-value from intersection
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dx³)
+ * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dzeta³)
  */
 void eval2_DDD(
   real_type const         zeta,
@@ -290,11 +290,11 @@ void eval2_DDD(
   GenericContainer &      gc ) const
 {
   map_type & vals = gc.set_map();
-  intersect( indep, zeta, x );
+  auto const chain = eval2_chain( indep, zeta, x, 3 );
   for ( auto const & S : columns )
   {
     Spline const * p_spl = get_spline( S );
-    vals[S]              = p_spl->eval_DDD( x );
+    vals[S]              = chain.DDD( p_spl, x );
   }
 }
 
@@ -352,7 +352,7 @@ void eval2( vec_real_type const & zetas, integer const indep, vec_string_type co
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Index of independent spline (0-based)
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dx)
+ * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dzeta)
  */
 void eval2_D( vec_real_type const & zetas, integer const indep, vec_string_type const & columns, GenericContainer & gc )
   const
@@ -374,12 +374,12 @@ void eval2_D( vec_real_type const & zetas, integer const indep, vec_string_type 
   for ( integer i = 0; i < npts; ++i )
   {
     real_type x;
-    intersect( indep, zetas[i], x );
+    auto const chain = eval2_chain( indep, zetas[i], x, 1 );
 
     for ( size_t j = 0; j < columns.size(); ++j )
     {
       vec_real_type & v = vals[columns[j]].get_vec_real();
-      v[i]              = spline_ptrs[j]->eval_D( x );
+      v[i]              = chain.D( spline_ptrs[j], x );
     }
   }
 }
@@ -395,7 +395,7 @@ void eval2_D( vec_real_type const & zetas, integer const indep, vec_string_type 
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Index of independent spline (0-based)
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dx²)
+ * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dzeta²)
  */
 void eval2_DD(
   vec_real_type const &   zetas,
@@ -420,12 +420,12 @@ void eval2_DD(
   for ( integer i = 0; i < npts; ++i )
   {
     real_type x;
-    intersect( indep, zetas[i], x );
+    auto const chain = eval2_chain( indep, zetas[i], x, 2 );
 
     for ( size_t j = 0; j < columns.size(); ++j )
     {
       vec_real_type & v = vals[columns[j]].get_vec_real();
-      v[i]              = spline_ptrs[j]->eval_DD( x );
+      v[i]              = chain.DD( spline_ptrs[j], x );
     }
   }
 }
@@ -441,7 +441,7 @@ void eval2_DD(
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Index of independent spline (0-based)
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dx³)
+ * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dzeta³)
  */
 void eval2_DDD(
   vec_real_type const &   zetas,
@@ -466,12 +466,12 @@ void eval2_DDD(
   for ( integer i = 0; i < npts; ++i )
   {
     real_type x;
-    intersect( indep, zetas[i], x );
+    auto const chain = eval2_chain( indep, zetas[i], x, 3 );
 
     for ( size_t j = 0; j < columns.size(); ++j )
     {
       vec_real_type & v = vals[columns[j]].get_vec_real();
-      v[i]              = spline_ptrs[j]->eval_DDD( x );
+      v[i]              = chain.DDD( spline_ptrs[j], x );
     }
   }
 }
@@ -501,7 +501,7 @@ void eval2( real_type const zeta, string_view indep, real_type & x, GenericConta
  * \param[in] zeta Target value of independent spline
  * \param[in] indep Name of independent spline
  * \param[out] x Computed x-value from intersection
- * \param[out] gc GenericContainer with derivative values (map: spline_name -> dy/dx)
+ * \param[out] gc GenericContainer with derivative values (map: spline_name -> dy/dzeta)
  */
 void eval2_D( real_type const zeta, string_view indep, real_type & x, GenericContainer & gc ) const
 { this->eval2_D( zeta, this->get_position( indep ), x, gc ); }
@@ -514,7 +514,7 @@ void eval2_D( real_type const zeta, string_view indep, real_type & x, GenericCon
  * \param[in] zeta Target value of independent spline
  * \param[in] indep Name of independent spline
  * \param[out] x Computed x-value from intersection
- * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dx²)
+ * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dzeta²)
  */
 void eval2_DD( real_type const zeta, string_view indep, real_type & x, GenericContainer & gc ) const
 { this->eval2_DD( zeta, this->get_position( indep ), x, gc ); }
@@ -527,7 +527,7 @@ void eval2_DD( real_type const zeta, string_view indep, real_type & x, GenericCo
  * \param[in] zeta Target value of independent spline
  * \param[in] indep Name of independent spline
  * \param[out] x Computed x-value from intersection
- * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dx³)
+ * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dzeta³)
  */
 void eval2_DDD( real_type const zeta, string_view indep, real_type & x, GenericContainer & gc ) const
 { this->eval2_DDD( zeta, this->get_position( indep ), x, gc ); }
@@ -551,7 +551,7 @@ void eval2( vec_real_type const & zetas, string_view indep, GenericContainer & g
  *
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Name of independent spline
- * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dx)
+ * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dzeta)
  */
 void eval2_D( vec_real_type const & zetas, string_view indep, GenericContainer & gc ) const
 { this->eval2_D( zetas, this->get_position( indep ), gc ); }
@@ -563,7 +563,7 @@ void eval2_D( vec_real_type const & zetas, string_view indep, GenericContainer &
  *
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Name of independent spline
- * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dx²)
+ * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dzeta²)
  */
 void eval2_DD( vec_real_type const & zetas, string_view indep, GenericContainer & gc ) const
 { this->eval2_DD( zetas, this->get_position( indep ), gc ); }
@@ -575,7 +575,7 @@ void eval2_DD( vec_real_type const & zetas, string_view indep, GenericContainer 
  *
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Name of independent spline
- * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dx³)
+ * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dzeta³)
  */
 void eval2_DDD( vec_real_type const & zetas, string_view indep, GenericContainer & gc ) const
 { this->eval2_DDD( zetas, this->get_position( indep ), gc ); }
@@ -608,7 +608,7 @@ void eval2(
  * \param[in] indep Name of independent spline
  * \param[out] x Computed x-value from intersection
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with derivative values (map: spline_name -> dy/dx)
+ * \param[out] gc GenericContainer with derivative values (map: spline_name -> dy/dzeta)
  */
 void eval2_D(
   real_type const         zeta,
@@ -627,7 +627,7 @@ void eval2_D(
  * \param[in] indep Name of independent spline
  * \param[out] x Computed x-value from intersection
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dx²)
+ * \param[out] gc GenericContainer with second derivative values (map: spline_name -> d²y/dzeta²)
  */
 void eval2_DD(
   real_type const         zeta,
@@ -646,7 +646,7 @@ void eval2_DD(
  * \param[in] indep Name of independent spline
  * \param[out] x Computed x-value from intersection
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dx³)
+ * \param[out] gc GenericContainer with third derivative values (map: spline_name -> d³y/dzeta³)
  */
 void eval2_DDD(
   real_type const         zeta,
@@ -678,7 +678,7 @@ void eval2( vec_real_type const & zetas, string_view indep, vec_string_type cons
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Name of independent spline
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dx)
+ * \param[out] gc GenericContainer with vectors of derivatives (map: spline_name -> vector of dy/dzeta)
  */
 void eval2_D( vec_real_type const & zetas, string_view indep, vec_string_type const & columns, GenericContainer & gc )
   const
@@ -692,7 +692,7 @@ void eval2_D( vec_real_type const & zetas, string_view indep, vec_string_type co
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Name of independent spline
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dx²)
+ * \param[out] gc GenericContainer with vectors of second derivatives (map: spline_name -> vector of d²y/dzeta²)
  */
 void eval2_DD( vec_real_type const & zetas, string_view indep, vec_string_type const & columns, GenericContainer & gc )
   const
@@ -706,7 +706,7 @@ void eval2_DD( vec_real_type const & zetas, string_view indep, vec_string_type c
  * \param[in] zetas Vector of target values for independent spline
  * \param[in] indep Name of independent spline
  * \param[in] columns Names of splines to evaluate
- * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dx³)
+ * \param[out] gc GenericContainer with vectors of third derivatives (map: spline_name -> vector of d³y/dzeta³)
  */
 void eval2_DDD( vec_real_type const & zetas, string_view indep, vec_string_type const & columns, GenericContainer & gc )
   const

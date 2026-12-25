@@ -63,6 +63,7 @@ namespace Splines
       m_external_alloc = true;
       m_X              = p_x;
       m_Y              = p_y;
+      m_search.must_reset();
     }
 
     // --------------------------- VIRTUALS -----------------------------------
@@ -114,12 +115,12 @@ namespace Splines
 
     void reserve( integer const npts ) override;
 
-    void build() override { m_search.must_reset(); }
+    void build() override;
 
     void clear() override;
 
     integer  // order
-    coeffs( real_type cfs[], real_type nodes[], bool const transpose ) const override;
+    coeffs( real_type cfs[], real_type nodes[], bool const transpose = false ) const override;
 
     [[nodiscard]] integer order() const override { return 2; }
 

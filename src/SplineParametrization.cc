@@ -34,8 +34,30 @@ namespace Splines
    |
   \*/
 
+  namespace
+  {
+    //! Normalize the cumulative parameter `t` (t[0] = 0, t[npts-1] = total) to [0,1].
+    //! If the total is not strictly positive (all points coincide, or NaN) the
+    //! parametrization falls back to the uniform one, `t_k = k/(npts-1)`.
+    void normalize_or_uniform( integer const npts, real_type t[] )
+    {
+      real_type const total = t[npts - 1];
+      if ( total > 0 && std::isfinite( total ) )
+      {
+        for ( integer k = 1; k < npts - 1; ++k ) t[k] /= total;
+      }
+      else
+      {
+        for ( integer k = 1; k < npts - 1; ++k ) t[k] = static_cast<real_type>( k ) / static_cast<real_type>( npts - 1 );
+      }
+      t[0]        = 0;
+      t[npts - 1] = 1;
+    }
+  }  // namespace
+
   void chordal( integer const dim, integer const npts, real_type const pnts[], integer const ld_pnts, real_type t[] )
   {
+    SPLINE_assert( npts >= 2, "Splines::chordal: npts={} must be >= 2\n", npts );
     t[0]                 = 0;
     real_type const * p0 = pnts;
     for ( integer k = 1; k < npts; ++k )
@@ -48,9 +70,9 @@ namespace Splines
         dst += c * c;
       }
       t[k] = t[k - 1] + sqrt( dst );
+      p0   = p1;
     }
-    for ( integer k = 1; k < npts - 1; ++k ) t[k] /= t[npts - 1];
-    t[npts - 1] = 1;
+    normalize_or_uniform( npts, t );
   }
 
   void centripetal(
@@ -61,6 +83,7 @@ namespace Splines
     real_type const alpha,
     real_type       t[] )
   {
+    SPLINE_assert( npts >= 2, "Splines::centripetal: npts={} must be >= 2\n", npts );
     t[0]                 = 0;
     real_type const * p0 = pnts;
     for ( integer k = 1; k < npts; ++k )
@@ -73,13 +96,14 @@ namespace Splines
         dst += c * c;
       }
       t[k] = t[k - 1] + pow( dst, alpha / 2 );
+      p0   = p1;
     }
-    for ( integer k = 1; k < npts - 1; ++k ) t[k] /= t[npts - 1];
-    t[npts - 1] = 1;
+    normalize_or_uniform( npts, t );
   }
 
   void universal( integer const dim, integer const npts, real_type const pnts[], integer const ld_pnts, real_type t[] )
   {
+    SPLINE_assert( npts >= 2, "Splines::universal: npts={} must be >= 2\n", npts );
     // Initialize t[0] = 0
     t[0] = 0;
 
@@ -100,6 +124,11 @@ namespace Splines
 
     // Calculate total curve length
     real_type const total_length = t[npts - 1];
+    if ( !( total_length > 0 && std::isfinite( total_length ) ) )
+    {
+      normalize_or_uniform( npts, t );  // all points coincide: uniform fallback
+      return;
+    }
 
     // Normalize parameters using universal formula
     // combining cumulative distance and uniformly distributed index
@@ -121,6 +150,7 @@ namespace Splines
     integer const   ld_pnts,
     real_type       t[] )
   {
+    SPLINE_assert( npts >= 2, "Splines::FoleyNielsen/FangHung: npts={} must be >= 2\n", npts );
     // Initialize t[0] = 0
     t[0] = 0;
 
@@ -166,13 +196,13 @@ namespace Splines
       t[k]                       = t[k - 1] + d[k - 1] * correction;
     }
 
-    // Normalize
-    for ( integer k = 1; k < npts - 1; ++k ) t[k] /= t[npts - 1];
-    t[npts - 1] = 1;
+    // Normalize (uniform fallback if the total length is zero)
+    normalize_or_uniform( npts, t );
   }
 
   void FangHung( integer const dim, integer const npts, real_type const pnts[], integer const ld_pnts, real_type t[] )
   {
+    SPLINE_assert( npts >= 2, "Splines::FoleyNielsen/FangHung: npts={} must be >= 2\n", npts );
     // Initialize t[0] = 0
     t[0] = 0;
 
@@ -213,9 +243,8 @@ namespace Splines
       t[k] = t[k - 1] + d[k - 1] * weight;
     }
 
-    // Normalize
-    for ( integer k = 1; k < npts - 1; ++k ) t[k] /= t[npts - 1];
-    t[npts - 1] = 1;
+    // Normalize (uniform fallback if the total length is zero)
+    normalize_or_uniform( npts, t );
   }
 }  // namespace Splines
 

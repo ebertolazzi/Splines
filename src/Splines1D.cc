@@ -46,12 +46,15 @@ namespace Splines
       case SplineType1D::QUINTIC_AKIMA: return std::make_unique<QuinticSpline>( Spline_sub_type::AKIMA, _name );
       case SplineType1D::QUINTIC_VANLEER: return std::make_unique<QuinticSpline>( Spline_sub_type::VANLEER, _name );
       case SplineType1D::QUINTIC_PCHIP: return std::make_unique<QuinticSpline>( Spline_sub_type::PCHIP, _name );
-      case SplineType1D::HERMITE: break;
-      case SplineType1D::SPLINE_SET: break;
+      case SplineType1D::HERMITE: return std::make_unique<HermiteSpline>( _name );
+      case SplineType1D::SPLINE_SET:
       case SplineType1D::SPLINE_VEC: break;
     }
-    return nullptr;
+    SPLINE_error( "Spline1D[{}]: spline type {} cannot be built as a Spline1D\n", _name, to_string( tp ) );
   }
+
+  void Spline1D::error_not_built() const
+  { SPLINE_error( "Spline1D[{}]: spline not built yet (call build() or setup() first)\n", m_name ); }
 
   void Spline1D::setup( GenericContainer const & gc )
   {
@@ -85,11 +88,13 @@ namespace Splines
       tp = SplineType1D::QUINTIC_VANLEER;
     else if ( spl_type == "quintic_pchip" || spl_type == "quintic" )
       tp = SplineType1D::QUINTIC_PCHIP;
+    else if ( spl_type == "hermite" )
+      tp = SplineType1D::HERMITE;
     else
     {
       SPLINE_error(
         "Spline1D::setup[{}] unknown type {}, not in "
-        "[constant,linear,cubic,akima,vanleer,pchip,quintic]\n",
+        "[constant,linear,cubic,akima,vanleer,pchip,quintic,hermite]\n",
         m_name,
         spl_type );
     }
@@ -101,35 +106,14 @@ namespace Splines
   {
     real_type dd[2];
     D( x.val, dd );
-    autodiff::dual1st res;
-    res.val  = dd[0];
-    res.grad = dd[1] * x.grad;
-    return res;
+    return chain_dual( x, dd[0], dd[1] );
   }
 
   autodiff::dual2nd Spline1D::eval( autodiff::dual2nd const & x ) const
   {
     real_type dd[3];
     DD( x.val.val, dd );
-    autodiff::dual2nd res;
-
-    // Impostazione del valore
-    res.val.val = dd[0];  // f(x)
-
-    // Calcolo della derivata prima
-    real_type xg    = x.grad.val;  // x' = derivata prima di x
-    real_type dF_dX = dd[1] * xg;  // f'(x) * x'
-
-    // Impostazione della derivata prima
-    res.val.grad = dF_dX;
-    res.grad.val = dF_dX;
-
-    // Calcolo della derivata seconda
-    // d²F/dX² = f''(x) * (x')² + f'(x) * x''
-    real_type d2F_dX2 = dd[2] * ( xg * xg ) + dd[1] * x.grad.grad;
-    res.grad.grad     = d2F_dX2;
-
-    return res;
+    return chain_dual( x, dd[0], dd[1], dd[2] );
   }
 
 }  // namespace Splines

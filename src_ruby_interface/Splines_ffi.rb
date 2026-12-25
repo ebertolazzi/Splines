@@ -63,58 +63,101 @@ module Splines
   attach_function :SPLINE_eval_D,        [ :double ], :double
   attach_function :SPLINE_eval_DD,       [ :double ], :double
   attach_function :SPLINE_eval_DDD,      [ :double ], :double
+  attach_function :SPLINE_eval_DDDD,     [ :double ], :double
+  attach_function :SPLINE_eval_DDDDD,    [ :double ], :double
 end
 
 class Spline
   attr_reader :id
 
+  # Builds the finalizer proc here, in a class method, so that the proc does
+  # not capture the instance (a finalizer referencing self would keep the
+  # object alive forever and it would never be collected).
+  def self.finalizer( id )
+    proc { ::Splines.SPLINE_delete id }
+  end
+
   def initialize(type="pchip")
-    @id = self.__id__.to_s
+    @id      = self.__id__.to_s
+    @deleted = false
     ok = ::Splines.SPLINE_new @id, type
     if ok != 0 then
       puts "initialize error, check type = #{type}\n"
+    else
+      ObjectSpace.define_finalizer( self, Spline.finalizer( @id ) )
     end
     return @id
   end
 
+  # Explicitly release the C spline. Safe to call more than once; the
+  # finalizer is removed so the C object is never freed twice.
+  def delete
+    return if @deleted
+    @deleted = true
+    ObjectSpace.undefine_finalizer( self )
+    ::Splines.SPLINE_delete @id
+    nil
+  end
+
+  def deleted?
+    @deleted
+  end
+
   def clear
-    ::Splines.SPLINE_select @id
+    select_me
     ::Splines.SPLINE_init
   end
 
   def build
-    ::Splines.SPLINE_select @id
+    select_me
     ::Splines.SPLINE_build
   end
 
   def type
-    ::Splines.SPLINE_select @id
+    select_me
     ::Splines.SPLINE_get_type_name
   end
 
   def push_back( x, y )
-    ::Splines.SPLINE_select @id
+    select_me
     ::Splines.SPLINE_push x, y
   end
 
   def value( x )
-    ::Splines.SPLINE_select @id
+    select_me
     return ::Splines.SPLINE_eval(x)
   end
 
   def D( x )
-    ::Splines.SPLINE_select @id
+    select_me
     return ::Splines.SPLINE_eval_D(x)
   end
 
   def DD( x )
-    ::Splines.SPLINE_select @id
+    select_me
     return ::Splines.SPLINE_eval_DD(x)
   end
 
   def DDD( x )
-    ::Splines.SPLINE_select @id
+    select_me
     return ::Splines.SPLINE_eval_DDD(x)
+  end
+
+  def DDDD( x )
+    select_me
+    return ::Splines.SPLINE_eval_DDDD(x)
+  end
+
+  def DDDDD( x )
+    select_me
+    return ::Splines.SPLINE_eval_DDDDD(x)
+  end
+
+  private
+
+  def select_me
+    raise RuntimeError, "Spline #{@id} already deleted" if @deleted
+    ::Splines.SPLINE_select @id
   end
 
 end

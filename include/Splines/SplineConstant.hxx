@@ -64,6 +64,7 @@ namespace Splines
       m_external_alloc = true;
       m_X              = p_x;
       m_Y              = p_y;
+      m_search.must_reset();
     }
 
     // --------------------------- VIRTUALS -----------------------------------
@@ -75,7 +76,7 @@ namespace Splines
     //!
     //! Build the spline with the data stored
     //!
-    void build() override { m_search.must_reset(); }
+    void build() override;
 
     ///@}
 

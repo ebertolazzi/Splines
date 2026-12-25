@@ -311,36 +311,15 @@ namespace Splines
     {
       real_type dd[2];
       D( x.val, s, dd );
-      autodiff::dual1st res;
-      res.val  = dd[0];
-      res.grad = dd[1] * x.grad;
-      return res;
+      return chain_dual( x, dd[0], dd[1] );
     }
 
     autodiff::dual2nd eval( autodiff::dual2nd const & x, real_type const s ) const
     {
       real_type dd[3];
       DD( x.val.val, s, dd );
-
-      autodiff::dual2nd res;
-
-      // Impostazione del valore della funzione
-      res.val.val = dd[0];  // f(x, s)
-
-      // Calcolo della derivata prima
-      real_type xg    = x.grad.val;  // dx/dX
-      real_type dF_dX = dd[1] * xg;  // f_x(x, s) * dx/dX
-
-      // Impostazione della derivata prima
-      res.val.grad = dF_dX;
-      res.grad.val = dF_dX;
-
-      // Calcolo della derivata seconda
-      // d²F/dX² = f_xx(x, s) * (dx/dX)² + f_x(x, s) * d²x/dX²
-      real_type d2F_dX2 = dd[2] * ( xg * xg ) + dd[1] * x.grad.grad;
-      res.grad.grad     = d2F_dX2;
-
-      return res;
+      // f(x,s) with s a plain scalar: exact chain rule on the x seeds, mixed seeds included
+      return chain_dual( x, dd[0], dd[1], dd[2] );
     }
 
     // Template unificato per tutti i tipi

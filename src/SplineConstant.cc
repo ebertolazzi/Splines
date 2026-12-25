@@ -31,6 +31,13 @@
 namespace Splines
 {
 
+  void ConstantSpline::build()
+  {
+    string const msg = std::format( "ConstantSpline[{}]::build():", m_name );
+    check_X_nondecreasing( m_X, m_npts, msg );
+    m_search.must_reset();
+  }
+
   void ConstantSpline::write_to_stream( ostream_type & s ) const
   {
     integer const nseg = m_npts > 0 ? m_npts - 1 : 0;
@@ -158,23 +165,40 @@ namespace Splines
     y_min.clear();
     y_max.clear();
     SPLINE_assert( m_npts > 0, "ConstantSpline[{}]::y_min_max() empty spline!", m_name );
-    // find max min along the nodes
-    for ( integer i = 1; i < m_npts - 1; ++i )
+    // Only the segment values m_Y[0..npts-2] are meaningful (m_Y[npts-1] is not a
+    // segment value, it may be uninitialised after copy_spline).
+    // Interior segments: strict local extrema.  First/last segment: extremum when
+    // it is >= (max) or <= (min) its only neighbour (a single segment is both).
+    integer const nseg = m_npts - 1;
+    for ( integer j = 0; j < nseg; ++j )
     {
-      real_type const & P0 = m_Y[i - 1];
-      real_type const & P1 = m_Y[i];
-      real_type const & P2 = m_Y[i + 1];
-      if ( P1 > P0 && P1 > P2 )
+      real_type const P1       = m_Y[j];
+      bool const      has_prev = j > 0;
+      bool const      has_next = j < nseg - 1;
+      bool const      border   = !has_prev || !has_next;
+      bool is_max = true;
+      bool is_min = true;
+      if ( has_prev )
+      {
+        is_max = is_max && ( border ? P1 >= m_Y[j - 1] : P1 > m_Y[j - 1] );
+        is_min = is_min && ( border ? P1 <= m_Y[j - 1] : P1 < m_Y[j - 1] );
+      }
+      if ( has_next )
+      {
+        is_max = is_max && ( border ? P1 >= m_Y[j + 1] : P1 > m_Y[j + 1] );
+        is_min = is_min && ( border ? P1 <= m_Y[j + 1] : P1 < m_Y[j + 1] );
+      }
+      if ( is_max )
       {
         y_max.emplace_back( P1 );
-        x_max_pos.emplace_back( m_X[i] );
-        i_max_pos.emplace_back( i );
+        x_max_pos.emplace_back( m_X[j] );
+        i_max_pos.emplace_back( j );
       }
-      else if ( P1 < P0 && P1 < P2 )
+      if ( is_min )
       {
         y_min.emplace_back( P1 );
-        x_min_pos.emplace_back( m_X[i] );
-        i_min_pos.emplace_back( i );
+        x_min_pos.emplace_back( m_X[j] );
+        i_min_pos.emplace_back( j );
       }
     }
   }
@@ -189,6 +213,7 @@ namespace Splines
     if ( S.m_npts <= 0 )
     {
       m_npts = 0;
+      m_search.must_reset();
       return;
     }
 
@@ -205,6 +230,7 @@ namespace Splines
 
     // 6. Copia flag e metadati
     copy_flags( S );
+    m_search.must_reset();
   }
 
 }  // namespace Splines

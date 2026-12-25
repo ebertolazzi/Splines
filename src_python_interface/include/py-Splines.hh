@@ -8,6 +8,7 @@
 #ifndef PY_SPLINES_HH
 #define PY_SPLINES_HH
 
+#include <span>
 #include <string>
 #include <vector>
 
@@ -55,9 +56,20 @@ namespace pySpline
 
     real_type DDDDD( real_type x ) const override { PYBIND11_OVERLOAD_PURE( real_type, Spline, DDDDD, x ); }
 
-    void D( real_type x, real_type dd[2] ) const override { PYBIND11_OVERLOAD_PURE( void, Spline, D, x, dd ); }
+    // The span overloads write into a C++ buffer, which cannot be marshalled
+    // to Python: build them from the (Python-overridable) scalar evaluators.
+    void D( real_type const x, std::span<real_type, 2> dd ) const override
+    {
+      dd[0] = this->eval( x );
+      dd[1] = this->D( x );
+    }
 
-    void DD( real_type x, real_type dd[3] ) const override { PYBIND11_OVERLOAD_PURE( void, Spline, DD, x, dd ); }
+    void DD( real_type const x, std::span<real_type, 3> dd ) const override
+    {
+      dd[0] = this->eval( x );
+      dd[1] = this->D( x );
+      dd[2] = this->DD( x );
+    }
 
     real_type id_eval( integer ni, real_type x ) const override { PYBIND11_OVERLOAD_PURE( real_type, Spline, id_eval, ni, x ); }
 

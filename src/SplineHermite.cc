@@ -31,6 +31,37 @@ namespace Splines
    |                                             |_|
   \*/
 
+  void HermiteSpline::reserve( integer const npts )
+  {
+    CubicSplineBase::reserve( npts );
+    // Yp unknown until provided by the user: NaN makes `build()` detect data-only builds
+    if ( npts > 0 && m_Yp != nullptr ) std::fill_n( m_Yp, npts, std::numeric_limits<real_type>::quiet_NaN() );
+  }
+
+  void HermiteSpline::push_back( real_type const, real_type const )
+  {
+    SPLINE_error(
+      "HermiteSpline[{}]::push_back(x,y): a Hermite spline needs the derivative yp at each node, "
+      "use build(x,y,yp,n) or build(x,y,yp)\n",
+      m_name );
+  }
+
+  void HermiteSpline::build()
+  {
+    string const msg = std::format( "HermiteSpline[{}]::build():", m_name );
+    check_X_nondecreasing( m_X, m_npts, msg );
+    for ( integer i = 0; i < m_npts; ++i )
+    {
+      SPLINE_assert(
+        !std::isnan( m_Yp[i] ),
+        "{} derivative Yp[{}] is not set: a Hermite spline needs the derivative at each node, "
+        "use build(x,y,yp,n) or build(x,y,yp) (data-only build(x,y) is not supported)\n",
+        msg,
+        i );
+    }
+    m_search.must_reset();
+  }
+
   void HermiteSpline::setup( GenericContainer const & gc )
   {
     /*

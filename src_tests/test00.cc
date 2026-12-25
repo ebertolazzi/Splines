@@ -35,6 +35,7 @@
 #include <random>
 #include <cmath>
 #include <algorithm>
+#include <limits>
 
 #ifdef __clang__
 #pragma clang diagnostic ignored "-Wc++98-compat"
@@ -44,6 +45,19 @@ using namespace SplinesLoad;
 using namespace std;
 using Splines::integer;
 using Splines::real_type;
+
+// ---------------------------------------------------------------------------
+// pass/fail bookkeeping (same pattern as test21.cc): main returns 1 if a check fails
+// ---------------------------------------------------------------------------
+static int fails  = 0;
+static int checks = 0;
+
+static void check( bool ok, string const & what )
+{
+  ++checks;
+  fmt::print( "{} {}\n", ok ? "ok  " : "FAIL", what );
+  if ( !ok ) ++fails;
+}
 
 // Funzione per stampare header colorati
 void print_header( const string & title, fmt::color color = fmt::color::cyan )
@@ -149,104 +163,64 @@ public:
     m_si.must_reset();
   }
 
-  // Helper per trovare l'intervallo corretto considerando nodi duplicati
-  // RENDUTO PUBBLICO per essere usato nei test
-
+  // Intervallo atteso, dalla DEFINIZIONE (indipendente dall'algoritmo di SearchInterval, nessuna tolleranza):
+  //  - x in [X[i], X[i+1]) con X[i] < X[i+1]  ->  i   (unico, gli intervalli di ampiezza zero non sono mai restituiti)
+  //  - x < X[0]                               ->  primo intervallo non degenere
+  //  - x >= X[n-1]                            ->  ultimo intervallo non degenere
+  //  - curva chiusa: x viene prima riportato in [X[0], X[n-1]] per periodicita'
   integer find_expected_interval( real_type x ) const
   {
-    if ( m_X.empty() ) return 0;
+    if ( m_npts < 2 ) return 0;
 
-    // Funzione di tolleranza identica a quella usata da SearchInterval
-    auto tolerance = []( real_type a, real_type b ) -> real_type
-    { return 1e-10 * std::max( real_type( 1 ), std::max( std::abs( a ), std::abs( b ) ) ); };
-
-    // Local copy for possible modification
     real_type query_x = x;
-
-    // Gestione out-of-bounds per curve aperte (come SearchInterval)
-    if ( !m_curve_is_closed )
+    if ( m_curve_is_closed )
     {
-      if ( query_x < get_X( 0 ) ) return 0;
-      if ( query_x > get_X( m_npts - 1 ) ) return m_npts - 2;
-    }
-
-    // Gestione wrap-around per curve chiuse (ESATTAMENTE come SearchInterval)
-    if ( m_curve_is_closed && m_npts > 1 )
-    {
-      real_type x_min = get_X( 0 );
-      real_type x_max = get_X( m_npts - 1 );
-      real_type range = x_max - x_min;
-
-      if ( range > 0 )
+      real_type const x_min = get_X( 0 ), x_max = get_X( m_npts - 1 ), range = x_max - x_min;
+      if ( range > 0 && ( query_x > x_max || query_x < x_min ) )
       {
-        if ( query_x > x_max )
-        {
-          query_x = x_min + fmod( query_x - x_min, range );
-          if ( query_x < x_min ) query_x += range;
-        }
-        else if ( query_x < x_min )
-        {
-          query_x = x_min + fmod( query_x - x_min, range );
-          if ( query_x < x_min ) query_x += range;
-        }
+        query_x = x_min + fmod( query_x - x_min, range );
+        if ( query_x < x_min ) query_x += range;
       }
     }
 
-    // Verifica se TUTTI i nodi sono uguali entro tolleranza
-    bool all_equal = true;
-    for ( integer i = 1; i < m_npts; ++i )
-    {
-      if ( std::abs( get_X( i ) - get_X( 0 ) ) > tolerance( get_X( i ), get_X( 0 ) ) )
+    integer first = -1, last = -1;
+    for ( integer i = 0; i + 1 < m_npts; ++i )
+      if ( get_X( i ) < get_X( i + 1 ) )
       {
-        all_equal = false;
-        break;
+        if ( first < 0 ) first = i;
+        last = i;
       }
-    }
+    if ( first < 0 ) return 0;  // tutti i nodi uguali: nessun intervallo valido
 
-    // Caso speciale: tutti i nodi uguali (entro tolleranza)
-    if ( all_equal && m_npts > 1 )
-    {
-      // Comportamento di SearchInterval per nodi tutti uguali:
-      // - Per x <= X[0]: restituisce [0, 1]
-      // - Per x > X[0]: restituisce [n-2, n-1]
-      if ( query_x <= get_X( 0 ) )
-        return 0;
-      else
-        return m_npts - 2;
-    }
-
-    // Binary search per trovare l'ultimo i tale che X[i] <= query_x
-    // IMPORTANTE: questo simula la binary search di SearchInterval (STEP 4)
-    integer k_LO = 0;
-    integer k_HI = m_npts - 1;
-
-    while ( k_HI > k_LO + 1 )
-    {
-      integer k_M = k_LO + ( k_HI - k_LO ) / 2;
-      if ( query_x < get_X( k_M ) )
-        k_HI = k_M;
-      else
-        k_LO = k_M;
-    }
-
-    integer pos = k_LO;
-
-    // STEP 5: Gestione nodi duplicati - backtracking ESATTO come SearchInterval
-    // CRITICAL: usa la STESSA tolleranza di SearchInterval (m_epsilon basato su X[pos])
-    while ( pos > 0 && pos < m_npts - 1 )
-    {
-      real_type eps = 1e-10 * std::max( real_type( 1 ), std::abs( get_X( pos ) ) );
-      if ( std::abs( get_X( pos ) - get_X( pos + 1 ) ) > eps ) break;
-      --pos;
-    }
-
-    // Clamp al range valido
-    return std::max( integer( 0 ), std::min( pos, m_npts - 2 ) );
+    // primo nodo > query_x
+    integer const p = static_cast<integer>( std::upper_bound( m_X.begin(), m_X.end(), query_x ) - m_X.begin() );
+    if ( p == 0 ) return first;
+    if ( p >= m_npts ) return last;
+    return p - 1;
   }
 
+  // Curva chiusa: vicino alla giuntura (x_min ~ x_max) l'arrotondamento di fmod puo' scegliere l'intervallo
+  // dell'una o dell'altra estremita'; un intervallo e' accettabile se contiene il punto riportato a meno di 1e-9 range.
+  bool seam_ok( real_type x, integer found ) const
+  {
+    if ( !m_curve_is_closed || m_npts < 2 || found < 0 || found > m_npts - 2 ) return false;
+    real_type const x_min = get_X( 0 ), x_max = get_X( m_npts - 1 ), range = x_max - x_min;
+    if ( range <= 0 || !( get_X( found ) < get_X( found + 1 ) ) ) return false;
+    real_type q = x;
+    if ( q > x_max || q < x_min )
+    {
+      q = x_min + fmod( q - x_min, range );
+      if ( q < x_min ) q += range;
+    }
+    real_type const tol = 1e-9 * range;
+    if ( q >= get_X( found ) - tol && q <= get_X( found + 1 ) + tol ) return true;
+    // il punto cade sulla giuntura: x_max ~ x_min
+    bool const at_max = std::abs( q - x_max ) <= tol, at_min = std::abs( q - x_min ) <= tol;
+    return ( at_max && found == find_expected_interval( x_min ) ) || ( at_min && found == find_expected_interval( x_max ) );
+  }
 
   // Test di un singolo punto
-  bool test_point( real_type x, integer expected_interval, const string & description = "" )
+  bool test_point( real_type x, integer expected_interval, const string & description = "", bool verbose = true )
   {
     m_stats.total_tests++;
 
@@ -254,10 +228,15 @@ public:
     m_si.find( query );
 
     integer found_interval = query.first;
-    bool    success        = ( found_interval == expected_interval );
+    bool    success        = ( found_interval == expected_interval ) || seam_ok( x, found_interval );
 
     if ( success )
     {
+      if ( !verbose )
+      {
+        m_stats.passed_tests++;
+        return true;
+      }
       fmt::print(
         fg( fmt::color::green ),
         "   ✓ [Test {:3}] x = {:10.6f} → Interval [{:3}, {:3}] {} {}\n",
@@ -310,8 +289,8 @@ public:
       "Testing random points in range [" + fmt::format( "{:.3f}", x_min ) + ", " + fmt::format( "{:.3f}", x_max ) +
       "]" );
 
-    std::random_device                        rd;
-    std::mt19937                              gen( rd() );
+    // seme fisso: l'esito del test deve essere riproducibile (la proprieta' controllata vale per ogni x)
+    std::mt19937                              gen( 20240607u );
     std::uniform_real_distribution<real_type> dist( x_min, x_max );
 
     for ( integer i = 0; i < num_tests; ++i )
@@ -389,6 +368,45 @@ public:
     }
   }
 
+  // Scansione fitta (avanti e indietro) del dominio esteso del 10%: stessa definizione, esito solo se fallisce
+  void test_sweep()
+  {
+    if ( m_npts < 2 ) return;
+    real_type const x_min = get_X( 0 ), range = get_X( m_npts - 1 ) - x_min;
+    if ( range <= 0 ) return;
+    print_info( "Sweeping 1001 points forward and backward over the extended domain (quiet)" );
+    constexpr int N = 1000;
+    for ( int dir = 0; dir < 2; ++dir )
+      for ( int k = 0; k <= N; ++k )
+      {
+        int const       kk = dir == 0 ? k : N - k;
+        real_type const x  = x_min - 0.05 * range + 1.1 * range * kk / N;
+        test_point( x, find_expected_interval( x ), dir == 0 ? "sweep up" : "sweep down", false );
+      }
+  }
+
+  // Un ulp dentro e fuori da ogni nodo interno (curve aperte): il confine di [X[i], X[i+1]) deve essere esatto
+  void test_ulp_neighbours()
+  {
+    if ( m_curve_is_closed || m_npts < 3 ) return;
+    print_info( "Testing one ulp below and above every inner knot (quiet)" );
+    real_type const inf = std::numeric_limits<real_type>::infinity();
+    for ( integer i = 1; i + 1 < m_npts; ++i )
+    {
+      real_type const lo = std::nextafter( get_X( i ), -inf ), hi = std::nextafter( get_X( i ), inf );
+      test_point( lo, find_expected_interval( lo ), "1 ulp below knot", false );
+      test_point( hi, find_expected_interval( hi ), "1 ulp above knot", false );
+    }
+  }
+
+  // Esito aggregato: un solo check per tester
+  void finish()
+  {
+    check(
+      m_stats.failed_tests == 0 && m_stats.total_tests > 0,
+      fmt::format( "{}: {} lookups agree with the definition of the interval", m_curve_name, m_stats.total_tests ) );
+  }
+
   // Esegue tutti i test
   void run_all_tests()
   {
@@ -430,7 +448,11 @@ public:
       test_out_of_bounds();
     }
 
+    test_sweep();
+    test_ulp_neighbours();
+
     m_stats.print();
+    finish();
   }
 };
 
@@ -555,6 +577,20 @@ void test_large_dataset()
     integer   expected = tester.find_expected_interval( x );  // ORA È PUBBLICO
     tester.test_point( x, expected, "large dataset" );
   }
+
+  // Tutti i nodi e tutti i punti medi (nodi strettamente crescenti: intervallo atteso = i), senza stampare
+  for ( integer i = 0; i < n; ++i )
+  {
+    real_type const xk = X[static_cast<size_t>( i )];
+    tester.test_point( xk, tester.find_expected_interval( xk ), "knot", false );
+    if ( i + 1 < n )
+    {
+      real_type const xm = 0.5 * ( xk + X[static_cast<size_t>( i + 1 )] );
+      tester.test_point( xm, tester.find_expected_interval( xm ), "midpoint", false );
+    }
+  }
+  tester.test_ulp_neighbours();
+  tester.finish();
 }
 
 // Test case 9: Caso degenere (tutti i nodi uguali)
@@ -570,6 +606,7 @@ void test_degenerate_case()
 
   // Test alcuni punti
   // Con tutti i nodi uguali, SearchInterval restituirà una eccezione
+  bool threw = false;
   try
   {
     tester.test_point( 0.5, 0, "left of degenerate" );
@@ -578,12 +615,16 @@ void test_degenerate_case()
   }
   catch ( std::exception const & err )
   {
+    threw = true;
     fmt::print( "TEST 9: Degenerate Case expect exception: {}\n", err.what() );
   }
   catch ( ... )
   {
+    threw = true;
     fmt::print( "TEST 9: Degenerate Case expect exception: UNKNOWN\n" );
   }
+  // nessun intervallo di ampiezza positiva esiste: la ricerca non deve inventarne uno
+  check( threw, "Degenerate-10: all nodes equal, the lookup raises an exception" );
 }
 
 // Test case 10: Caso quasi degenere (range molto piccolo)
@@ -670,7 +711,12 @@ int main()
     "    • ALWAYS returns consecutive interval indices [i, i+1]\n"
     "\n" );
 
-  print_header( "TEST SUITE COMPLETED SUCCESSFULLY", fmt::color::green );
+  fmt::print( "{} check(s), {} failure(s)\n", checks, fails );
+  if ( fails == 0 ) { print_header( "TEST SUITE COMPLETED SUCCESSFULLY", fmt::color::green ); }
+  else
+  {
+    print_header( "TEST SUITE FAILED", fmt::color::red );
+  }
 
-  return 0;
+  return fails ? 1 : 0;
 }

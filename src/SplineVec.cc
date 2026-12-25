@@ -28,6 +28,8 @@
 
 #include "Splines.hh"
 
+#include <numbers>
+
 namespace Splines
 {
 
@@ -317,13 +319,17 @@ namespace Splines
     compute_chords();
     integer const nn  = m_npts - 1;
     real_type     acc = 0;
-    for ( integer j = 0; j <= nn; ++j )
+    // compute_chords() fills m_X[0..nn-1] only: m_X[nn] is set below.
+    for ( integer j = 0; j < nn; ++j )
     {
       real_type const l = m_X[j];
       m_X[j]            = acc;
       acc += l;
     }
-    for ( integer j = 1; j < nn; ++j ) m_X[j] /= acc;
+    if ( acc > 0 )
+      for ( integer j = 1; j < nn; ++j ) m_X[j] /= acc;
+    else  // all points coincide: no chord to measure, fall back to uniform knots
+      for ( integer j = 1; j < nn; ++j ) m_X[j] = real_type( j ) / real_type( nn );
     m_X[nn] = 1;
     m_search.must_reset();
   }
@@ -333,13 +339,17 @@ namespace Splines
     compute_chords();
     integer const nn  = m_npts - 1;
     real_type     acc = 0;
-    for ( integer j = 0; j <= nn; ++j )
+    // compute_chords() fills m_X[0..nn-1] only: m_X[nn] is set below.
+    for ( integer j = 0; j < nn; ++j )
     {
       real_type const l = std::sqrt( m_X[j] );
       m_X[j]            = acc;
       acc += l;
     }
-    for ( integer j = 1; j < nn; ++j ) m_X[j] /= acc;
+    if ( acc > 0 )
+      for ( integer j = 1; j < nn; ++j ) m_X[j] /= acc;
+    else  // all points coincide: no chord to measure, fall back to uniform knots
+      for ( integer j = 1; j < nn; ++j ) m_X[j] = real_type( j ) / real_type( nn );
     m_X[nn] = 1;
     m_search.must_reset();
   }
@@ -361,37 +371,31 @@ namespace Splines
     std::vector<real_type> d( n );
     for ( integer i = 0; i < n; ++i ) { d[i] = m_X[i]; }
 
-    // Step 2: Compute turning angles at interior points
+    // Step 2: Compute turning angles at interior points (all components are used).
+    // theta = pi - (interior angle), clamped to pi/2 as in Foley-Nielson:
+    // theta_hat = min( pi - interior_angle, pi/2 ).
     std::vector<real_type> theta( n - 1, real_type( 0 ) );
 
+    real_type const half_pi = std::numbers::pi_v<real_type> / 2;
     for ( integer i = 1; i < n; ++i )
     {
-      // Vectors for consecutive segments
-      // P_i = m_Y[dim][i], where dim is the dimension (0 for x, 1 for y, etc.)
-      // We need to compute the Euclidean distance between points
-
-      // Compute vector v1 = P_i - P_{i-1}
-      real_type v1x = m_Y[0][i] - m_Y[0][i - 1];
-      real_type v1y = ( m_dim > 1 ) ? ( m_Y[1][i] - m_Y[1][i - 1] ) : real_type( 0 );
-      // Add more dimensions if needed
-
-      // Compute vector v2 = P_{i+1} - P_i
-      real_type v2x = m_Y[0][i + 1] - m_Y[0][i];
-      real_type v2y = ( m_dim > 1 ) ? ( m_Y[1][i + 1] - m_Y[1][i] ) : real_type( 0 );
-
-      // Compute norms
-      real_type norm1 = std::sqrt( v1x * v1x + v1y * v1y );
-      real_type norm2 = std::sqrt( v2x * v2x + v2y * v2y );
+      real_type norm1 = 0, norm2 = 0, dot = 0;
+      for ( integer k = 0; k < m_dim; ++k )
+      {
+        real_type const v1 = m_Y[k][i] - m_Y[k][i - 1];  // P_i - P_{i-1}
+        real_type const v2 = m_Y[k][i + 1] - m_Y[k][i];  // P_{i+1} - P_i
+        norm1 += v1 * v1;
+        norm2 += v2 * v2;
+        dot += v1 * v2;
+      }
+      norm1 = std::sqrt( norm1 );
+      norm2 = std::sqrt( norm2 );
 
       if ( norm1 > real_type( 0 ) && norm2 > real_type( 0 ) )
       {
-        // Compute dot product
-        real_type dot = v1x * v2x + v1y * v2y;
-
-        // Compute angle between vectors (in radians)
         real_type cos_theta = dot / ( norm1 * norm2 );
         cos_theta           = std::max( real_type( -1 ), std::min( real_type( 1 ), cos_theta ) );
-        theta[i - 1]        = std::acos( cos_theta );
+        theta[i - 1]        = std::min( std::acos( cos_theta ), half_pi );
       }
       // else: theta remains 0 for degenerate cases
     }
@@ -405,8 +409,8 @@ namespace Splines
       real_type w0 = real_type( 1 );
       if ( n > 1 )
       {
-        // Only right angle contributes
-        w0 += real_type( 1.5 ) * ( theta[0] * d[0] ) / ( d[0] + d[1] );
+        // Only right angle contributes: theta_1 d_1 / ( d_0 + d_1 )
+        w0 += real_type( 1.5 ) * ( theta[0] * d[1] ) / ( d[0] + d[1] );
       }
       weighted_d[0] = d[0] * w0;
     }
@@ -419,8 +423,8 @@ namespace Splines
       // Left angle contribution
       w += real_type( 1.5 ) * ( theta[i - 1] * d[i - 1] ) / ( d[i - 1] + d[i] );
 
-      // Right angle contribution
-      w += real_type( 1.5 ) * ( theta[i] * d[i] ) / ( d[i] + d[i + 1] );
+      // Right angle contribution: theta_{i+1} d_{i+1} / ( d_i + d_{i+1} )
+      w += real_type( 1.5 ) * ( theta[i] * d[i + 1] ) / ( d[i] + d[i + 1] );
 
       weighted_d[i] = d[i] * w;
     }
@@ -434,16 +438,13 @@ namespace Splines
       weighted_d[n - 1] = d[n - 1] * w_last;
     }
 
-    // Step 4: Compute cumulative parameter values
+    // Step 4: Compute cumulative parameter values: m_X[i] = sum_{j<i} weighted_d[j]
     real_type acc = 0;
-    for ( integer i = 0; i <= n; ++i )
+    m_X[0]        = acc;
+    for ( integer i = 1; i <= n; ++i )
     {
-      if ( i == 0 ) { m_X[0] = acc; }
-      else
-      {
-        m_X[i] = acc;
-        acc += weighted_d[i - 1];
-      }
+      acc += weighted_d[i - 1];
+      m_X[i] = acc;
     }
 
     // Step 5: Normalize to [0, 1]
@@ -467,6 +468,14 @@ namespace Splines
 
     integer const n = m_npts - 1;
     integer const d = m_dim;
+
+    if ( n == 1 )
+    {
+      // two points: the only consistent tangent is the chord slope
+      real_type const h = m_X[1] - m_X[0];
+      for ( integer k = 0; k < d; ++k ) m_Yp[k][0] = m_Yp[k][1] = ( m_Y[k][1] - m_Y[k][0] ) / h;
+      return;
+    }
 
     real_type l1, l2, ll, a, b;
     for ( integer j = 1; j < n; ++j )

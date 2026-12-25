@@ -764,9 +764,11 @@ int main()
 
   integer NX = 10;
   integer NY = 11;
-  integer LD = NX;
   bool    f  = true;  // fortran
   bool    t  = true;  // transpose
+  // Leading dimension of the stored matrix (ny x nx when transposed): its row
+  // count for Fortran storage, its column count for C storage.
+  integer LD = ( f != t ) ? NX : NY;
 
   fmt::print( fg( fmt::color::magenta ) | fmt::emphasis::bold, "\n📊 Dataset Information:\n" );
   fmt::print( fg( fmt::color::gray ), "   Grid size: {}x{} points\n", NX, NY );

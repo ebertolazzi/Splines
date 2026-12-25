@@ -25,6 +25,12 @@
 #include "Utils_fmt.hh"
 #include "Utils_FD.hh"
 
+#include <algorithm>
+#include <cmath>
+#include <limits>
+#include <map>
+#include <vector>
+
 using namespace SplinesLoad;
 using namespace std;
 using Splines::integer;
@@ -157,6 +163,303 @@ bool is_approx( real_type a, real_type b, real_type tol_abs, real_type tol_rel )
 
   real_type max_val = std::max( std::abs( a ), std::abs( b ) );
   return diff <= ( max_val * tol_rel );  // Controllo relativo alla grandezza
+}
+
+// ============================================================================
+// Checks (pass/fail bookkeeping, same pattern as test03.cc / test07.cc)
+// ============================================================================
+
+static int fails  = 0;
+static int checks = 0;
+
+static void check( bool ok, string const & what )
+{
+  ++checks;
+  fmt::print( "{} {}\n", ok ? "ok  " : "FAIL", what );
+  if ( !ok ) ++fails;
+}
+
+// ratio = worst (error / tolerance) over a sweep, the check passes when ratio <= 1
+static void check_ratio( real_type ratio, real_type where, string const & what )
+{
+  bool const   ok  = ratio <= 1;
+  string const msg = fmt::format( "{} (max error/tolerance = {:.2e})", what, ratio );
+  check( ok, msg );
+  if ( !ok ) fmt::print( "     worst error/tolerance = {:.3e} near x = {:.12g}\n", ratio, where );
+}
+
+struct Worst
+{
+  real_type ratio = 0;
+  real_type where = 0;
+  void update( real_type err, real_type tol, real_type x )
+  {
+    // a NaN error must fail
+    real_type const r = std::isnan( err ) ? std::numeric_limits<real_type>::infinity() : err / tol;
+    if ( r > ratio )
+    {
+      ratio = r;
+      where = x;
+    }
+  }
+};
+
+static real_type ipow( real_type dx, int k )
+{
+  real_type r = 1;
+  for ( int i = 0; i < k; ++i ) r *= dx;
+  return r;
+}
+
+// k-th derivative (k=0 is the value) of a 1D spline
+static real_type deriv_k( Splines::Spline const & S, int k, real_type x )
+{
+  switch ( k )
+  {
+    case 0: return S.eval( x );
+    case 1: return S.D( x );
+    case 2: return S.DD( x );
+    default: return S.DDD( x );
+  }
+}
+
+// k-th derivative evaluated with the polynomial piece of interval ni (value at the knot from the left or right)
+static real_type id_deriv_k( Splines::Spline const & S, int k, integer ni, real_type x )
+{
+  switch ( k )
+  {
+    case 0: return S.id_eval( ni, x );
+    case 1: return S.id_D( ni, x );
+    default: return S.id_DD( ni, x );
+  }
+}
+
+// 5-point central difference of the (k-1)-th derivative: approximates the k-th derivative.
+// Exact (up to roundoff) when the (k-1)-th derivative is a polynomial of degree <= 4; for the quintic pieces
+// the truncation error of k = 1 is 4 h^4 a (a = leading coefficient).
+static real_type fd_of_lower( Splines::Spline const & S, int k, real_type x, real_type h )
+{
+  return ( -deriv_k( S, k - 1, x + 2 * h ) + 8 * deriv_k( S, k - 1, x + h ) - 8 * deriv_k( S, k - 1, x - h ) +
+           deriv_k( S, k - 1, x - 2 * h ) ) /
+         ( 12 * h );
+}
+
+// Class of continuity at the knots (highest continuous derivative) guaranteed by construction:
+//  - constant: discontinuous, linear: values only
+//  - cubic spline: C2 (tridiagonal system for the second derivative)
+//  - Akima, VanLeer, PCHIP: cubic Hermite pieces with one shared slope per node, hence C1
+//  - quintic: Hermite pieces whose value, first AND second derivative are nodal data shared by the two
+//    neighbouring pieces, hence C2 whatever the method that estimates the slopes (the old "theoretical" table
+//    of this test claimed C3 for CUBIC and C1 for the other sub types, which is not what the construction gives)
+static int continuity_class( Splines::SplineType1D t )
+{
+  using Splines::SplineType1D;
+  switch ( t )
+  {
+    case SplineType1D::CONSTANT: return -1;
+    case SplineType1D::LINEAR: return 0;
+    case SplineType1D::CUBIC: return 2;
+    case SplineType1D::AKIMA:
+    case SplineType1D::VANLEER:
+    case SplineType1D::PCHIP: return 1;
+    default: return 2;
+  }
+}
+
+// Rigorous checks of a 1D spline built from the data (x,y):
+//  - interpolation at the nodes (constant spline: value of the interval starting at the node)
+//  - D, DD, DDD against 5-point finite differences taken inside ONE interval (h = dx/200)
+//  - value / D / DD of the two pieces meeting at an interior knot agree up to the class of the spline
+//  - constant and linear splines: pieces are exactly the data (value jump = data jump, slope = data slope)
+//  - monotone data: constant, linear, PCHIP and VANLEER must give a nondecreasing function
+static void spline_checks(
+  Splines::Spline const & S,
+  string const &          nm,
+  real_type const *       x,
+  real_type const *       y,
+  integer                 n )
+{
+  using Splines::SplineType1D;
+  check( S.num_points() == n, nm + ": number of nodes" );
+  real_type ymax = 0, ymin = y[0], ymaxv = y[0];
+  for ( integer i = 0; i < n; ++i )
+  {
+    ymax  = std::max( ymax, std::abs( y[i] ) );
+    ymin  = std::min( ymin, y[i] );
+    ymaxv = std::max( ymaxv, y[i] );
+  }
+  real_type const yr = ymaxv - ymin;  // scale of the variation of the data
+  SplineType1D const tp = S.type();
+
+  {
+    Worst w;
+    for ( integer i = 0; i < n; ++i )
+    {
+      if ( tp == SplineType1D::CONSTANT && i == n - 1 ) continue;
+      w.update( std::abs( S.eval( x[i] ) - y[i] ), 1e-12 * ymax, x[i] );
+    }
+    check_ratio( w.ratio, w.where, nm + ": interpolates the nodes" );
+  }
+
+  for ( int k = 1; k <= 3; ++k )
+  {
+    Worst w;
+    for ( integer i = 0; i < n - 1; ++i )
+    {
+      real_type const dx = x[i + 1] - x[i];
+      if ( dx <= 0 ) continue;
+      real_type const h = dx / 200;
+      for ( real_type f : { 0.2, 0.5, 0.8 } )
+      {
+        real_type const xe = x[i] + f * dx;
+        w.update( std::abs( deriv_k( S, k, xe ) - fd_of_lower( S, k, xe, h ) ), 1e-6 * yr / ipow( dx, k ), xe );
+      }
+    }
+    check_ratio( w.ratio, w.where, nm + fmt::format( ": derivative of order {} vs finite differences", k ) );
+  }
+
+  // continuity at the interior knots: the two pieces are evaluated AT the knot, so the only error is roundoff
+  // in the piece coefficients, relative to the scale yr/dm^j of the j-th derivative
+  for ( int j = 0; j <= continuity_class( tp ) && j <= 2; ++j )
+  {
+    Worst w;
+    for ( integer i = 1; i < n - 1; ++i )
+    {
+      real_type const dl = x[i] - x[i - 1], dr = x[i + 1] - x[i];
+      if ( dl <= 0 || dr <= 0 ) continue;
+      real_type const dm = std::min( dl, dr );
+      w.update(
+        std::abs( id_deriv_k( S, j, i - 1, x[i] ) - id_deriv_k( S, j, i, x[i] ) ),
+        1e-9 * ( yr / ipow( dm, j ) ),
+        x[i] );
+    }
+    check_ratio( w.ratio, w.where, nm + fmt::format( ": derivative {} is continuous at the knots", j ) );
+  }
+
+  if ( tp == SplineType1D::CONSTANT )
+  {
+    Worst w;
+    for ( integer i = 1; i < n - 1; ++i )
+    {
+      w.update( std::abs( S.id_eval( i - 1, x[i] ) - y[i - 1] ), 1e-12 * ymax, x[i] );
+      w.update( std::abs( S.id_eval( i, x[i] ) - y[i] ), 1e-12 * ymax, x[i] );
+      w.update( std::abs( S.id_D( i, x[i] ) ), 1e-300, x[i] );
+    }
+    check_ratio( w.ratio, w.where, nm + ": pieces are the data values with zero slope" );
+  }
+
+  if ( tp == SplineType1D::LINEAR )
+  {
+    Worst w;
+    for ( integer i = 0; i < n - 1; ++i )
+    {
+      real_type const dx = x[i + 1] - x[i];
+      if ( dx <= 0 ) continue;
+      real_type const slope = ( y[i + 1] - y[i] ) / dx;
+      w.update( std::abs( S.id_D( i, x[i] + dx / 3 ) - slope ), 1e-12 * ( yr / dx ), x[i] );
+      w.update( std::abs( S.id_DD( i, x[i] + dx / 3 ) ), 1e-300, x[i] );
+    }
+    check_ratio( w.ratio, w.where, nm + ": slope of each piece is the data secant" );
+  }
+
+  bool nondecreasing = true;
+  for ( integer i = 0; i + 1 < n; ++i ) nondecreasing = nondecreasing && y[i + 1] >= y[i];
+  if ( nondecreasing && ( tp == SplineType1D::CONSTANT || tp == SplineType1D::LINEAR || tp == SplineType1D::PCHIP ||
+                          tp == SplineType1D::VANLEER ) )
+  {
+    Worst w;
+    for ( integer i = 0; i < n - 1; ++i )
+    {
+      real_type const dx = x[i + 1] - x[i];
+      if ( dx <= 0 ) continue;
+      real_type prev = S.eval( x[i] );
+      for ( int m = 1; m <= 50; ++m )
+      {
+        real_type const xe  = x[i] + dx * m / 50;
+        real_type const cur = S.eval( xe );
+        w.update( std::max( prev - cur, real_type( 0 ) ), 1e-12 * ymax, xe );
+        w.update( std::max( -S.D( xe ), real_type( 0 ) ), 1e-10 * yr / dx, xe );
+        prev = cur;
+      }
+    }
+    check_ratio( w.ratio, w.where, nm + ": preserves monotone data" );
+  }
+}
+
+// Exact reproduction of polynomials. The nodes are NOT uniform.
+//  - linear spline and all the Hermite-type splines (Akima, VanLeer, PCHIP, and the quintic with those slope
+//    estimators): degree 1 (the slope estimators return the secant for collinear data)
+//  - cubic spline (default end condition EXTRAPOLATE, i.e. third derivative extrapolated): degree <= 3
+//  - quintic with CUBIC slopes: degree <= 2. The first derivatives are exact for degree <= 3, the second ones come
+//    from WENO5_build, which uses uniform grid stencils and is clamped between the two secants of the first
+//    derivative: for a linear first derivative both secants are equal, so the clamp makes the second derivative
+//    exact, for a quadratic one (degree 3) it is only first order accurate on a non uniform grid and the quintic
+//    does NOT reproduce cubic polynomials (observed value error 6e-3 on the nodes below)
+static void polynomial_checks()
+{
+  fmt::print( "\npolynomial reproduction on a non uniform grid\n" );
+  static real_type const xn[] = { -2.0, -1.7, -1.1, -0.5, 0.2, 0.6, 1.3, 1.8, 2.0 };
+  integer const          n    = 9;
+
+  struct Poly
+  {
+    char const *    name;
+    TestFunctionPtr f, d1, d2;
+    int             degree;
+  };
+  vector<Poly> const polys = { { "deg 1", test_poly1, test_poly1_D, test_poly1_DD, 1 },
+                               { "deg 2", test_poly2, test_poly2_D, test_poly2_DD, 2 },
+                               { "deg 3", test_poly3, test_poly3_D, test_poly3_DD, 3 } };
+
+  struct Case
+  {
+    Splines::Spline * S;
+    string            name;
+    int               degree;
+  };
+  Splines::LinearSpline   li;
+  Splines::CubicSpline    cs;
+  Splines::AkimaSpline    ak;
+  Splines::VanLeerSpline  vl;
+  Splines::PchipSpline    pc;
+  Splines::QuinticSpline  qc( Spline_sub_type::CUBIC, "q_cubic" );
+  Splines::QuinticSpline  qa( Spline_sub_type::AKIMA, "q_akima" );
+  Splines::QuinticSpline  qv( Spline_sub_type::VANLEER, "q_vanleer" );
+  Splines::QuinticSpline  qp( Spline_sub_type::PCHIP, "q_pchip" );
+  vector<Case> const      cases = { { &li, "Linear", 1 },        { &cs, "Cubic", 3 },
+                                    { &ak, "Akima", 1 },         { &vl, "VanLeer", 1 },
+                                    { &pc, "Pchip", 1 },         { &qc, "Quintic (CUBIC)", 2 },
+                                    { &qa, "Quintic (AKIMA)", 1 }, { &qv, "Quintic (VANLEER)", 1 },
+                                    { &qp, "Quintic (PCHIP)", 1 } };
+
+  for ( auto const & c : cases )
+  {
+    for ( auto const & p : polys )
+    {
+      if ( p.degree > c.degree ) continue;
+      c.S->clear();
+      c.S->reserve( n );
+      for ( integer i = 0; i < n; ++i ) c.S->push_back( xn[i], p.f( xn[i] ) );
+      c.S->build();
+
+      // scales: |f|, |f'|, |f''| over the domain [-2,2] (bounded by 15, 17, 20 for degree <= 3)
+      Worst w0, w1, w2;
+      for ( integer i = 0; i + 1 < n; ++i )
+      {
+        for ( real_type f : { 0.13, 0.5, 0.87 } )
+        {
+          real_type const xe = xn[i] + f * ( xn[i + 1] - xn[i] );
+          w0.update( std::abs( c.S->eval( xe ) - p.f( xe ) ), 1e-11 * 15, xe );
+          w1.update( std::abs( c.S->D( xe ) - p.d1( xe ) ), 1e-11 * 17, xe );
+          if ( c.degree >= 2 ) w2.update( std::abs( c.S->DD( xe ) - p.d2( xe ) ), 1e-10 * 20, xe );
+        }
+      }
+      check_ratio( w0.ratio, w0.where, fmt::format( "{} reproduces {}: value", c.name, p.name ) );
+      check_ratio( w1.ratio, w1.where, fmt::format( "{} reproduces {}: first derivative", c.name, p.name ) );
+      if ( c.degree >= 2 )
+        check_ratio( w2.ratio, w2.where, fmt::format( "{} reproduces {}: second derivative", c.name, p.name ) );
+    }
+  }
 }
 
 // ============================================================================
@@ -484,6 +787,8 @@ int main()
   // Store overall results for summary
   map<string, vector<DerivativeContinuityResult>> all_results;
 
+  polynomial_checks();
+
   for ( integer k = 0; k < 7; ++k )
   {
     fmt::print( fg( fmt::color::magenta ) | fmt::emphasis::bold, "\n\n📊 DATASET {} ANALYSIS\n", k );
@@ -567,6 +872,10 @@ int main()
       spline_ptr->build();
     }
 
+    // Rigorous checks on every spline built from this dataset
+    for ( auto & [spline_ptr, name] : splines )
+      spline_checks( *spline_ptr, fmt::format( "dataset {} ({}) {}", k, dataset_name, name ), xx, yy, npts );
+
     // Test derivative continuity for each spline
     vector<DerivativeContinuityResult> dataset_results;
 
@@ -580,6 +889,13 @@ int main()
 
       DerivativeContinuityResult result = test_spline( *spline_ptr, name );
       dataset_results.push_back( result );
+
+      // the derivatives up to the guaranteed class must be continuous at every interior knot
+      // (counter d = 0 is D1: it must vanish for every class >= 1)
+      for ( int d = 0; d < continuity_class( spline_ptr->type() ) && d < 5; ++d )
+        check(
+          result.discontinuity_points[static_cast<size_t>( d )] == 0,
+          fmt::format( "dataset {} {}: no discontinuity of D{} (mixed abs/rel test)", k, name, d + 1 ) );
 
       // Check if all derivatives are continuous
       bool all_continuous = true;
@@ -633,8 +949,8 @@ int main()
   map<string, string> theoretical_continuity = { { "Constant", "C⁻¹" },       { "Linear", "C⁰" },
                                                  { "Akima", "C¹" },           { "Cubic", "C²" },
                                                  { "VanLeer", "C¹" },         { "Pchip", "C¹" },
-                                                 { "Quintic (CUBIC)", "C³" }, { "Quintic (PCHIP)", "C¹" },
-                                                 { "Quintic (AKIMA)", "C¹" }, { "Quintic (VANLEER)", "C²" } };
+                                                 { "Quintic (CUBIC)", "C²" }, { "Quintic (PCHIP)", "C²" },
+                                                 { "Quintic (AKIMA)", "C²" }, { "Quintic (VANLEER)", "C²" } };
 
   integer sz = static_cast<integer>( all_results.size() );
   for ( const auto & [spline_name, results] : all_results )
@@ -802,8 +1118,8 @@ int main()
     "2. Constant splines: Should be C⁻¹ (discontinuous). Discontinuities in function values expected.\n"
     "3. Cubic/VanLeer splines: Should be C¹ (once differentiable). Should have continuous D¹.\n"
     "4. Akima/Pchip splines: Should be C¹ (once differentiable). Should have continuous D¹.\n"
-    "5. Quintic splines: Should be C³ (thrice differentiable) for CUBIC subtype.\n"
-    "                  Should be C¹ for PCHIP VANLEER and AKIMA subtypes (inherit base spline continuity).\n"
+    "5. Quintic splines: value, first and second derivative are nodal data shared by neighbouring pieces,\n"
+    "                  hence C² for every sub type (CUBIC, PCHIP, VANLEER, AKIMA).\n"
     "\n\n" );
 
   fmt::print( fg( fmt::color::yellow ) | fmt::emphasis::bold, "⚠ NOTES:\n\n" );
@@ -820,5 +1136,6 @@ int main()
     fg( fmt::color::light_green ) | fmt::emphasis::bold,
     "🎉 Derivative continuity analysis completed successfully! 🎉\n" );
 
-  return 0;
+  fmt::print( "{} check(s), {} failure(s)\n", checks, fails );
+  return fails ? 1 : 0;
 }

@@ -682,36 +682,9 @@ namespace Splines
      */
     autodiff::dual2nd eval( autodiff::dual2nd const & x, integer const i ) const
     {
-      // Estrai il valore reale di x e la sua derivata prima
-      real_type xv = x.val.val;   // valore reale di x
-      real_type xg = x.grad.val;  // derivata prima di x: dx/dX
-
-      // Calcola la funzione e le sue derivate nel punto xv
-      real_type f_val = eval( xv, i );     // valore della funzione f(x)
-      real_type dfx   = eval_D( xv, i );   // f'(x) = df/dx
-      real_type ddfx  = eval_DD( xv, i );  // f''(x) = d²f/dx²
-
-      // Costruisci l'oggetto dual2nd risultante
-      autodiff::dual2nd res;
-
-      // Imposta il valore della funzione
-      res.val.val = f_val;
-
-      // Calcola la derivata prima: dF/dX = f'(x) * (dx/dX)
-      real_type dF_dX = dfx * xg;
-
-      // Imposta la derivata prima
-      res.val.grad = dF_dX;  // per coerenza interna
-      res.grad.val = dF_dX;  // derivata prima
-
-      // Calcola la derivata seconda:
-      // d²F/dX² = f''(x) * (dx/dX)² + f'(x) * d²x/dX²
-      real_type d2F_dX2 = ddfx * ( xg * xg ) + dfx * x.grad.grad;
-
-      // Imposta la derivata seconda
-      res.grad.grad = d2F_dX2;
-
-      return res;
+      // chain rule at the dual number x = ( (a, b), (c, d) ): the two seeds b and c are kept distinct
+      real_type const xv = x.val.val;
+      return chain_dual( x, eval( xv, i ), eval_D( xv, i ), eval_DD( xv, i ) );
     }
 
     /**

@@ -102,6 +102,9 @@ namespace Splines
           m_nx );
         for ( integer ix = 0; ix < m_nx; ++ix )
           for ( integer iy = 0; iy < m_ny; ++iy ) z_node_ref( ix, iy ) = Z( iy, ix );
+        // only the used ny x nx block: Z may be larger than the grid
+        m_Z_max = Z.topLeftCorner( m_ny, m_nx ).maxCoeff();
+        m_Z_min = Z.topLeftCorner( m_ny, m_nx ).minCoeff();
       }
       else
       {
@@ -115,9 +118,10 @@ namespace Splines
           m_ny );
         for ( integer ix = 0; ix < m_nx; ++ix )
           for ( integer iy = 0; iy < m_ny; ++iy ) z_node_ref( ix, iy ) = Z( ix, iy );
+        // only the used nx x ny block: Z may be larger than the grid
+        m_Z_max = Z.topLeftCorner( m_nx, m_ny ).maxCoeff();
+        m_Z_min = Z.topLeftCorner( m_nx, m_ny ).minCoeff();
       }
-      m_Z_max = Z.maxCoeff();
-      m_Z_min = Z.minCoeff();
     }
 
     void load_Z( real_type const z[], integer const ldZ, bool fortran_storage, bool transposed );
@@ -368,21 +372,15 @@ namespace Splines
     /// \param nx  number of grid points along the x-direction
     /// \param ny  number of grid points along the y-direction
     ///
+    /// The template is constrained on the callable signatures, so that calls such as
+    /// `build( x, y, z, fortran_storage, transposed )` with (non const) `std::vector`
+    /// arguments select the vector overload instead of this one.
     template <typename XFunc, typename YFunc, typename ZFunc>
+      requires(
+        std::is_invocable_r_v<real_type, XFunc, integer> && std::is_invocable_r_v<real_type, YFunc, integer> &&
+        std::is_invocable_r_v<real_type, ZFunc, integer, integer> )
     void build( XFunc && X, YFunc && Y, ZFunc && Z, integer const nx, integer const ny )
     {
-      static_assert(
-        std::is_invocable_r_v<real_type, XFunc, integer>,
-        "build(): X(i) must be callable and return real_type" );
-
-      static_assert(
-        std::is_invocable_r_v<real_type, YFunc, integer>,
-        "build(): Y(j) must be callable and return real_type" );
-
-      static_assert(
-        std::is_invocable_r_v<real_type, ZFunc, integer, integer>,
-        "build(): Z(ix, iy) must be callable and return real_type" );
-
       resize( nx, ny );
 
       for ( integer i = 0; i < nx; ++i ) { mX.coeffRef( i ) = std::invoke( std::forward<XFunc>( X ), i ); }
@@ -450,7 +448,9 @@ namespace Splines
       bool            fortran_storage = false,
       bool            transposed      = false )
     {
-      integer ldZ = fortran_storage ? nx : ny;
+      // Stored map is nx x ny, or ny x nx when transposed: the leading dimension is
+      // its row count for Fortran storage and its column count for C storage.
+      integer ldZ = ( fortran_storage != transposed ) ? nx : ny;
       build( x, 1, y, 1, z, ldZ, nx, ny, fortran_storage, transposed );
     }
 
@@ -502,7 +502,9 @@ namespace Splines
         nz,
         nx,
         ny );
-      integer ldZ = fortran_storage ? nx : ny;
+      // Stored map is nx x ny, or ny x nx when transposed: the leading dimension is
+      // its row count for Fortran storage and its column count for C storage.
+      integer ldZ = ( fortran_storage != transposed ) ? nx : ny;
       build( x.data(), 1, y.data(), 1, z.data(), ldZ, nx, ny, fortran_storage, transposed );
     }
 
@@ -542,7 +544,9 @@ namespace Splines
         nz,
         nx,
         ny );
-      integer ldZ = fortran_storage ? nx : ny;
+      // Stored map is nx x ny, or ny x nx when transposed: the leading dimension is
+      // its row count for Fortran storage and its column count for C storage.
+      integer ldZ = ( fortran_storage != transposed ) ? nx : ny;
       this->build( z.data(), ldZ, nx, ny, fortran_storage, transposed );
     }
 

@@ -215,26 +215,24 @@ namespace Splines
     SPLINE_assert( m_npts > 1, "Spline[{}]::set_range: empty spline or only one point", m_name );
 
     // Calcolo range attuale (delta)
-    real_type const dx_old = m_X[m_npts - 1] - m_X[0];
+    real_type const X0     = m_X[0];
+    real_type const dx_old = m_X[m_npts - 1] - X0;
+    SPLINE_assert( dx_old > 0, "Spline[{}]::set_range: degenerate old range [{},{}]", m_name, X0, m_X[m_npts - 1] );
 
-    // Opzionale: Protezione divisione per zero se la spline è collassata su un punto
-    // SPLINE_assert( std::abs(dx_old) > epsilon, ... );
+    // x_new = xmin + S * ( x_old - X0 )
+    real_type const S = ( xmax - xmin ) / dx_old;
+    for ( integer i = 0; i < m_npts; ++i ) m_X[i] = xmin + S * ( m_X[i] - X0 );
 
-    real_type const S  = ( xmax - xmin ) / dx_old;
-    real_type const Tx = xmin - S * m_X[0];
-
-    // EIGEN IMPLEMENTATION
-    // Usiamo Eigen::Array invece di Matrix perché l'operazione è element-wise (scalare)
-    // Map crea una vista sui dati esistenti senza copiare memoria.
-    MapVector map_X{ m_X, m_npts };
-
-    // Operazione in-place: x[i] = x[i] * S + Tx
-    // Eigen utilizzerà istruzioni vettoriali (es. vfmadd su AVX2)
-    map_X = map_X * S + Tx;
+    // extremes are exact
+    m_X[0]          = xmin;
+    m_X[m_npts - 1] = xmax;
+    m_search.must_reset();
   }
 
   void Spline::dump( ostream_type & s, integer const nintervals, string_view header ) const
   {
+    SPLINE_assert( nintervals > 0, "Spline[{}]::dump: nintervals={} must be > 0\n", m_name, nintervals );
+    SPLINE_assert( m_npts > 0, "Spline[{}]::dump: empty spline\n", m_name );
     s << header << '\n';
     real_type const dx = ( x_max() - x_min() ) / nintervals;
     for ( integer i = 0; i <= nintervals; ++i )

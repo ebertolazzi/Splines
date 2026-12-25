@@ -61,9 +61,11 @@ current segment instead of re-searching, ~3-4x faster than the scalar loop.
 
 ## Building
 
-Requires **CMake ≥ 3.25** and a **C++20** compiler (Clang, GCC, or MSVC).
-Dependencies are resolved from sibling checkouts when available, otherwise
-they are fetched automatically via `FetchContent`:
+Requires **CMake ≥ 3.28** and a **C++20** compiler (Clang, GCC, or MSVC).
+Dependencies are resolved from sibling checkouts (`../GC`, `../UtilsLite`,
+`../quarticRootsFlocke`, ...) when they are at the requested ref; otherwise
+they are fetched via `FetchContent`, but only if
+`-DSPLINES_ALLOW_NETWORK_FETCH=ON` is given:
 [nlohmann/json](https://github.com/nlohmann/json),
 [GenericContainer](https://github.com/pbosetti/GenericContainer),
 [UtilsLite](https://github.com/pbosetti/UtilsLite), and
@@ -84,6 +86,10 @@ cmake --install build --prefix /path/to/prefix  # install
 cmake --build build --target package            # cpack: .tar.gz / .zip
 ```
 
+> **macOS**: universal (`arm64;x86_64`) binaries are built by default
+> (`UTILS_BUILD_FAT=ON`). Compilers that cannot target both architectures,
+> such as Homebrew GCC, need `-DUTILS_BUILD_FAT=OFF`.
+
 > **NOTE**: `build.sh` (macOS/Linux) and `build.ps1` (Windows) wrap the
 > commands above into a single call, e.g. `./build.sh test Release`.
 
@@ -92,12 +98,15 @@ Useful configure-time options:
 | Option | Default | Effect |
 |---|---|---|
 | `BUILD_SHARED_LIBS` | `OFF` | Build a shared (`.so`/`.dylib`/`.dll`) instead of a static library |
-| `BUILD_TESTING` | `ON` | Build the `test00`..`test18` executables |
+| `BUILD_TESTING` | `ON` (top-level) | Build the `test00`..`test25` executables |
 | `SPLINES_INSTALL` | `ON` (top-level) | Generate install/package rules |
 | `SPLINES_BUILD_BENCHMARKS` | `ON` (top-level) | Build `bin/bench_eval` (micro-benchmark, run manually) |
+| `SPLINES_ENABLE_SANITIZERS` | `OFF` | Build the Debug configuration with AddressSanitizer + UndefinedBehaviorSanitizer |
+| `SPLINES_ALLOW_NETWORK_FETCH` | `OFF` | Allow `FetchContent` to download dependencies missing from the sibling checkouts |
+| `UTILS_BUILD_FAT` | `ON` on Apple | Build universal binaries for `UTILS_FAT_ARCHITECTURES` (`arm64;x86_64`) |
 | `SPLINES_STRICT_WARNINGS` | `OFF` | Compile the Splines target with `-Wconversion`/`-Wsign-conversion`/`-Wshadow`/`-Wdouble-promotion` (GCC/Clang) |
-| `SPLINES_UPDATE_3RDPARTY` | `ON` (top-level) | Refresh `lib3rd/include` from the resolved dependency trees at configure time |
-| `SPLINES_POPULATE_TOOLBOX` | `ON` (top-level) | Rebuild `toolbox/src` from local or FetchContent dependency trees at configure time |
+| `SPLINES_UPDATE_3RDPARTY` | `OFF` | Refresh `lib3rd/include` from the resolved dependency trees at configure time |
+| `SPLINES_POPULATE_TOOLBOX` | `OFF` | Rebuild `toolbox/src` from local or FetchContent dependency trees at configure time |
 
 `lib3rd/lib` still receives the compiled third-party libraries as part of the
 normal build; `lib3rd/include` is now managed by `cmake/Update3rdParties.cmake`
@@ -198,8 +207,43 @@ Or just:
 ./build.sh test
 ```
 
-`test00` through `test18` cover each curve/surface type, the C interface,
-and the `nlohmann::json` / `GenericContainer` bridges (`test18`).
+`test00` through `test25` cover each curve/surface type, the C interface,
+and the `nlohmann::json` / `GenericContainer` bridges (`test18`). Every test
+checks its results against properties that must hold (interpolation at the
+nodes, derivatives against finite differences, continuity, exact polynomial
+reproduction, consistency between equivalent APIs) and returns a nonzero exit
+code on failure; `test21`..`test25` are regression tests for the fixes listed
+below.
+
+## Behaviour changes in Splines 2.0
+
+Code built against earlier versions must be recompiled, and may need changes:
+
+- `Spline::set_range` is `virtual` (Cubic and Quintic splines rescale their
+  stored derivatives by `1/S` and `1/S²`), and `Spline::set_origin` is no
+  longer `const`.
+- `is_monotone()` means *strictly* monotone. `monotonicity()` returns the
+  full classification: `-2` non-monotone data, `-1` non-monotone spline,
+  `0` monotone but not strictly, `1` strictly monotone.
+- The not-a-knot cubic spline reproduces cubics exactly on any grid; 3
+  points give the interpolating parabola and 2 points the line.
+- Nodes must be non-decreasing: decreasing `X` is rejected by every build
+  method. Duplicate nodes are still allowed; an isolated node between two
+  duplicates gets `Yp = 0`.
+- `HermiteSpline` must be given the nodal derivatives: `build(x, y)` and
+  `push_back` raise an error.
+- Accessors of an unbuilt `Spline1D` / `Spline2D` raise an error instead of
+  dereferencing a null pointer; `dump(0)` raises an error.
+- `SplineSet`: duplicate column names are rejected; if `build`/`setup` fails
+  after validation the set is left empty. The `GenericContainer` overloads of
+  `eval2_D`, `eval2_DD`, `eval2_DDD` return derivatives with respect to the
+  independent variable ζ, like the array overloads, and `eval2_D*` raise an
+  error where the independent spline has zero slope.
+- `SplineVec`: Foley knots follow Foley–Nielson (knot values change);
+  chord-length and centripetal knots fall back to uniform knots when all
+  points coincide.
+- Autodiff (`dual1st`, `dual2nd`) evaluation applies the full second-order
+  chain rule, also with mixed seeds.
 
 ## License
 
