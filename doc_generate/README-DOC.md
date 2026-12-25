@@ -49,6 +49,16 @@ This runs, in order: `doxygen` on `Doxyfile_custom` (C++ headers in
 (e.g. undocumented members) are written to `doxygen_warnings.log` and
 `doxygen2_warnings.log`; both should be empty.
 
+The Sphinx theme is `pydata-sphinx-theme` (light/dark switch, top navbar,
+search). doxysphinx scopes the Doxygen CSS under `.doxygen-content`, which
+disables Doxygen's own dark mode: `_static/doxygen-dark.css` re-declares the
+dark colors of `doxygen.css`/`doxygen-awesome.css` for the theme's dark mode
+(regenerate it if Doxygen or doxygen-awesome change their variables).
+`matlab_mainpage.md` is the Doxygen main page of the MATLAB reference and
+`python.md` documents the pybind11 module (written by hand: the bindings have
+no docstrings). Doxygen runs single-threaded (`NUM_PROC_THREADS = 1`) because
+doxygen 1.18 crashes randomly with parallel threads.
+
 When complete, the website is then viewable in your browser::
 
 ```

@@ -4,8 +4,8 @@
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-blue.svg)
 ![CMake](https://img.shields.io/badge/CMake-3.25%2B-informational.svg)
 
-**A C++ library for univariate and bivariate spline interpolation** — linear,
-Akima, Bessel, cubic, Hermite, PCHIP, and quintic curves, plus bilinear,
+**A C++ library for univariate and bivariate spline interpolation** — constant, linear,
+Akima, cubic, Hermite, PCHIP, Van Leer, and quintic curves, plus bilinear,
 bicubic, and biquintic surfaces, all built from raw arrays, `nlohmann::json`,
 YAML/JSON via `GenericContainer`, or a plain C interface for non-C++ hosts.
 
@@ -51,8 +51,8 @@ current segment instead of re-searching, ~3-4x faster than the scalar loop.
 
 ## Curve and surface types
 
-- Univariate (`Splines::Spline` subclasses): Linear, Akima, Bessel, Cubic,
-  Hermite, PCHIP (non-oscillatory), Quintic
+- Univariate (`Splines::Spline` subclasses): Constant, Linear, Akima, Cubic,
+  Hermite, PCHIP (non-oscillatory), Van Leer, Quintic
 - Bivariate (`Splines::SplineSurf` subclasses): Bilinear, Bicubic, Biquintic
 - `Splines::SplineSet` groups several 1D splines that share the same
   independent variable (e.g. a parametric path), building/evaluating them
@@ -165,7 +165,7 @@ Splines from another CMake project.
 ## The C interface
 
 `Splines/SplinesCinterface.h` exposes a handle-based C API
-(`Spline_new`, `Spline_build`, `Spline_eval`, ...) for embedding in
+(`SPLINE_new`, `SPLINE_push`, `SPLINE_build`, `SPLINE_eval`, ...) for embedding in
 non-C++ hosts — it's part of the same `Splines::Splines` target, no
 separate library to link. The C API is internally synchronized (each call
 is atomic), so it is memory-safe under concurrent use; it remains logically

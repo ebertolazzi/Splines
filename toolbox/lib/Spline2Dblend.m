@@ -196,7 +196,7 @@ classdef Spline2Dblend < handle
     %>
     %> `x` and `y` are salar or vector or matrix of the same size
     %>
-    function Dyy = eval_Dyy( self, x, y )
+    function Dyy = eval_Dyy( self, x, y, s )
       Dyy = Spline2DblendMexWrapper( 'eval_Dyy', self.objectHandle, x, y, s );
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

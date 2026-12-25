@@ -110,13 +110,7 @@ directly from `Spline`.
 `coeffs` returns the coefficients of the piecewise polynomial
 $\sum_k c_{i,k}(x-x_i)^k$ as a flat list, in the layout described in
 `Splines::Spline::coeffs` (`transpose=False`: `cfs[i + k*nseg]`;
-`transpose=True`: `cfs[i*order + k]`), and the list of breakpoints.
-
-:::{warning}
-The current wrapper allocates `num_points()-1` breakpoints for `coeffs`,
-while the C++ method writes `num_points()` of them; the last breakpoint is
-missing from the returned list (and is written past the end of the buffer).
-:::
+`transpose=True`: `cfs[i*order + k]`), and the list of all `num_points()` breakpoints.
 
 ### Additional methods
 

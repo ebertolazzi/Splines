@@ -124,7 +124,7 @@ namespace pySpline
           integer                n_nodes = self.num_points() - 1;
           integer                n_order = self.order();
           std::vector<real_type> cfs( n_order * n_nodes );
-          std::vector<real_type> nodes( n_nodes );
+          std::vector<real_type> nodes( n_nodes + 1 ); // coeffs() writes all num_points() nodes
           self.coeffs( cfs.data(), nodes.data(), transpose );
           return std::make_tuple( cfs, nodes );
         },

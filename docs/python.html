@@ -628,13 +628,7 @@ directly from <code class="docutils literal notranslate"><span class="pre">Splin
 <p><code class="docutils literal notranslate"><span class="pre">coeffs</span></code> returns the coefficients of the piecewise polynomial
 <span class="math notranslate nohighlight">\(\sum_k c_{i,k}(x-x_i)^k\)</span> as a flat list, in the layout described in
 <code class="docutils literal notranslate"><span class="pre">Splines::Spline::coeffs</span></code> (<code class="docutils literal notranslate"><span class="pre">transpose=False</span></code>: <code class="docutils literal notranslate"><span class="pre">cfs[i</span> <span class="pre">+</span> <span class="pre">k*nseg]</span></code>;
-<code class="docutils literal notranslate"><span class="pre">transpose=True</span></code>: <code class="docutils literal notranslate"><span class="pre">cfs[i*order</span> <span class="pre">+</span> <span class="pre">k]</span></code>), and the list of breakpoints.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>The current wrapper allocates <code class="docutils literal notranslate"><span class="pre">num_points()-1</span></code> breakpoints for <code class="docutils literal notranslate"><span class="pre">coeffs</span></code>,
-while the C++ method writes <code class="docutils literal notranslate"><span class="pre">num_points()</span></code> of them; the last breakpoint is
-missing from the returned list (and is written past the end of the buffer).</p>
-</div>
+<code class="docutils literal notranslate"><span class="pre">transpose=True</span></code>: <code class="docutils literal notranslate"><span class="pre">cfs[i*order</span> <span class="pre">+</span> <span class="pre">k]</span></code>), and the list of all <code class="docutils literal notranslate"><span class="pre">num_points()</span></code> breakpoints.</p>
 </section>
 <section id="additional-methods">
 <h3>Additional methods<a class="headerlink" href="#additional-methods" title="Link to this heading">#</a></h3>

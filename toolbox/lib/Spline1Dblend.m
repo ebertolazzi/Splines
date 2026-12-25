@@ -99,7 +99,7 @@
     %>   p_D = spl.eval_D( x, s );
     %> ```
     %>
-    function dp = eval_D( self, x )
+    function dp = eval_D( self, x, s )
       dp = Spline1DblendMexWrapper( 'eval_D', self.objectHandle, x, s );
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -143,7 +143,7 @@
     %>   p_DDDDD = spl.eval_DDDDD( x, s );
     %> ```
     %>
-    function dddddp = eval_DDDDD( self, x )
+    function dddddp = eval_DDDDD( self, x, s )
       dddddp = Spline1DblendMexWrapper( 'eval_DDDDD', self.objectHandle, x, s );
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -195,8 +195,8 @@
     %>
     %> \deprecated will be removed in future version
     %>
-    function y = yBegin( self )
-      y = Spline1DblendMexWrapper( 'y_begin', self.objectHandle );
+    function y = yBegin( self, s )
+      y = Spline1DblendMexWrapper( 'y_begin', self.objectHandle, s );
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
