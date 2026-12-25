@@ -142,7 +142,7 @@ classdef SplineVec < handle
     %>     plot( PP(1,:), PP(2,:), '-', 'Color', 'blue', 'Linewidth', 3);
     %> ```
     %>
-    %> \html_imega{exampleVec.png,width=80%}
+    %> \html_image{exampleVec.png,width=80%}
     %>
     function CatmullRom( self )
       SplineVecMexWrapper( 'CatmullRom', self.objectHandle );
@@ -226,7 +226,7 @@ classdef SplineVec < handle
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Return initial t-coordinate of the spline
+    %> Return final t-coordinate of the spline
     %>
     %> ```{matlab}
     %>   t = obj.tmax();

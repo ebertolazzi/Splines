@@ -34,13 +34,24 @@ namespace Splines
    |        |_|
   \*/
 
-  //! Spline Management Class
+  //!
+  //! \brief Linear blend of two one-dimensional splines.
+  //!
+  //! Linear blend of two `Spline1D` splines defined on the same interval:
+  //! \f$ f(x,s) = (1-s)\, f_0(x) + s\, f_1(x) \f$.
+  //! The two splines may have different type and different nodes, but the
+  //! same first and last abscissa.
+  //!
   class Spline1Dblend
   {
   protected:
-    Spline1D m_spline0;
-    Spline1D m_spline1;
+    Spline1D m_spline0;  //!< spline at blending parameter `s = 0`
+    Spline1D m_spline1;  //!< spline at blending parameter `s = 1`
 
+    //!
+    //! Check that the two splines have the same initial and final abscissa
+    //! (exact comparison), throws otherwise.
+    //!
     void check_compatibility() const
     {
       // check compatibility
@@ -59,16 +70,19 @@ namespace Splines
     }
 
   public:
+    //! Copy construction is disabled.
     Spline1Dblend( Spline1Dblend const & )                   = delete;
+    //! Copy assignment is disabled.
     Spline1Dblend const & operator=( Spline1Dblend const & ) = delete;
 
     //! \name Constructors
     ///@{
 
     //!
-    //! Build an empty spline of `Spline1D` type
+    //! Build an empty blended spline.
+    //! The two component splines are named `n_0` and `n_1`.
     //!
-    //! \param n the name of the spline
+    //! \param[in] n the name of the spline
     //!
     Spline1Dblend( string_view n ) : m_spline0( std::format( "{}_0", n ) ), m_spline1( std::format( "{}_1", n ) ) {}
 
@@ -79,17 +93,37 @@ namespace Splines
 
     ///@}
 
+    //!
+    //! \return the spline at blending parameter `s = 0`
+    //!
     Spline1D const & get_spline0() const { return m_spline0; }
+
+    //!
+    //! \return the spline at blending parameter `s = 1`
+    //!
     Spline1D const & get_spline1() const { return m_spline1; }
 
     //!
-    //! Return the number of support points of the spline.
+    //! Return the number of support points of the first spline.
+    //!
+    //! \return the number of support points of the spline at `s = 0`
     //!
     integer num_points0() const { return m_spline0.num_points(); }
+
+    //!
+    //! Return the number of support points of the second spline.
+    //!
+    //! \return the number of support points of the spline at `s = 1`
+    //!
     integer num_points1() const { return m_spline1.num_points(); }
 
     //!
-    //! Build a spline using data in `GenericContainer`
+    //! Build a spline using data in `GenericContainer`.
+    //! The container must be a map with the two keys `spline0` and `spline1`,
+    //! each one a container accepted by `Spline1D::setup()`.
+    //! Throws if the two splines have different initial or final abscissa.
+    //!
+    //! \param[in] gc the data
     //!
     void setup( GenericContainer const & gc )
     {
@@ -107,26 +141,28 @@ namespace Splines
     }
 
     //!
-    //! Build a spline using data in `GenericContainer`
+    //! Build a spline using data in `GenericContainer`, same as `setup()`.
+    //!
+    //! \param[in] gc the data
     //!
     void build( GenericContainer const & gc ) { setup( gc ); }
 
     //!
-    //! Build a spline.
+    //! Build the two splines. Throws if they have different initial or final abscissa.
     //!
-    //! \param tp0   spline type
-    //! \param x0    vector of `x`-coordinates
-    //! \param incx0 access elements as `x[0]`, `x[incx]`, `x[2*incx]`,...
-    //! \param y0    vector of `y`-coordinates
-    //! \param incy0 access elements as `y[0]`, `y[incy]`, `x[2*incy]`,...
-    //! \param n0    total number of points
+    //! \param[in] tp0   type of the first spline
+    //! \param[in] x0    vector of `x`-coordinates of the first spline
+    //! \param[in] incx0 access elements as `x0[0]`, `x0[incx0]`, `x0[2*incx0]`,...
+    //! \param[in] y0    vector of `y`-coordinates of the first spline
+    //! \param[in] incy0 access elements as `y0[0]`, `y0[incy0]`, `y0[2*incy0]`,...
+    //! \param[in] n0    total number of points of the first spline
     //!
-    //! \param tp1   spline type
-    //! \param x1    vector of `x`-coordinates
-    //! \param incx1 access elements as `x[0]`, `x[incx]`, `x[2*incx]`,...
-    //! \param y1    vector of `y`-coordinates
-    //! \param incy1 access elements as `y[0]`, `y[incy]`, `x[2*incy]`,...
-    //! \param n1    total number of points
+    //! \param[in] tp1   type of the second spline
+    //! \param[in] x1    vector of `x`-coordinates of the second spline
+    //! \param[in] incx1 access elements as `x1[0]`, `x1[incx1]`, `x1[2*incx1]`,...
+    //! \param[in] y1    vector of `y`-coordinates of the second spline
+    //! \param[in] incy1 access elements as `y1[0]`, `y1[incy1]`, `y1[2*incy1]`,...
+    //! \param[in] n1    total number of points of the second spline
     //!
     // must be defined in derived classes
     void build(
@@ -149,17 +185,17 @@ namespace Splines
     }
 
     //!
-    //! Build a spline.
+    //! Build the two splines. Throws if they have different initial or final abscissa.
     //!
-    //! \param tp0   spline type
-    //! \param x0    vector of `x`-coordinates
-    //! \param y0    vector of `y`-coordinates
-    //! \param n0    total number of points
+    //! \param[in] tp0   type of the first spline
+    //! \param[in] x0    vector of `x`-coordinates of the first spline
+    //! \param[in] y0    vector of `y`-coordinates of the first spline
+    //! \param[in] n0    total number of points of the first spline
     //!
-    //! \param tp1   spline type
-    //! \param x1    vector of `x`-coordinates
-    //! \param y1    vector of `y`-coordinates
-    //! \param n1    total number of points
+    //! \param[in] tp1   type of the second spline
+    //! \param[in] x1    vector of `x`-coordinates of the second spline
+    //! \param[in] y1    vector of `y`-coordinates of the second spline
+    //! \param[in] n1    total number of points of the second spline
     //!
     void build(
       SplineType1D    tp0,
@@ -177,17 +213,16 @@ namespace Splines
     }
 
     //!
-    //! Build a spline.
+    //! Build the two splines. Throws if they have different initial or final abscissa
+    //! or if a pair of vectors has different sizes.
     //!
-    //! \param tp0   spline type
-    //! \param x0    vector of `x`-coordinates
-    //! \param y0    vector of `y`-coordinates
-    //! \param n0    total number of points
+    //! \param[in] tp0   type of the first spline
+    //! \param[in] x0    vector of `x`-coordinates of the first spline
+    //! \param[in] y0    vector of `y`-coordinates of the first spline
     //!
-    //! \param tp1   spline type
-    //! \param x1    vector of `x`-coordinates
-    //! \param y1    vector of `y`-coordinates
-    //! \param n1    total number of points
+    //! \param[in] tp1   type of the second spline
+    //! \param[in] x1    vector of `x`-coordinates of the second spline
+    //! \param[in] y1    vector of `y`-coordinates of the second spline
     //!
     void build(
       SplineType1D              tp0,
@@ -205,26 +240,40 @@ namespace Splines
     //!
     //! Return x-initial spline value.
     //!
+    //! \param[in] s blending parameter
+    //! \return the blend `(1-s)*first + s*second` of the `x` coordinate of the first node of the two splines
+    //!
     real_type x_begin( real_type const s ) const { return ( 1 - s ) * m_spline0.x_begin() + s * m_spline1.x_begin(); }
 
     //!
     //! Return x-final spline value.
+    //!
+    //! \param[in] s blending parameter
+    //! \return the blend `(1-s)*first + s*second` of the `x` coordinate of the last node of the two splines
     //!
     real_type x_end( real_type const s ) const { return ( 1 - s ) * m_spline0.x_end() + s * m_spline1.x_end(); }
 
     //!
     //! Return y-initial spline value
     //!
+    //! \param[in] s blending parameter
+    //! \return the blend `(1-s)*first + s*second` of the `y` value of the first node of the two splines
+    //!
     real_type y_begin( real_type const s ) const { return ( 1 - s ) * m_spline0.y_begin() + s * m_spline1.y_begin(); }
 
     //!
     //! Return y-final spline value
     //!
+    //! \param[in] s blending parameter
+    //! \return the blend `(1-s)*first + s*second` of the `y` value of the last node of the two splines
+    //!
     real_type y_end( real_type const s ) const { return ( 1 - s ) * m_spline0.y_end() + s * m_spline1.y_end(); }
 
     ///////////////////////////////////////////////////////////////////////////
     //!
-    //! Change X-origin of the spline.
+    //! Change X-origin of both splines: the first node becomes `x0`.
+    //!
+    //! \param[in] x0 the new first abscissa
     //!
     void set_origin( real_type const x0 ) const
     {
@@ -233,7 +282,10 @@ namespace Splines
     }
 
     //!
-    //! Change X-range of the spline.
+    //! Change X-range of both splines: the nodes are linearly mapped onto `[xmin,xmax]`.
+    //!
+    //! \param[in] xmin new first abscissa
+    //! \param[in] xmax new last abscissa
     //!
     void set_range( real_type const xmin, real_type const xmax )
     {
@@ -248,11 +300,19 @@ namespace Splines
     //!
     //! Evaluate spline value at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the value of `(1-s)*spline0 + s*spline1` at `x`
+    //!
     real_type eval( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.eval( x ) + s * m_spline1.eval( x ); }
 
     //!
     //! First derivative at `x`.
+    //!
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the first derivative of `(1-s)*spline0 + s*spline1` at `x`
     //!
     real_type D( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.D( x ) + s * m_spline1.D( x ); }
@@ -260,11 +320,19 @@ namespace Splines
     //!
     //! Second derivative at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the second derivative of `(1-s)*spline0 + s*spline1` at `x`
+    //!
     real_type DD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DD( x ) + s * m_spline1.DD( x ); }
 
     //!
     //! Third derivative at `x`.
+    //!
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the third derivative of `(1-s)*spline0 + s*spline1` at `x`
     //!
     real_type DDD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DDD( x ) + s * m_spline1.DDD( x ); }
@@ -272,15 +340,30 @@ namespace Splines
     //!
     //! 4th derivative at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the 4th derivative of `(1-s)*spline0 + s*spline1` at `x`
+    //!
     real_type DDDD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DDDD( x ) + s * m_spline1.DDDD( x ); }
 
     //!
     //! 5th derivative at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the 5th derivative of `(1-s)*spline0 + s*spline1` at `x`
+    //!
     real_type DDDDD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DDDDD( x ) + s * m_spline1.DDDDD( x ); }
 
+    //!
+    //! Value and first derivative at `x`.
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[in]  s  blending parameter
+    //! \param[out] dd `dd[0]` is the value, `dd[1]` the first derivative
+    //!
     void D( real_type const x, real_type const s, std::span<real_type,2> dd ) const
     {
       real_type d0[2], d1[2];
@@ -290,6 +373,13 @@ namespace Splines
       dd[1] = ( 1 - s ) * d0[1] + s * d1[1];
     }
 
+    //!
+    //! Value, first and second derivative at `x`.
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[in]  s  blending parameter
+    //! \param[out] dd `dd[0]` is the value, `dd[1]` the first and `dd[2]` the second derivative
+    //!
     void DD( real_type const x, real_type const s, std::span<real_type,3> dd ) const
     {
       real_type d0[3], d1[3];
@@ -307,6 +397,14 @@ namespace Splines
     //! \name Autodiff
     //!
     ///@{
+
+    //!
+    //! Evaluate the blended spline at a first order dual number (forward mode autodiff).
+    //!
+    //! \param[in] x dual argument
+    //! \param[in] s blending parameter (a plain scalar, not differentiated)
+    //! \return `(1-s)*spline0 + s*spline1` at `x` as a dual number
+    //!
     autodiff::dual1st eval( autodiff::dual1st const & x, real_type const s ) const
     {
       real_type dd[2];
@@ -314,6 +412,13 @@ namespace Splines
       return chain_dual( x, dd[0], dd[1] );
     }
 
+    //!
+    //! Evaluate the blended spline at a second order dual number.
+    //!
+    //! \param[in] x dual argument
+    //! \param[in] s blending parameter (a plain scalar, not differentiated)
+    //! \return `(1-s)*spline0 + s*spline1` at `x` as a second order dual number
+    //!
     autodiff::dual2nd eval( autodiff::dual2nd const & x, real_type const s ) const
     {
       real_type dd[3];
@@ -322,6 +427,14 @@ namespace Splines
       return chain_dual( x, dd[0], dd[1], dd[2] );
     }
 
+    //!
+    //! Evaluate the blended spline at an arithmetic value (promoted to `real_type`)
+    //! or at an autodiff expression (converted to the matching dual type).
+    //!
+    //! \param[in] x argument
+    //! \param[in] s blending parameter
+    //! \return `(1-s)*spline0 + s*spline1` at `x`, of type `real_type` or a dual number
+    //!
     // Template unificato per tutti i tipi
     template <typename T> auto eval( T const & x, real_type const s ) const
     {
@@ -343,47 +456,97 @@ namespace Splines
     //! \name Evaluation Aliases
     //!
     ///@{
-    //! the value of the spline at `x`
+    //!
+    //! The value of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the value at `x`
+    //!
     real_type operator()( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.eval( x ) + s * m_spline1.eval( x ); }
 
-    //! the value of the first derivative of the spline at `x`
+    //!
+    //! The value of the first derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the first derivative at `x`
+    //!
     real_type eval_D( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.D( x ) + s * m_spline1.D( x ); }
 
-    //! the value of the second derivative of the spline at `x`
+    //!
+    //! The value of the second derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the second derivative at `x`
+    //!
     real_type eval_DD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DD( x ) + s * m_spline1.DD( x ); }
 
-    //! the value of the third derivative of the spline at `x`
+    //!
+    //! The value of the third derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the third derivative at `x`
+    //!
     real_type eval_DDD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DDD( x ) + s * m_spline1.DDD( x ); }
 
-    //! the value of the 4-th derivative of the spline at `x`
+    //!
+    //! The value of the 4-th derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the 4-th derivative at `x`
+    //!
     real_type eval_DDDD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DDDD( x ) + s * m_spline1.DDDD( x ); }
 
-    //! the value of the 5-th derivative of the spline at `x`
+    //!
+    //! The value of the 5-th derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \param[in] s blending parameter
+    //! \return the 5-th derivative at `x`
+    //!
     real_type eval_DDDDD( real_type const x, real_type const s ) const
     { return ( 1 - s ) * m_spline0.DDDDD( x ) + s * m_spline1.DDDDD( x ); }
     ///@}
 
     //!
-    //! \return the order of the spline (`degree+1`)
+    //! \return the order of the first spline (`degree+1`)
     //!
     integer order0() const { return m_spline0.order(); }
+
+    //!
+    //! \return the order of the second spline (`degree+1`)
+    //!
     integer order1() const { return m_spline1.order(); }
 
     //!
-    //! Return spline typename.
+    //! Return the typename of the first spline.
+    //!
+    //! \return the name of the type of the spline at `s = 0` as a C string
     //!
     char const * type_name0() const { return m_spline0.type_name(); }
+
+    //!
+    //! Return the typename of the second spline.
+    //!
+    //! \return the name of the type of the spline at `s = 1` as a C string
+    //!
     char const * type_name1() const { return m_spline1.type_name(); }
 
     //!
-    //! Return spline type (as number).
+    //! Return the type of the first spline (as number).
+    //!
+    //! \return the type of the spline at `s = 0`
     //!
     SplineType1D type0() const { return m_spline0.type(); }
+
+    //!
+    //! Return the type of the second spline (as number).
+    //!
+    //! \return the type of the spline at `s = 1`
+    //!
     SplineType1D type1() const { return m_spline1.type(); }
   };
 

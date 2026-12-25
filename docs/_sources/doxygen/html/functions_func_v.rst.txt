@@ -1,0 +1,14 @@
+.. meta::998ab8690d88270c6e4542308aeb2f6853b280d5f6791e152ced052d2d45c48e6b75edfd2f1ce6b55c71e4982669caece452e2c6c575262e7d7c6995e647107a
+
+:orphan:
+
+.. title:: Splines: Class Members - Functions
+
+Class Members - Functions
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_func_v.html

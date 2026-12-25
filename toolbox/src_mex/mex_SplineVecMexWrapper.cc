@@ -57,8 +57,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_1 "SplineVecMexWrapper( 'new' )"
 #define CMD MEX_ERROR_MESSAGE_1
 
-    UTILS_MEX_ASSERT( nrhs == 1, CMD ": expected 1 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 1, CMD ": expected 1 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     arg_out_0 = Utils::mex_convert_ptr_to_mx<SplineVec>( new SplineVec() );
 
@@ -72,8 +72,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_2 "SplineVecMexWrapper( 'delete', OBJ ): "
 #define CMD MEX_ERROR_MESSAGE_2
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     // Destroy the C++ object
     Utils::mex_destroy_object<SplineVec>( arg_in_1 );
@@ -88,8 +88,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_3 "SplineVecMexWrapper( 'setup', obj, Y )"
 #define CMD MEX_ERROR_MESSAGE_3
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -108,14 +108,14 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_4 "SplineVecMexWrapper( 'knots', obj, X )"
 #define CMD MEX_ERROR_MESSAGE_4
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
     mwSize            npts;
     real_type const * X{ Utils::mex_vector_pointer( arg_in_2, npts, CMD ": error in reading 'X'" ) };
-    UTILS_MEX_ASSERT( npts == mwSize( ptr->num_points() ), CMD "size(X) = {} must be = {}", npts, ptr->dimension() );
+    Utils::mex_assert( npts == mwSize( ptr->num_points() ), CMD "size(X) = {} must be = {}", npts, ptr->num_points() );
     ptr->set_knots( X );
 #undef CMD
   }
@@ -127,8 +127,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_5 "SplineVecMexWrapper( 'chordal', obj )"
 #define CMD MEX_ERROR_MESSAGE_5
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -143,8 +143,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_6 "SplineVecMexWrapper( 'centripetal', obj )"
 #define CMD MEX_ERROR_MESSAGE_6
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -159,8 +159,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_7 "SplineVecMexWrapper( 'CatmullRom', obj )"
 #define CMD MEX_ERROR_MESSAGE_7
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -175,8 +175,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_8 "knots = SplineVecMexWrapper( 'get_knots', obj )"
 #define CMD MEX_ERROR_MESSAGE_8
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -194,8 +194,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_9 "y(x) = SplineVecMexWrapper( 'eval', obj, x )"
 #define CMD MEX_ERROR_MESSAGE_9
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -216,8 +216,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_10 "y'(x) = SplineVecMexWrapper( 'eval_D', obj, x )"
 #define CMD MEX_ERROR_MESSAGE_10
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -238,8 +238,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_11 "y''(x) = SplineVecMexWrapper( 'eval_DD', obj, x )"
 #define CMD MEX_ERROR_MESSAGE_11
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -260,8 +260,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_12 "y'''(x) = SplineVecMexWrapper( 'eval_DDD', obj, x )"
 #define CMD MEX_ERROR_MESSAGE_12
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -282,8 +282,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_13 "kappa(x) = SplineVecMexWrapper( 'eval_curvature', obj, x )"
 #define CMD MEX_ERROR_MESSAGE_13
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -303,8 +303,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_14 "kappa'(x) = SplineVecMexWrapper( 'eval_curvature_D', obj, x )"
 #define CMD MEX_ERROR_MESSAGE_14
 
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -324,8 +324,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_15 "tmin = SplineVecMexWrapper('tmin',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_15
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -340,8 +340,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_16 "tmax = SplineVecMexWrapper('tmax',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_16
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineVec * ptr{ Utils::mex_convert_mx_to_ptr<SplineVec>( arg_in_1 ) };
 
@@ -407,7 +407,7 @@ namespace Splines
 
     try
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_0 ), "First argument must be a string" );
+      Utils::mex_assert( mxIsChar( arg_in_0 ), "First argument must be a string" );
       mxGetString( arg_in_0, cmd, 256 );
       cmd_to_fun.at( cmd )( nlhs, plhs, nrhs, prhs );
     }

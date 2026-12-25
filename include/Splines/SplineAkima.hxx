@@ -60,7 +60,7 @@ namespace Splines
     ~AkimaSpline() override {}
 
     //!
-    //! Return spline type (as number).
+    //! \return spline type SplineType1D::AKIMA
     //!
     [[nodiscard]] SplineType1D type() const override { return SplineType1D::AKIMA; }
 

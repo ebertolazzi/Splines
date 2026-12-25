@@ -1,0 +1,14 @@
+.. meta::7c9f1cac377491d16876ef7fc3411526fdf4141a0aa787e9707e9d208bc03b5d5cf221e83ebfb1926ad684d6966421614395b55fe15d59f1f3107b8dd1cb0a15
+
+:orphan:
+
+.. title:: Splines: Splines::VanLeerSpline Class Reference
+
+VanLeerSpline Class Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_1_1_van_leer_spline.html

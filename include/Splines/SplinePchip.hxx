@@ -51,7 +51,7 @@ namespace Splines
     //!
     ~PchipSpline() override {}
 
-    //! Return spline type (as number)
+    //! \return spline type SplineType1D::PCHIP
     [[nodiscard]] SplineType1D type() const override { return SplineType1D::PCHIP; }
 
     // --------------------------- VIRTUALS -----------------------------------

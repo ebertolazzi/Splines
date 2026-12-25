@@ -1,2 +1,4 @@
 doxygen2
 doxygen
+build
+*_warnings.log

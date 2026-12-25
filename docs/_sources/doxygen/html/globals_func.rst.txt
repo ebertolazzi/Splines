@@ -1,0 +1,14 @@
+.. meta::8eccecff25d75866ab4179ad971451d5b505dc15b6ab6f888390b6fd4fedb089fc6627a018f0835c958c15046603e23d03d0aac3d5ffbf87d3ad095474f24d40
+
+:orphan:
+
+.. title:: Splines: File Members
+
+File Members
+============
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: globals_func.html

@@ -55,7 +55,14 @@ namespace Splines
     //!
     ~ConstantSpline() override {}
 
-    //! Use externally allocated memory for `npts` points
+    //!
+    //! Use externally allocated memory for `n` points (the spline is emptied
+    //! and does not take ownership of the memory).
+    //!
+    //! \param[in] n   number of points that fit in the external memory
+    //! \param[in] p_x external storage for the x-nodes (at least `n` values)
+    //! \param[in] p_y external storage for the y-nodes (at least `n` values)
+    //!
     void reserve_external( integer const n, real_type *& p_x, real_type *& p_y )
     {
       if ( !m_external_alloc ) m_mem_constant.free();
@@ -84,6 +91,11 @@ namespace Splines
     //! \name Evaluate
     //!
     ///@{
+    //!
+    //! \param[in] x abscissa
+    //! \return the value `Y[i]` of the interval \f$ [x_i, x_{i+1}) \f$ containing `x`
+    //!         (wrapped if closed, first/last interval outside the domain)
+    //!
     [[nodiscard]] real_type eval( real_type const x ) const override
     {
       std::pair<integer, real_type> res( 0, x );
@@ -91,16 +103,27 @@ namespace Splines
       return m_Y[res.first];
     }
 
+    //! \return 0 (derivatives of a piecewise constant function, jumps ignored)
     [[nodiscard]] real_type D( real_type const ) const override { return 0; }
+    //! \return 0
     [[nodiscard]] real_type DD( real_type const ) const override { return 0; }
+    //! \return 0
     [[nodiscard]] real_type DDD( real_type const ) const override { return 0; }
 
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[out] dd `dd[0]` = value at `x`, `dd[1]` = 0
+    //!
     void D( real_type const x, std::span<real_type,2> dd ) const override
     {
       dd[0] = eval( x );
       dd[1] = 0;
     }
 
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[out] dd `dd[0]` = value at `x`, `dd[1]` = `dd[2]` = 0
+    //!
     void DD( real_type const x, std::span<real_type,3> dd ) const override
     {
       dd[0] = eval( x );
@@ -114,10 +137,30 @@ namespace Splines
     //! \name Evaluation when segment is known
     //!
     ///@{
+    //!
+    //! \param[in] ni interval index
+    //! \param[in] x  abscissa (unused)
+    //! \return `Y[ni]`
+    //!
     [[nodiscard]] real_type id_eval( integer const ni, [[maybe_unused]] real_type const x ) const override { return m_Y[ni]; }
+    //!
+    //! \param[in] ni interval index (unused)
+    //! \param[in] x  abscissa (unused)
+    //! \return 0
+    //!
     [[nodiscard]] real_type id_D( [[maybe_unused]] integer const ni, [[maybe_unused]] real_type const x ) const override { return 0; }
+    //!
+    //! \param[in] ni interval index (unused)
+    //! \param[in] x  abscissa (unused)
+    //! \return 0
+    //!
     [[nodiscard]] real_type id_DD( [[maybe_unused]] integer const ni, [[maybe_unused]] real_type const x ) const override
     { return 0; }
+    //!
+    //! \param[in] ni interval index (unused)
+    //! \param[in] x  abscissa (unused)
+    //! \return 0
+    //!
     [[nodiscard]] real_type id_DDD( [[maybe_unused]] integer const ni, [[maybe_unused]] real_type const x ) const override
     { return 0; }
     ///@}
@@ -154,6 +197,14 @@ namespace Splines
 
     void clear() override;
 
+    //!
+    //! Piecewise polynomial of order 1: `cfs[i] = Y[i]` (same in both layouts).
+    //!
+    //! \param[out] cfs       `num_points()-1` coefficients
+    //! \param[out] nodes     the `num_points()` breakpoints
+    //! \param[in]  transpose unused (the two layouts coincide)
+    //! \return 1, the order
+    //!
     integer coeffs( real_type cfs[], real_type nodes[], [[maybe_unused]] bool transpose = false ) const override
     {
       // 1. Early exit: Se non ci sono punti, non fare nulla.
@@ -190,6 +241,11 @@ namespace Splines
       vector<real_type> & x_max_pos,
       vector<real_type> & y_max ) const override;
 
+    //!
+    //! Make this spline a copy of `S` (nodes and closed/bounded/extension flags).
+    //!
+    //! \param[in] S spline to be copied
+    //!
     void copy_spline( ConstantSpline const & S );
   };
 }  // namespace Splines

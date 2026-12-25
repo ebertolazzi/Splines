@@ -1,83 +1,457 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Splines: Member List &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_splines_1_1_spline2_d-members';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Member List</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="member-list">
-<h1>Member List<a class="headerlink" href="#member-list" title="Link to this heading">¶</a></h1>
+<h1>Member List<a class="headerlink" href="#member-list" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Splines: Member List</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -105,30 +479,34 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="namespace_splines.html">Splines</a></li><li class="navelem"><a class="el" href="class_splines_1_1_spline2_d.html">Spline2D</a></li>  </ul>
+<li class="navelem"><a href="namespace_splines.html">Splines</a></li><li class="navelem"><a href="class_splines_1_1_spline2_d.html">Spline2D</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -139,62 +517,76 @@ $(function(){ initResizable(false); });
 
 <p>This is the complete list of members for <a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a>, including all inherited members.</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ad2c9981623179c0a114b9ae8286b6e33">build</a>(SplineType2D tp, real_type const x[], integer incx, real_type const y[], integer incy, real_type const z[], integer ldZ, integer nx, integer ny, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aa564c5b7b655de9fb559a2ab5b8395d3">build</a>(SplineType2D tp, real_type const x[], integer incx, real_type const y[], integer incy, real_type const z[], integer ldZ, integer const nx, integer const ny, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a43b7b23a82102849ea10f9f801e8ba46">build</a>(SplineType2D tp, vector&lt; real_type &gt; const &amp;x, vector&lt; real_type &gt; const &amp;y, vector&lt; real_type &gt; const &amp;z, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a56da8a97dd1fa376d233fe6d6e248390">build</a>(SplineType2D tp, real_type const z[], integer ldZ, integer nx, integer ny, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ad599399139e46b51c4398e736cf88f95">build</a>(SplineType2D tp, vector&lt; real_type &gt; const &amp;z, integer nx, integer ny, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ab6ea09994877a1a3fc221654674d0384">build</a>(SplineType2D tp, real_type const z[], integer const ldZ, integer const nx, integer const ny, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a3e6f7e235471019b5a4ce4253b39c81c">build</a>(SplineType2D tp, vector&lt; real_type &gt; const &amp;z, integer const nx, integer const ny, bool fortran_storage=false, bool transposed=false)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a6ca9137b36417366b423b21fcc62c7b6">build</a>(GenericContainer const &amp;gc)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#abc9e4215b9fc86c64433dbb16873ddd0">clear</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#afc1b939cda6d693fa3036a1c99a9b8ff">D</a>(real_type x, real_type y, real_type d[3]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#afa991a844100404a7a0b3a126ee7fd3a">DD</a>(real_type x, real_type y, real_type dd[6]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aaa38264c681a4709d10386f39a394f13">D</a>(real_type const x, real_type const y, std::span&lt; real_type, 3 &gt; d) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a559cd54b1fd9e8ddcf4a9c5feafce9b9">DD</a>(real_type const x, real_type const y, std::span&lt; real_type, 6 &gt; dd) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ab3266e905f8f6a1576b3dbbadd581518">dump_data</a>(ostream_type &amp;stream) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a450076a23a819660eefc50e80a1b3858">Dx</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#af9dabc8345af8775da915b90e13591f4">Dxx</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a37b2eb017b75756c88cb5f689408dcee">Dxy</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a6b895a0af8c0ab4c3e07682cea0d856a">Dy</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aff8c908a8631a0e71485fc9ade3270c0">Dyy</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a732835be50e0f244304c0513829e8cf3">eval</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a5a829b850e4e4afe1e8fb166c5a2a44f">eval_D_1</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a194856210b3ed4e7589437a2a63b1cba">eval_D_1_1</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a3d14e7538dc951d6076cfa77b3825779">eval_D_1_2</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a340de4d1d9d5d4cb2becbdc610f0444f">eval_D_2</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#acfcb02e712be4d5cb06d5c2496713451">eval_D_2_2</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ad3431e98de1b460ee5411f867356d059">info</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#af4f711069e4c9c348e2400aa045178af">info</a>(ostream_type &amp;stream) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aca11e9614a3ab4ef5040e1270b58f625">is_x_bounded</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a2ac53cea39786a8e535f18f27d752945">is_x_closed</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a77d7e6ce1e765f3d398eef8df4cd2f50">is_y_bounded</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aa727a21a450628f93c7f31c12719e10a">is_y_closed</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a0bb6bc35c9878e12a2a235bc6f1ac056">make_x_bounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a80680bd3f3335a6985479c3d1910b2e7">make_x_closed</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ad5d7d326cdbcb425cb753761e3f073ff">make_x_opened</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a24e4a92cf42daed052f5dc320abe1fb3">make_x_unbounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ab535f112e5b1b9bbc143443f4ba33e00">make_y_bounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a11a39d51cfd79ed23efa3ebe685f6241">make_y_closed</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a76b9b2aca48aa7ae66643bde27184bf8">make_y_opened</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#adf709164ec0774b1a37afbe2dce3e505">make_y_unbounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a14c8e9ad21fd5d994cb5f883d664ef01">name</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#abbc3d21aa0dbbb9883bed753bb9d722d">num_point_x</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a4632622a4323e973e4f499531d6499f9">num_point_y</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a2266c0ff697c268fc210bc8780c56cdc">operator()</a>(real_type x, real_type y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a05776ff454c82d1b1ce2cbaa5c38f261">setup</a>(GenericContainer const &amp;gc)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a4bb0d5ad76b1a74515c3009c585e3977">Spline2D</a>(string const &amp;name=&quot;Spline2D&quot;)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a2dbe95f97f0665921f06a9d682006747">Dx</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a4aedf460ee82c7e709ed4371d33a6150">Dxx</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a6864175c8ab941fe1cf10f8817fc88e3">Dxy</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a18dd8c253c2d1f32f42af090f23fa4f8">Dy</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a09e92328c4c82edeb35bcb7165db4ba9">Dyy</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a09ebbc0c4a1e7fc6b64c42e078736186">eval</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a28d7f049529b6e3aeedb48d1fc8f3106">eval</a>(autodiff::dual1st const &amp;x, autodiff::dual1st const &amp;y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a093ab893f285aa733bc98d6d8d90e555">eval</a>(autodiff::dual2nd const &amp;x, autodiff::dual2nd const &amp;y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aec9dc37b976969330591cc756ad4b56b">eval</a>(T1 const &amp;x, T2 const &amp;y) const -&gt; decltype(m_spline_2D-&gt;eval(x, y))</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a078038e0a7cb45501db40c942f7b38af">eval_D_1</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a22581042448ad42709f718eef8416707">eval_D_1_1</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a3cb8bddb748a72b375261e3ad3d2a248">eval_D_1_2</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ae066a2d9ff4e453c399e132cdd1d1b79">eval_D_2</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#af4f52b90472c84ea01d9b540ae50c0d7">eval_D_2_2</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ab454999687d6db0ad8828d10bfac62c0">impl</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a153a2bc7ae661151d9cdeef71d2ea976">impl</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ad3431e98de1b460ee5411f867356d059">info</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#af4f711069e4c9c348e2400aa045178af">info</a>(ostream_type &amp;stream) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aca11e9614a3ab4ef5040e1270b58f625">is_x_bounded</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a2ac53cea39786a8e535f18f27d752945">is_x_closed</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a77d7e6ce1e765f3d398eef8df4cd2f50">is_y_bounded</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aa727a21a450628f93c7f31c12719e10a">is_y_closed</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a4a190094646ffe04de27fc0ce34fc0ea">m_name</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a272dfdc262bbea3fbea0663ffc59a9eb">m_spline_2D</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a0bb6bc35c9878e12a2a235bc6f1ac056">make_x_bounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a80680bd3f3335a6985479c3d1910b2e7">make_x_closed</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ad5d7d326cdbcb425cb753761e3f073ff">make_x_opened</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a24e4a92cf42daed052f5dc320abe1fb3">make_x_unbounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ab535f112e5b1b9bbc143443f4ba33e00">make_y_bounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a11a39d51cfd79ed23efa3ebe685f6241">make_y_closed</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a76b9b2aca48aa7ae66643bde27184bf8">make_y_opened</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#adf709164ec0774b1a37afbe2dce3e505">make_y_unbounded</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a811e43185bdeb5dd3d14e687b9cdc367">name</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a7be8908abed22a6a854c67741905207f">new_spline</a>(SplineType2D tp)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a74799167d1ea5db33132b189ccddb43b">new_spline_impl</a>(SplineType2D tp)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#abbc3d21aa0dbbb9883bed753bb9d722d">num_point_x</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a4632622a4323e973e4f499531d6499f9">num_point_y</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a708604134dba445fbb9f1afcbc441d1a">operator()</a>(real_type const x, real_type const y) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a2dafdb0b2defc63ee49ec5a6409a5abd">operator()</a>(T1 const &amp;x, T2 const &amp;y) const -&gt; decltype(m_spline_2D-&gt;eval(x, y))</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a18a8f53a27a3386b503934054ee6c7de">operator=</a>(Spline2D const &amp;)=delete</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aff39705b5afc1eda5f49246d621ee535">operator=</a>(Spline2D &amp;&amp;)=default</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a05776ff454c82d1b1ce2cbaa5c38f261">setup</a>(GenericContainer const &amp;gc)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a7e0fb5bfde0fa24aaaa75848b9d8d293">Spline2D</a>(Spline2D const &amp;)=delete</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#aeb3a7ef0661a219303d42538d5493ecd">Spline2D</a>(Spline2D &amp;&amp;)=default</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a5661df8af1390e6aaf72eec803f8fc88">Spline2D</a>(string_view name=&quot;Spline2D&quot;)</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a31ce39fe5060d2f34a8bafbbd851bead">type_name</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a66b68b7045cf1a981400759fd8796542">write_to_stream</a>(ostream_type &amp;s) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a8371329bf216bb92a4182f2a693fd6b8">x_max</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a81a9a1855da7d9a2a9ff92ab83369aa8">x_min</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#ac949e33cf6823b775609f0b95849ff74">x_node</a>(integer i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a09bf3c50968588ab63a17cc656d02223">x_node</a>(integer const i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a0a66f1ffc65b99404d1ac6a69dd1b270">y_max</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a94698bfaacd9fc147ad0e5d2c143d796">y_min</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a4e646b7830edbc52297de5f675646b3a">y_node</a>(integer i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a585c8efde374bc0b1d015f3f9d87eed3">y_node</a>(integer const i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#acf9caeb05f2048b7609f19c128756bda">z_max</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a46d3ada6dd71e00900826dc960144c71">z_min</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#abb1016556beb99be0d6220054d5d7267">z_node</a>(integer i, integer j) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a7e18c21106895196cd461c733f7f3748">~Spline2D</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a845efee6dc5cd3ed674dfbbb11fae101">z_node</a>(integer const i, integer const j) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html#a1cf3622d8e5d35c0c81a7b35bc09b479">~Spline2D</a>()=default</td><td class="entry"><a class="el" href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></td><td class="entry"></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -203,59 +595,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen/html/class_splines_1_1_spline2_d-members.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

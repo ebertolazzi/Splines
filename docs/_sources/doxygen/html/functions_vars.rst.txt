@@ -1,0 +1,14 @@
+.. meta::fd6e6f3e72edab44ed6301f26bdda914db4f8e499ceebc193d385066099fd80c29d734d250c4128311d3ae483b7920125f73bc0eec7c5108c48868ba61a3c0e5
+
+:orphan:
+
+.. title:: Splines: Class Members - Variables
+
+Class Members - Variables
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_vars.html

@@ -98,7 +98,7 @@ Useful configure-time options:
 | Option | Default | Effect |
 |---|---|---|
 | `BUILD_SHARED_LIBS` | `OFF` | Build a shared (`.so`/`.dylib`/`.dll`) instead of a static library |
-| `BUILD_TESTING` | `ON` (top-level) | Build the `test00`..`test25` executables |
+| `BUILD_TESTING` | `ON` (top-level) | Build the `test00`..`test26` executables |
 | `SPLINES_INSTALL` | `ON` (top-level) | Generate install/package rules |
 | `SPLINES_BUILD_BENCHMARKS` | `ON` (top-level) | Build `bin/bench_eval` (micro-benchmark, run manually) |
 | `SPLINES_ENABLE_SANITIZERS` | `OFF` | Build the Debug configuration with AddressSanitizer + UndefinedBehaviorSanitizer |
@@ -207,12 +207,12 @@ Or just:
 ./build.sh test
 ```
 
-`test00` through `test25` cover each curve/surface type, the C interface,
+`test00` through `test26` cover each curve/surface type, the C interface,
 and the `nlohmann::json` / `GenericContainer` bridges (`test18`). Every test
 checks its results against properties that must hold (interpolation at the
 nodes, derivatives against finite differences, continuity, exact polynomial
 reproduction, consistency between equivalent APIs) and returns a nonzero exit
-code on failure; `test21`..`test25` are regression tests for the fixes listed
+code on failure; `test21`..`test26` are regression tests for the fixes listed
 below.
 
 ## Behaviour changes in Splines 2.0
@@ -244,6 +244,24 @@ Code built against earlier versions must be recompiled, and may need changes:
   points coincide.
 - Autodiff (`dual1st`, `dual2nd`) evaluation applies the full second-order
   chain rule, also with mixed seeds.
+- Derivative estimators follow the published definitions, so results change:
+  - `PchipSpline` (and the `PCHIP` sub-type) uses Fritsch–Butland weights
+    and the three-point end formula of MATLAB `pchip` / SciPy
+    `PchipInterpolator`;
+  - `AkimaSpline` is the modified Akima (`makima`) of MATLAB/SciPy, with no
+    absolute threshold, so the result no longer depends on the scale of Y;
+  - the second derivatives of `QuinticSpline` come from a WENO derivative
+    valid on nonuniform grids (exact for quadratic data); with the `CUBIC`
+    sub-type a quintic spline reproduces cubics on any grid with at least 5
+    points.
+- `coeffs()` uses the same layout for every spline type: the coefficient of
+  `(x - x_i)^k` is stored at position `k`, constant term first
+  (`LinearSpline` used the opposite order).
+- `FoleyNielsen()` (`SplineParametrization`) implements the published
+  Foley–Nielson formula, the same as `SplineVec::set_knots_foley`.
+- MATLAB: `'quintic'` now means `'quintic_pchip'`, as in C++; the former
+  meaning is available as `'quintic_cubic'`. The MEX wrappers build again with
+  current UtilsLite (`UTILS_MEX_ASSERT` was replaced by `Utils::mex_assert`).
 
 ## License
 

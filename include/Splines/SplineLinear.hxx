@@ -54,7 +54,14 @@ namespace Splines
     //!
     ~LinearSpline() override {}
 
-    //! Use externally allocated memory for `npts` points
+    //!
+    //! Use externally allocated memory for `n` points (the spline is emptied
+    //! and does not take ownership of the memory).
+    //!
+    //! \param[in] n   number of points that fit in the external memory
+    //! \param[in] p_x external storage for the x-nodes (at least `n` values)
+    //! \param[in] p_y external storage for the y-nodes (at least `n` values)
+    //!
     void reserve_external( integer const n, real_type *& p_x, real_type *& p_y )
     {
       if ( !m_external_alloc ) m_mem_linear.free();
@@ -68,6 +75,12 @@ namespace Splines
 
     // --------------------------- VIRTUALS -----------------------------------
 
+    //!
+    //! Evaluate the piecewise linear interpolant at `x`.
+    //!
+    //! \param[in] x abscissa
+    //! \return the value of the spline at `x`
+    //!
     [[nodiscard]] real_type eval( real_type const x ) const override
     {
       std::pair<integer, real_type> res( 0, x );
@@ -78,7 +91,9 @@ namespace Splines
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     [[nodiscard]] real_type D( real_type const x ) const override;
+    //! \return 0: the second derivative of a piecewise linear function
     [[nodiscard]] real_type DD( real_type const ) const override { return 0; }
+    //! \return 0: the third derivative of a piecewise linear function
     [[nodiscard]] real_type DDD( real_type const ) const override { return 0; }
 
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -94,7 +109,9 @@ namespace Splines
     // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
     [[nodiscard]] real_type id_D( integer const i, real_type const x ) const override;
+    //! \return 0: the second derivative on any segment
     [[nodiscard]] real_type id_DD( integer const, real_type const ) const override { return 0; }
+    //! \return 0: the third derivative on any segment
     [[nodiscard]] real_type id_DDD( integer const, real_type const ) const override { return 0; }
 
     void write_to_stream( ostream_type & s ) const override;
@@ -142,6 +159,11 @@ namespace Splines
       vector<real_type> & x_max_pos,
       vector<real_type> & y_max ) const override;
 
+    //!
+    //! Make this spline a copy of `S` (nodes and closed/bounded/extension flags).
+    //!
+    //! \param[in] S spline to be copied
+    //!
     void copy_spline( LinearSpline const & S );
   };
 

@@ -1,0 +1,14 @@
+.. meta::2ee635a79601d9ed578aa212f8d6b76e3ec8b268a82c49e7da75533cae6b1b213d529c5b367947b2138ec3795121739fd17fcb00c7d4d83630e91ae473bcaa02
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::SplineVec Class Reference
+
+SplineVec Class Reference
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_spline_vec.html

@@ -1,11 +1,11 @@
-.. meta::2697c742cbd80e5c951b8fa8253f964b031b784fed90187b3936c203ca9515f47ae8f75ca69b55acee39a04ceff1cd8ea24e29f47ae3ebe9036b3b7d9aa7f84e
+.. meta::cbb0c71c1b73d13d238503f327f59dad39f2b6b4d9308a07b02fd1767fbf7553e05bc491fb8b446fdbf455255a8040dcaaf7cc91afbdf674cc69b8caccd6b9ac
 
 :orphan:
 
-.. title:: Splines: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/toolbox Directory Reference
+.. title:: Splines: toolbox Directory Reference
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/toolbox Directory Reference
-=============================================================================================================
+toolbox Directory Reference
+===========================
 
 .. container:: doxygen-content
 

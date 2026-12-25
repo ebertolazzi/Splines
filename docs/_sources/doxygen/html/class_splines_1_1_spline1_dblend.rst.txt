@@ -1,0 +1,14 @@
+.. meta::68d7b35059e9df91e11471c39f1b4ac1feb14ce186507fdb0776232d9e0108bb65cb715c17dc279dc0ab5f91482d35b18d34c405b80ba9170c7139e8a51056dd
+
+:orphan:
+
+.. title:: Splines: Splines::Spline1Dblend Class Reference
+
+Spline1Dblend Class Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_1_1_spline1_dblend.html

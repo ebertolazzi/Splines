@@ -1,0 +1,14 @@
+.. meta::2a03d6e8ee12cbf65a147bb64bd2c878ab0f5e6e88d8ce8662b6b1c0458127f962b9d7f726a9db681fac3c2c0afa7743aaea668d671f94d70649a6e83a3b6fe6
+
+:orphan:
+
+.. title:: Splines: include/Splines/SplinesCinterface.h File Reference
+
+include/Splines/SplinesCinterface.h File Reference
+==================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _splines_cinterface_8h.html

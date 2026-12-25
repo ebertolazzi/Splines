@@ -147,15 +147,17 @@ namespace Splines
     {
       real_type const a = m_Y[i];
       real_type const b = ( m_Y[i + 1] - m_Y[i] ) / ( m_X[i + 1] - m_X[i] );
+      // same layout as CubicSplineBase/QuinticSplineBase::coeffs: coefficient of
+      // (x - x_i)^k at position k, constant term first
       if ( transpose )
       {
-        cfs[2 * i + 1] = a;
-        cfs[2 * i + 0] = b;
+        cfs[2 * i + 0] = a;
+        cfs[2 * i + 1] = b;
       }
       else
       {
-        cfs[n + i] = a;
-        cfs[i]     = b;
+        cfs[i]     = a;
+        cfs[n + i] = b;
       }
     }
     if ( m_npts > 0 ) std::memcpy( nodes, m_X, m_npts * sizeof( *nodes ) );

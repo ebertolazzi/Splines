@@ -57,10 +57,10 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_1 "Spline2DMexWrapper( 'new', kind )"
 #define CMD MEX_ERROR_MESSAGE_1
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       mxIsChar( arg_in_1 ),
       CMD ": second argument must be a string, found ``{}''\n",
       mxGetClassName( arg_in_1 ) );
@@ -89,7 +89,7 @@ namespace Splines
       v = new Splines::BiQuinticSpline( Spline_sub_type::PCHIP );
     else
     {
-      UTILS_MEX_ASSERT0(
+      Utils::mex_assert(
         false,
         CMD
         ": second argument must be one of the strings:\n"
@@ -109,8 +109,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_2 "Spline2DMexWrapper( 'delete', OBJ )"
 #define CMD MEX_ERROR_MESSAGE_2
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
 
     // Destroy the C++ object
     Utils::mex_destroy_object<SplineSurf>( arg_in_1 );
@@ -124,14 +124,14 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_3 "Spline2DMexWrapper('build',OBJ,[x,y,z or filename])"
 #define CMD MEX_ERROR_MESSAGE_3
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected no output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 5 || nrhs == 3, CMD ": expected 5 or 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected no output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 5 || nrhs == 3, CMD ": expected 5 or 3 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
     if ( nrhs == 3 )
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_2 ), ": expected string for filename" );
+      Utils::mex_assert( mxIsChar( arg_in_2 ), ": expected string for filename" );
       string file_name{ mxArrayToString( arg_in_2 ) };
       ptr->build( file_name );
     }
@@ -142,8 +142,8 @@ namespace Splines
       real_type const * y{ Utils::mex_vector_pointer( arg_in_3, ny, CMD ": error in reading 'y'" ) };
       real_type const * z{ Utils::mex_matrix_pointer( arg_in_4, nr, nc, CMD ": error in reading 'z'" ) };
 
-      UTILS_MEX_ASSERT( nx == nr, CMD ": lenght of 'x' ({}) must be the number of row of 'z' ({} x {})\n", nx, nr, nc );
-      UTILS_MEX_ASSERT(
+      Utils::mex_assert( nx == nr, CMD ": lenght of 'x' ({}) must be the number of row of 'z' ({} x {})\n", nx, nr, nc );
+      Utils::mex_assert(
         ny == nc,
         CMD ": lenght of 'y' ({}) must be the number of column of 'z' ({} x {})\n",
         ny,
@@ -166,8 +166,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_4 "Spline2DMexWrapper('nx',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_4
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -183,8 +183,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_5 "Spline2DMexWrapper('nx',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_5
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -200,8 +200,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_6 "Spline2DMexWrapper('x_min',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_6
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -217,8 +217,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_7 "Spline2DMexWrapper('x_max',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_7
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -234,8 +234,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_8 "Spline2DMexWrapper('y_min',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_8
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -251,8 +251,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_9 "Spline2DMexWrapper('y_max',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_9
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -268,8 +268,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_10 "Spline2DMexWrapper('z_min',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_10
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -285,8 +285,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_11 "Spline2DMexWrapper('z_max',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_11
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
 
@@ -298,15 +298,15 @@ namespace Splines
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 #define EVALUATE_LOOP( CMD, OP )                                                                      \
-  UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );                        \
-  UTILS_MEX_ASSERT( nrhs == 4, CMD ": expected 4 input, nrhs = {}\n", nrhs );                         \
+  Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );                        \
+  Utils::mex_assert( nrhs == 4, CMD ": expected 4 input, nrhs = {}\n", nrhs );                         \
                                                                                                       \
   SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };                           \
                                                                                                       \
   mwSize            nx, mx, ny, my;                                                                   \
   real_type const * x{ Utils::mex_matrix_pointer( arg_in_2, nx, mx, CMD ": error in reading `x`" ) }; \
   real_type const * y{ Utils::mex_matrix_pointer( arg_in_3, ny, my, CMD ": error in reading `y`" ) }; \
-  UTILS_MEX_ASSERT(                                                                                   \
+  Utils::mex_assert(                                                                                   \
     nx == ny && mx == my,                                                                             \
     CMD ": size(x) = {} x {} must be equal to size(y) = {} x {}",                                     \
     nx,                                                                                               \
@@ -372,8 +372,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_18 "Spline2DMexWrapper('make_x_closed',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_18
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_x_closed();
@@ -388,8 +388,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_19 "Spline2DMexWrapper('make_x_opened',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_19
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_x_opened();
@@ -404,8 +404,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_20 "Spline2DMexWrapper('is_x_closed',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_20
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_x_closed() );
@@ -420,8 +420,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_21 "Spline2DMexWrapper('make_x_bounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_21
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_y_bounded();
@@ -436,8 +436,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_22 "Spline2DMexWrapper('make_x_unbounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_22
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_x_unbounded();
@@ -452,8 +452,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_23 "Spline2DMexWrapper('is_x_bounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_23
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_x_bounded() );
@@ -468,8 +468,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_24 "Spline2DMexWrapper('make_y_closed',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_24
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_y_closed();
@@ -484,8 +484,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_25 "Spline2DMexWrapper('make_y_opened',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_25
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_y_opened();
@@ -500,8 +500,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_26 "Spline2DMexWrapper('is_y_closed',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_26
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_y_closed() );
@@ -516,8 +516,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_27 "Spline2DMexWrapper('make_y_bounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_27
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_y_bounded();
@@ -532,8 +532,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_28 "Spline2DMexWrapper('make_y_unbounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_28
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     ptr->make_y_unbounded();
@@ -548,8 +548,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_29 "Spline2DMexWrapper('is_y_bounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_29
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSurf * ptr{ Utils::mex_convert_mx_to_ptr<SplineSurf>( arg_in_1 ) };
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_y_bounded() );
@@ -629,7 +629,7 @@ namespace Splines
 
     try
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_0 ), "First argument must be a string" );
+      Utils::mex_assert( mxIsChar( arg_in_0 ), "First argument must be a string" );
       mxGetString( arg_in_0, cmd, 256 );
       cmd_to_fun.at( cmd )( nlhs, plhs, nrhs, prhs );
     }

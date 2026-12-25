@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Splines: include/Splines/SplineBiCubicBase.hxx Source File &#8212; Splines</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_spline_bi_cubic_base_8hxx_source';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: include/Splines/SplineBiCubicBase.hxx Source File</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="include-splines-splinebicubicbase-hxx-source-file">
+<h1>include/Splines/SplineBiCubicBase.hxx Source File<a class="headerlink" href="#include-splines-splinebicubicbase-hxx-source-file" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Splines: include/Splines/SplineBiCubicBase.hxx Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Splines
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>include</b></li><li class="navelem"><b>Splines</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">SplineBiCubicBase.hxx</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*--------------------------------------------------------------------------*\</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> |  Copyright (C) 2016                                                      |</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> |         , __                 , __                                        |</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> |        /|/  \               /|/  \                                       |</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> |         | __/ _   ,_         | __/ _   ,_                                |</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> |         |   \|/  /  |  |   | |   \|/  /  |  |   |                        |</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"> |         |(__/|__/   |_/ \_/|/|(__/|__/   |_/ \_/|/                       |</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment"> |                           /|                   /|                        |</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> |                           \|                   \|                        |</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> |      Enrico Bertolazzi                                                   |</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> |      Dipartimento di Ingegneria Industriale                              |</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> |      Università degli Studi di Trento                                    |</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> |      email: enrico.bertolazzi@unitn.it                                   |</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> |                                                                          |</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">\*--------------------------------------------------------------------------*/</span></div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="comment">//</span></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="comment">// FILE: SplineBiCubicBase.hxx</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">//</span></div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#ifndef SPLINE_BICUBIC_BASE_HXX</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="preprocessor">#define SPLINE_BICUBIC_BASE_HXX</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_splines.html">Splines</a></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="comment">/*\</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">   |   ____  _  ____      _     _      ____        _ _            ____</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">   |  | __ )(_)/ ___|   _| |__ (_) ___/ ___| _ __ | (_)_ __   ___| __ )  __ _ ___  ___</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">   |  |  _ \| | |  | | | | &#39;_ \| |/ __\___ \| &#39;_ \| | | &#39;_ \ / _ \  _ \ / _` / __|/ _ \</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">   |  | |_) | | |__| |_| | |_) | | (__ ___) | |_) | | | | | |  __/ |_) | (_| \__ \  __/</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="comment">   |  |____/|_|\____\__,_|_.__/|_|\___|____/| .__/|_|_|_| |_|\___|____/ \__,_|___/\___|</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span><span class="comment">   |                                        |_|</span></div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span><span class="comment">  \*/</span></div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span></div>
+<div class="foldopen" id="foldopen00045" data-start="{" data-end="};">
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html">   45</a></span>  <span class="keyword">class </span><a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a37ce1402847bff6a5366f8bb14a0e647">BiCubicSplineBase</a> : <span class="keyword">public</span> <a class="code hl_function" href="class_splines_1_1_spline_surf.html#a41eab4de4cdba86394780625d9a0ea9f">SplineSurf</a></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a5465ce59e8cc78c3b72e3f7132d77f71">   49</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a616da2aa546cf698a0f2b7d904df29fe">EigenMatrix</a> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a5465ce59e8cc78c3b72e3f7132d77f71">mDX</a>;</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a816b691bc5d53fa867aaf40618a1fe6a">   51</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a616da2aa546cf698a0f2b7d904df29fe">EigenMatrix</a> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a816b691bc5d53fa867aaf40618a1fe6a">mDY</a>;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a6177571540c2b9e29b497e0b7b000a90">   53</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a616da2aa546cf698a0f2b7d904df29fe">EigenMatrix</a> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a6177571540c2b9e29b497e0b7b000a90">mDXY</a>;</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span></div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a57cd0ce6b12a0f96d04c5cd5d68f834c">   56</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Spline_sub_type</a> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a57cd0ce6b12a0f96d04c5cd5d68f834c">m_sub_type</a>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    <span class="keyword">using </span><a class="code hl_variable" href="class_splines_1_1_spline_surf.html#a2fb6b40e7e292e0ddee2edd1501b5153">SplineSurf::m_nx</a>;</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="keyword">using </span><a class="code hl_variable" href="class_splines_1_1_spline_surf.html#a24206eb148d1265f4d0dfe1214fe4cf9">SplineSurf::m_ny</a>;</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keyword">using </span><a class="code hl_variable" href="class_splines_1_1_spline_surf.html#a7a3a9c67f646567c1fa27a201def4d83">SplineSurf::mX</a>;</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>    <span class="keyword">using </span><a class="code hl_variable" href="class_splines_1_1_spline_surf.html#a55833cc20d54c03323d8a7339f2c1cbb">SplineSurf::mY</a>;</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>    <span class="keyword">using </span><a class="code hl_variable" href="class_splines_1_1_spline_surf.html#acde1b3cfa046dcaa9d306f890e3487d2">SplineSurf::mZ</a>;</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#af597e9dc123498608c39d219c9d65f25">load</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j, <a class="code hl_typedef" href="namespace_splines.html#ab7f2c0eb5a06a09c231edd8447a70d69">Mat4x4</a> &amp; bili3 ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span></div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a1c26661afcb7325229158cd26b177814">   78</a></span>    <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a1c26661afcb7325229158cd26b177814">Dx_node_ref</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j ) { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a5465ce59e8cc78c3b72e3f7132d77f71">mDX</a>.coeffRef( i, j ); }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a34dbf2ac85e934f50e82e6c6ee4e7d8a">   84</a></span>    <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a34dbf2ac85e934f50e82e6c6ee4e7d8a">Dy_node_ref</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j ) { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a816b691bc5d53fa867aaf40618a1fe6a">mDY</a>.coeffRef( i, j ); }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a03541a18d06897c8121fb26d58838ff7">   90</a></span>    <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a03541a18d06897c8121fb26d58838ff7">Dxy_node_ref</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j ) { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a6177571540c2b9e29b497e0b7b000a90">mDXY</a>.coeffRef( i, j ); }</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">using </span><a class="code hl_function" href="class_splines_1_1_spline_surf.html#a5e836e6528d4b95ee62c96ea3afb169a">SplineSurf::eval</a>;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span></div>
+<div class="foldopen" id="foldopen00100" data-start="{" data-end="}">
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a37ce1402847bff6a5366f8bb14a0e647">  100</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a37ce1402847bff6a5366f8bb14a0e647">BiCubicSplineBase</a>(</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <a class="code hl_typedef" href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Spline_sub_type</a> sub_type = Spline_sub_type::PCHIP,</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      string_view     <a class="code hl_function" href="class_splines_1_1_spline_surf.html#ac5b4b76330c2905e2e6981f1488e2c69">name</a>     = <span class="stringliteral">&quot;BiCubicSplineBase&quot;</span> )</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      : <a class="code hl_function" href="class_splines_1_1_spline_surf.html#a41eab4de4cdba86394780625d9a0ea9f">SplineSurf</a>( <a class="code hl_function" href="class_splines_1_1_spline_surf.html#ac5b4b76330c2905e2e6981f1488e2c69">name</a> ), <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a57cd0ce6b12a0f96d04c5cd5d68f834c">m_sub_type</a>( sub_type )</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>    {</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    }</div>
+</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#ab5b5d679983f0cb7dda11e4b4960710b">  108</a></span>    <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#ab5b5d679983f0cb7dda11e4b4960710b">~BiCubicSplineBase</a>()<span class="keyword"> override </span>{}</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#ab99f6a0b4aa684c22b15b00b0e859d02">  120</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#ab99f6a0b4aa684c22b15b00b0e859d02">Dx_node</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a5465ce59e8cc78c3b72e3f7132d77f71">mDX</a>.coeff( i, j ); }</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span></div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#acd2d540048b8f8c554b074960999eb49">  127</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#acd2d540048b8f8c554b074960999eb49">Dy_node</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a816b691bc5d53fa867aaf40618a1fe6a">mDY</a>.coeff( i, j ); }</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span></div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="class_splines_1_1_bi_cubic_spline_base.html#a84091ead6dc3d18bc17c3361b0b5338c">  134</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a84091ead6dc3d18bc17c3361b0b5338c">Dxy_node</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i, <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> j )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_bi_cubic_spline_base.html#a6177571540c2b9e29b497e0b7b000a90">mDXY</a>.coeff( i, j ); }</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span></div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> eval( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    <span class="keywordtype">void</span> D( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y, std::span&lt;real_type,3&gt; d ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keywordtype">void</span> DD( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y, std::span&lt;real_type,6&gt; dd ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span></div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#af8c7ba558ab80967261e17d0e0c66827">Dx</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span></div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a7322743371760fadd99d4b66080f5b20">Dy</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span></div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#afd350bedd478cddcbfdadb7c3640f5cf">Dxx</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span></div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a4a244773f2cad663013e14cc9abad89c">Dxy</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span></div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_bi_cubic_spline_base.html#a66dbb4a56920da38d56d62b68fafc859">Dyy</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span><span class="preprocessor">#ifdef AUTODIFF_SUPPORT</span></div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>    [[nodiscard]] autodiff::dual1st eval( autodiff::dual1st <span class="keyword">const</span> &amp; x, autodiff::dual1st <span class="keyword">const</span> &amp; y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>    [[nodiscard]] autodiff::dual2nd eval( autodiff::dual2nd <span class="keyword">const</span> &amp; x, autodiff::dual2nd <span class="keyword">const</span> &amp; y ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>  };</div>
+</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span> </div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>}  <span class="comment">// namespace Splines</span></div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span> </div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span> </div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span><span class="comment">//</span></div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span><span class="comment">// EOF: SplineBiCubicBase.hxx</span></div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span><span class="comment">//</span></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a03541a18d06897c8121fb26d58838ff7"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a03541a18d06897c8121fb26d58838ff7">Splines::BiCubicSplineBase::Dxy_node_ref</a></div><div class="ttdeci">real_type &amp; Dxy_node_ref(integer const i, integer const j)</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:90</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a1c26661afcb7325229158cd26b177814"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a1c26661afcb7325229158cd26b177814">Splines::BiCubicSplineBase::Dx_node_ref</a></div><div class="ttdeci">real_type &amp; Dx_node_ref(integer const i, integer const j)</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:78</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a34dbf2ac85e934f50e82e6c6ee4e7d8a"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a34dbf2ac85e934f50e82e6c6ee4e7d8a">Splines::BiCubicSplineBase::Dy_node_ref</a></div><div class="ttdeci">real_type &amp; Dy_node_ref(integer const i, integer const j)</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:84</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a37ce1402847bff6a5366f8bb14a0e647"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a37ce1402847bff6a5366f8bb14a0e647">Splines::BiCubicSplineBase::BiCubicSplineBase</a></div><div class="ttdeci">BiCubicSplineBase(Spline_sub_type sub_type=Spline_sub_type::PCHIP, string_view name=&quot;BiCubicSplineBase&quot;)</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:100</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a4a244773f2cad663013e14cc9abad89c"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a4a244773f2cad663013e14cc9abad89c">Splines::BiCubicSplineBase::Dxy</a></div><div class="ttdeci">real_type Dxy(real_type const x, real_type const y) const override</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.cc:159</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a5465ce59e8cc78c3b72e3f7132d77f71"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a5465ce59e8cc78c3b72e3f7132d77f71">Splines::BiCubicSplineBase::mDX</a></div><div class="ttdeci">EigenMatrix mDX</div><div class="ttdoc">Estimated x derivatives at the nodes, m_nx x m_ny.</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:49</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a57cd0ce6b12a0f96d04c5cd5d68f834c"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a57cd0ce6b12a0f96d04c5cd5d68f834c">Splines::BiCubicSplineBase::m_sub_type</a></div><div class="ttdeci">Spline_sub_type m_sub_type</div><div class="ttdoc">Method used to estimate the nodal derivatives.</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:56</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a6177571540c2b9e29b497e0b7b000a90"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a6177571540c2b9e29b497e0b7b000a90">Splines::BiCubicSplineBase::mDXY</a></div><div class="ttdeci">EigenMatrix mDXY</div><div class="ttdoc">Estimated mixed xy derivatives at the nodes, m_nx x m_ny.</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:53</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a66dbb4a56920da38d56d62b68fafc859"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a66dbb4a56920da38d56d62b68fafc859">Splines::BiCubicSplineBase::Dyy</a></div><div class="ttdeci">real_type Dyy(real_type const x, real_type const y) const override</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.cc:174</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a7322743371760fadd99d4b66080f5b20"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a7322743371760fadd99d4b66080f5b20">Splines::BiCubicSplineBase::Dy</a></div><div class="ttdeci">real_type Dy(real_type const x, real_type const y) const override</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.cc:129</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a816b691bc5d53fa867aaf40618a1fe6a"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a816b691bc5d53fa867aaf40618a1fe6a">Splines::BiCubicSplineBase::mDY</a></div><div class="ttdeci">EigenMatrix mDY</div><div class="ttdoc">Estimated y derivatives at the nodes, m_nx x m_ny.</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:51</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_a84091ead6dc3d18bc17c3361b0b5338c"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#a84091ead6dc3d18bc17c3361b0b5338c">Splines::BiCubicSplineBase::Dxy_node</a></div><div class="ttdeci">real_type Dxy_node(integer const i, integer const j) const</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:134</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_ab5b5d679983f0cb7dda11e4b4960710b"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#ab5b5d679983f0cb7dda11e4b4960710b">Splines::BiCubicSplineBase::~BiCubicSplineBase</a></div><div class="ttdeci">~BiCubicSplineBase() override</div><div class="ttdoc">Spline destructor.</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:108</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_ab99f6a0b4aa684c22b15b00b0e859d02"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#ab99f6a0b4aa684c22b15b00b0e859d02">Splines::BiCubicSplineBase::Dx_node</a></div><div class="ttdeci">real_type Dx_node(integer const i, integer const j) const</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:120</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_acd2d540048b8f8c554b074960999eb49"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#acd2d540048b8f8c554b074960999eb49">Splines::BiCubicSplineBase::Dy_node</a></div><div class="ttdeci">real_type Dy_node(integer const i, integer const j) const</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.hxx:127</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_af597e9dc123498608c39d219c9d65f25"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#af597e9dc123498608c39d219c9d65f25">Splines::BiCubicSplineBase::load</a></div><div class="ttdeci">void load(integer const i, integer const j, Mat4x4 &amp;bili3) const</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.cc:30</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_af8c7ba558ab80967261e17d0e0c66827"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#af8c7ba558ab80967261e17d0e0c66827">Splines::BiCubicSplineBase::Dx</a></div><div class="ttdeci">real_type Dx(real_type const x, real_type const y) const override</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.cc:114</div></div>
+<div class="ttc" id="aclass_splines_1_1_bi_cubic_spline_base_html_afd350bedd478cddcbfdadb7c3640f5cf"><div class="ttname"><a href="class_splines_1_1_bi_cubic_spline_base.html#afd350bedd478cddcbfdadb7c3640f5cf">Splines::BiCubicSplineBase::Dxx</a></div><div class="ttdeci">real_type Dxx(real_type const x, real_type const y) const override</div><div class="ttdef"><b>Definition</b> SplineBiCubicBase.cc:144</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_a24206eb148d1265f4d0dfe1214fe4cf9"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#a24206eb148d1265f4d0dfe1214fe4cf9">Splines::SplineSurf::m_ny</a></div><div class="ttdeci">integer m_ny</div><div class="ttdoc">Number of nodes along y.</div><div class="ttdef"><b>Definition</b> SplineSurf.hxx:61</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_a2fb6b40e7e292e0ddee2edd1501b5153"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#a2fb6b40e7e292e0ddee2edd1501b5153">Splines::SplineSurf::m_nx</a></div><div class="ttdeci">integer m_nx</div><div class="ttdoc">Number of nodes along x.</div><div class="ttdef"><b>Definition</b> SplineSurf.hxx:59</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_a41eab4de4cdba86394780625d9a0ea9f"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#a41eab4de4cdba86394780625d9a0ea9f">Splines::SplineSurf::SplineSurf</a></div><div class="ttdeci">SplineSurf(SplineSurf const &amp;)=delete</div><div class="ttdoc">Copy construction is disabled.</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_a55833cc20d54c03323d8a7339f2c1cbb"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#a55833cc20d54c03323d8a7339f2c1cbb">Splines::SplineSurf::mY</a></div><div class="ttdeci">EigenVector mY</div><div class="ttdoc">Nodes along y, m_ny values.</div><div class="ttdef"><b>Definition</b> SplineSurf.hxx:70</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_a5e836e6528d4b95ee62c96ea3afb169a"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#a5e836e6528d4b95ee62c96ea3afb169a">Splines::SplineSurf::eval</a></div><div class="ttdeci">virtual real_type eval(real_type const x, real_type const y) const =0</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_a7a3a9c67f646567c1fa27a201def4d83"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#a7a3a9c67f646567c1fa27a201def4d83">Splines::SplineSurf::mX</a></div><div class="ttdeci">EigenVector mX</div><div class="ttdoc">Nodes along x, m_nx values.</div><div class="ttdef"><b>Definition</b> SplineSurf.hxx:68</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_ac5b4b76330c2905e2e6981f1488e2c69"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#ac5b4b76330c2905e2e6981f1488e2c69">Splines::SplineSurf::name</a></div><div class="ttdeci">string_view name() const noexcept</div><div class="ttdef"><b>Definition</b> SplineSurf.hxx:352</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_surf_html_acde1b3cfa046dcaa9d306f890e3487d2"><div class="ttname"><a href="class_splines_1_1_spline_surf.html#acde1b3cfa046dcaa9d306f890e3487d2">Splines::SplineSurf::mZ</a></div><div class="ttdeci">EigenMatrix mZ</div><div class="ttdoc">Node values: mZ(i,j) is the value at (mX(i),mY(j)), size m_nx x m_ny.</div><div class="ttdef"><b>Definition</b> SplineSurf.hxx:72</div></div>
+<div class="ttc" id="anamespace_splines_html"><div class="ttname"><a href="namespace_splines.html">Splines</a></div><div class="ttdef"><b>Definition</b> Splines.hh:51</div></div>
+<div class="ttc" id="anamespace_splines_html_a4087779278b5b0e91563e966496a67b1"><div class="ttname"><a href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Splines::Spline_sub_type</a></div><div class="ttdeci">enum class Spline_sub_type :integer { CUBIC=0, PCHIP=1, AKIMA=2, VANLEER=3 } Spline_sub_type</div><div class="ttdef"><b>Definition</b> Splines.hh:233</div></div>
+<div class="ttc" id="anamespace_splines_html_a616da2aa546cf698a0f2b7d904df29fe"><div class="ttname"><a href="namespace_splines.html#a616da2aa546cf698a0f2b7d904df29fe">Splines::EigenMatrix</a></div><div class="ttdeci">Eigen::Array&lt; real_type, Eigen::Dynamic, Eigen::Dynamic &gt; EigenMatrix</div><div class="ttdoc">Dynamic 2D array of real_type (column-major).</div><div class="ttdef"><b>Definition</b> Splines.hh:75</div></div>
+<div class="ttc" id="anamespace_splines_html_ab7f2c0eb5a06a09c231edd8447a70d69"><div class="ttname"><a href="namespace_splines.html#ab7f2c0eb5a06a09c231edd8447a70d69">Splines::Mat4x4</a></div><div class="ttdeci">Eigen::Matrix&lt; real_type, 4, 4 &gt; Mat4x4</div><div class="ttdoc">Fixed size 4x4 matrix (bicubic patch data).</div><div class="ttdef"><b>Definition</b> Splines.hh:81</div></div>
+<div class="ttc" id="anamespace_splines_html_ac2650502b34812ec537dcd9327f96886"><div class="ttname"><a href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">Splines::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">Signed integer type for splines.</div><div class="ttdef"><b>Definition</b> Splines.hh:68</div></div>
+<div class="ttc" id="anamespace_splines_html_aefe6dc4b580958be07f2a79aecf288a5"><div class="ttname"><a href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">Splines::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">Floating point type for splines.</div><div class="ttdef"><b>Definition</b> Splines.hh:67</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

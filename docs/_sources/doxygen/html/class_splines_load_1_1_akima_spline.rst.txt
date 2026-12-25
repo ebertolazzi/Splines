@@ -1,0 +1,14 @@
+.. meta::f097e9ca6ae35a6a1f2f9c85a281a80b80830d40e3e1492b2b300bda19b54fc6fafc633e456fd1616cd25fa7e85ea398248a2b13710e87a36b2689115ac9db60
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::AkimaSpline Class Reference
+
+AkimaSpline Class Reference
+===========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_akima_spline.html

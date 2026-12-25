@@ -34,21 +34,35 @@ namespace Splines
    |        |_|
   \*/
 
-  //! Spline Management Class
+  //!
+  //! \brief One-dimensional spline whose type is chosen at run time.
+  //!
+  //! Owning wrapper around a one-dimensional spline of run-time chosen type.
+  //! The concrete spline is created by `build()` or `setup()`; before that
+  //! every accessor (and every evaluation) throws `std::runtime_error`.
+  //!
   class Spline1D final
   {
   protected:
-    std::string             m_name;
-    std::unique_ptr<Spline> m_spline;
+    std::string             m_name;    //!< name of the spline
+    std::unique_ptr<Spline> m_spline;  //!< underlying spline, `nullptr` until built
 
+    //!
     //! Helper function to create a spline of the specified type
     //! (throws for types that cannot be built as a `Spline1D`).
+    //!
+    //! \param[in] _name name of the spline
+    //! \param[in] tp    type of the spline to create
+    //! \return the newly created (empty) spline
+    //!
     static std::unique_ptr<Spline> new_Spline1D( string_view const _name, SplineType1D const tp );
 
     //! throws: the spline has not been built yet
     [[noreturn]] void error_not_built() const;
 
-    //! the underlying spline, throws if not yet built
+    //!
+    //! \return the underlying spline, throws if not yet built
+    //!
     Spline & spl() const
     {
       if ( !m_spline ) [[unlikely]]
@@ -57,7 +71,9 @@ namespace Splines
     }
 
   public:
+    //! Copy construction is disabled.
     Spline1D( Spline1D const & )                   = delete;
+    //! Copy assignment is disabled.
     Spline1D const & operator=( Spline1D const & ) = delete;
 
     //! \name Constructors
@@ -144,45 +160,67 @@ namespace Splines
     //!
     //! Return the number of support points of the spline.
     //!
+    //! \return the number of support points
+    //!
     [[nodiscard]] integer num_points() const { return spl().num_points(); }
 
     //!
     //! Return the i-th node of the spline (x component).
+    //!
+    //! \param[in] i index of the node, `0 <= i < num_points()` (not checked)
+    //! \return the `x` coordinate of the i-th node
     //!
     [[nodiscard]] real_type x_node( integer const i ) const { return spl().x_node( i ); }
 
     //!
     //! Return the i-th node of the spline (y component).
     //!
+    //! \param[in] i index of the node, `0 <= i < num_points()` (not checked)
+    //! \return the `y` value of the i-th node
+    //!
     [[nodiscard]] real_type y_node( integer const i ) const { return spl().y_node( i ); }
 
     //!
     //! Return first node of the spline (x component).
+    //!
+    //! \return `x` coordinate of the first node
     //!
     [[nodiscard]] real_type x_begin() const { return spl().x_begin(); }
 
     //!
     //! Return first node of the spline (y component).
     //!
+    //! \return `y` value of the first node
+    //!
     [[nodiscard]] real_type y_begin() const { return spl().y_begin(); }
 
     //!
     //! Return last node of the spline (x component).
+    //!
+    //! \return `x` coordinate of the last node
     //!
     [[nodiscard]] real_type x_end() const { return spl().x_end(); }
 
     //!
     //! Return last node of the spline (y component).
     //!
+    //! \return `y` value of the last node
+    //!
     [[nodiscard]] real_type y_end() const { return spl().y_end(); }
 
     //!
     //! Allocate memory for `npts` points.
     //!
+    //! \param[in] npts number of points to reserve
+    //!
     void reserve( integer const npts ) { spl().reserve( npts ); }
 
     //!
     //! Add a support point (x,y) to the spline.
+    //! The abscissae must be non-decreasing (an error is raised otherwise).
+    //!
+    //! \param[in] x abscissa of the point
+    //! \param[in] y ordinate of the point
     //!
     void push_back( real_type const x, real_type const y ) { spl().push_back( x, y ); }
     //!
@@ -191,30 +229,46 @@ namespace Splines
     void drop_back() { spl().drop_back(); }
 
     //!
-    //! Build a spline.
+    //! Build the spline from the points stored in the underlying spline
+    //! (e.g. inserted with `push_back()`). The spline must already exist,
+    //! i.e. one of the other `build()` overloads or `setup()` must have been
+    //! called first.
     //!
     // must be defined in derived classes
     void build() { spl().build(); }
 
     //!
-    //! Build a spline using data in `GenericContainer`
+    //! Build a spline using data in `GenericContainer`.
+    //! The container must be a map with the keys
+    //!
+    //! - `spline_type` string with the type of the spline: `constant`, `linear`,
+    //!   `cubic`, `akima`, `vanleer`, `pchip`, `quintic_cubic`, `quintic_akima`,
+    //!   `quintic_vanleer`, `quintic_pchip` (or `quintic`), `hermite`;
+    //! - `xdata` vector with the `x` coordinates of the data;
+    //! - `ydata` vector with the `y` coordinates of the data.
+    //!
+    //! An unknown `spline_type` raises an error.
+    //!
+    //! \param[in] gc the data
     //!
     void setup( GenericContainer const & gc );
 
     //!
-    //! Build a spline using data in `GenericContainer`
+    //! Build a spline using data in `GenericContainer`, same as `setup()`.
+    //!
+    //! \param[in] gc the data
     //!
     void build( GenericContainer const & gc ) { setup( gc ); }
 
     //!
-    //! Build a spline.
+    //! Build a spline of type `tp`, replacing any previously built spline.
     //!
-    //! \param tp   spline type
-    //! \param x    vector of `x`-coordinates
-    //! \param incx access elements as `x[0]`, `x[incx]`, `x[2*incx]`,...
-    //! \param y    vector of `y`-coordinates
-    //! \param incy access elements as `y[0]`, `y[incy]`, `x[2*incy]`,...
-    //! \param n    total number of points
+    //! \param[in] tp   spline type
+    //! \param[in] x    vector of `x`-coordinates
+    //! \param[in] incx access elements as `x[0]`, `x[incx]`, `x[2*incx]`,...
+    //! \param[in] y    vector of `y`-coordinates
+    //! \param[in] incy access elements as `y[0]`, `y[incy]`, `y[2*incy]`,...
+    //! \param[in] n    total number of points
     //!
     void build(
       SplineType1D const tp,
@@ -229,22 +283,23 @@ namespace Splines
     }
 
     //!
-    //! Build a spline.
+    //! Build a spline of type `tp`, replacing any previously built spline.
     //!
-    //! \param tp spline type
-    //! \param x  vector of x-coordinates
-    //! \param y  vector of y-coordinates
-    //! \param n  total number of points
+    //! \param[in] tp spline type
+    //! \param[in] x  vector of x-coordinates
+    //! \param[in] y  vector of y-coordinates
+    //! \param[in] n  total number of points
     //!
     void build( SplineType1D tp, real_type const x[], real_type const y[], integer const n )
     { this->build( tp, x, 1, y, 1, n ); }
 
     //!
-    //! Build a spline.
+    //! Build a spline of type `tp`, replacing any previously built spline.
+    //! The vectors must have the same size (an error is raised otherwise).
     //!
-    //! \param tp spline type
-    //! \param x  vector of x-coordinates
-    //! \param y  vector of y-coordinates
+    //! \param[in] tp spline type
+    //! \param[in] x  vector of x-coordinates
+    //! \param[in] y  vector of y-coordinates
     //!
     void build( SplineType1D tp, vector<real_type> const & x, vector<real_type> const & y )
     {
@@ -266,43 +321,68 @@ namespace Splines
     //!
     //! Return x-minumum spline value.
     //!
+    //! \return the minimum of the `x` nodes (the first node)
+    //!
     [[nodiscard]] real_type x_min() const { return spl().x_min(); }
 
     //!
     //! Return x-maximum spline value.
+    //!
+    //! \return the maximum of the `x` nodes (the last node)
     //!
     [[nodiscard]] real_type x_max() const { return spl().x_max(); }
 
     //!
     //! Return y-minumum spline value (on the support point of the spline).
     //!
+    //! \return the minimum of the `y` values at the nodes
+    //!
     [[nodiscard]] real_type y_min() const { return spl().y_min(); }
 
     //!
     //! Return y-maximum spline value (on the support point of the spline).
     //!
+    //! \return the maximum of the `y` values at the nodes
+    //!
     [[nodiscard]] real_type y_max() const { return spl().y_max(); }
 
     ///////////////////////////////////////////////////////////////////////////
     //!
-    //! Change X-origin of the spline.
+    //! Change X-origin of the spline: all the nodes are translated so that
+    //! the first node becomes `x0`.
+    //!
+    //! \param[in] x0 the new first abscissa
     //!
     void set_origin( real_type const x0 ) const { spl().set_origin( x0 ); }
 
     //!
-    //! Change X-range of the spline.
+    //! Change X-range of the spline: the nodes are linearly mapped onto `[xmin,xmax]`.
+    //! Requires `xmax > xmin` and at least two points (an error is raised otherwise).
+    //!
+    //! \param[in] xmin new first abscissa
+    //! \param[in] xmax new last abscissa
     //!
     void set_range( real_type const xmin, real_type const xmax ) { spl().set_range( xmin, xmax ); }
 
     ///////////////////////////////////////////////////////////////////////////
     //!
-    //! dump a sample of the spline
+    //! Dump a sample of the spline to a stream as two tab separated columns
+    //! `x` and `y`, the first line being `header`. The spline is sampled at
+    //! `nintervals+1` equispaced points of `[x_min(),x_max()]`.
+    //!
+    //! \param[in,out] s          output stream
+    //! \param[in]     nintervals number of sampling intervals, must be positive
+    //! \param[in]     header     first line written to the stream
     //!
     void dump( ostream_type & s, integer nintervals, string_view header = "x\ty" ) const
     { spl().dump( s, nintervals, header ); }
 
     //!
-    //! dump a sample of the spline
+    //! Dump a sample of the spline to the file `fname`, see the stream overload.
+    //!
+    //! \param[in] fname      name of the output file
+    //! \param[in] nintervals number of sampling intervals, must be positive
+    //! \param[in] header     first line written to the file
     //!
     void dump( string_view fname, integer nintervals, string_view header = "x\ty" ) const
     { spl().dump( fname, nintervals, header ); }
@@ -313,35 +393,68 @@ namespace Splines
 
     //!
     //! Evaluate spline value at `x`.
+    //! Outside the domain the behaviour depends on the open/closed and
+    //! bounded/unbounded flags (wrapping, extrapolation, constant extension or error).
+    //!
+    //! \param[in] x abscissa
+    //! \return the value of the spline at `x`
     //!
     [[nodiscard]] real_type eval( real_type const x ) const { return spl().eval( x ); }
 
     //!
     //! First derivative at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \return the first derivative of the spline at `x`
+    //!
     [[nodiscard]] real_type D( real_type const x ) const { return spl().D( x ); }
 
     //!
     //! Second derivative at `x`.
+    //!
+    //! \param[in] x abscissa
+    //! \return the second derivative of the spline at `x`
     //!
     [[nodiscard]] real_type DD( real_type const x ) const { return spl().DD( x ); }
 
     //!
     //! Third derivative at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \return the third derivative of the spline at `x`
+    //!
     [[nodiscard]] real_type DDD( real_type const x ) const { return spl().DDD( x ); }
 
     //!
     //! 4th derivative at `x`.
+    //!
+    //! \param[in] x abscissa
+    //! \return the 4th derivative of the spline at `x`
     //!
     [[nodiscard]] real_type DDDD( real_type const x ) const { return spl().DDDD( x ); }
 
     //!
     //! 5th derivative at `x`.
     //!
+    //! \param[in] x abscissa
+    //! \return the 5th derivative of the spline at `x`
+    //!
     [[nodiscard]] real_type DDDDD( real_type const x ) const { return spl().DDDDD( x ); }
 
+    //!
+    //! Value and first derivative at `x` with a single interval search.
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[out] dd `dd[0]` is the value, `dd[1]` the first derivative
+    //!
     void D( real_type const x, std::span<real_type,2> dd ) const { spl().D( x, dd ); }
+
+    //!
+    //! Value, first and second derivative at `x` with a single interval search.
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[out] dd `dd[0]` is the value, `dd[1]` the first and `dd[2]` the second derivative
+    //!
     void DD( real_type const x, std::span<real_type,3> dd ) const { spl().DD( x, dd ); }
 
     ///@}
@@ -351,9 +464,30 @@ namespace Splines
     //! \name Autodiff
     //!
     ///@{
+
+    //!
+    //! Evaluate spline value at a first order dual number (forward mode autodiff).
+    //!
+    //! \param[in] x dual argument
+    //! \return \f$ s(x) \f$ as a dual number (chain rule applied)
+    //!
     [[nodiscard]] autodiff::dual1st eval( autodiff::dual1st const & x ) const;
+
+    //!
+    //! Evaluate spline value at a second order dual number.
+    //!
+    //! \param[in] x dual argument
+    //! \return \f$ s(x) \f$ as a second order dual number
+    //!
     [[nodiscard]] autodiff::dual2nd eval( autodiff::dual2nd const & x ) const;
 
+    //!
+    //! Evaluate the spline at an arithmetic value (promoted to `real_type`)
+    //! or at an autodiff expression (converted to the matching dual type).
+    //!
+    //! \param[in] x argument
+    //! \return \f$ s(x) \f$, of type `real_type` or a dual number
+    //!
     // Template unificato per tutti i tipi
     template <typename T> [[nodiscard]] auto eval( T const & x ) const
     {
@@ -369,6 +503,12 @@ namespace Splines
       }
     }
 
+    //!
+    //! Alias for eval( T const & ) const.
+    //!
+    //! \param[in] x argument
+    //! \return \f$ s(x) \f$
+    //!
     template <typename T> [[nodiscard]] auto operator()( T const & x ) const -> decltype( eval( x ) ) { return eval( x ); }
     ///@}
 #endif
@@ -377,22 +517,46 @@ namespace Splines
     //! \name Evaluation Aliases
     //!
     ///@{
-    //! the value of the spline at `x`
+    //!
+    //! The value of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \return the value of the spline at `x`
+    //!
     [[nodiscard]] real_type operator()( real_type const x ) const { return spl().eval( x ); }
 
-    //! the value of the first derivative of the spline at `x`
+    //!
+    //! The value of the first derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \return the first derivative at `x`
+    //!
     [[nodiscard]] real_type eval_D( real_type const x ) const { return spl().D( x ); }
 
-    //! the value of the second derivative of the spline at `x`
+    //!
+    //! The value of the second derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \return the second derivative at `x`
+    //!
     [[nodiscard]] real_type eval_DD( real_type const x ) const { return spl().DD( x ); }
 
-    //! the value of the third derivative of the spline at `x`
+    //!
+    //! The value of the third derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \return the third derivative at `x`
+    //!
     [[nodiscard]] real_type eval_DDD( real_type const x ) const { return spl().DDD( x ); }
 
-    //! the value of the 4-th derivative of the spline at `x`
+    //!
+    //! The value of the 4-th derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \return the 4-th derivative at `x`
+    //!
     [[nodiscard]] real_type eval_DDDD( real_type const x ) const { return spl().DDDD( x ); }
 
-    //! the value of the 5-th derivative of the spline at `x`
+    //!
+    //! The value of the 5-th derivative of the spline at `x`.
+    //! \param[in] x abscissa
+    //! \return the 5-th derivative at `x`
+    //!
     [[nodiscard]] real_type eval_DDDDD( real_type const x ) const { return spl().DDDDD( x ); }
     ///@}
 
@@ -402,50 +566,68 @@ namespace Splines
     ///@{
     //!
     //! Evaluate spline at `x`.
-    //! \param x  value at which spline is evaluated
-    //! \param ni select the component
+    //! \param[in] ni index of the segment `[x_ni,x_{ni+1}]` used for the evaluation
+    //! \param[in] x  value at which spline is evaluated
+    //! \return the value of the spline on segment `ni` at `x`
     //!
     [[nodiscard]] real_type id_eval( integer const ni, real_type const x ) const { return spl().id_eval( ni, x ); }
 
     //!
     //! First derivative at `x`.
-    //! \param x  value at which spline is evaluated
-    //! \param ni select the component
+    //! \param[in] ni index of the segment `[x_ni,x_{ni+1}]` used for the evaluation
+    //! \param[in] x  value at which spline is evaluated
+    //! \return the first derivative on segment `ni` at `x`
     //!
     [[nodiscard]] real_type id_D( integer const ni, real_type const x ) const { return spl().id_D( ni, x ); }
 
     //!
     //! Second derivative at `x`.
-    //! \param x  value at which spline is evaluated
-    //! \param ni select the component
+    //! \param[in] ni index of the segment `[x_ni,x_{ni+1}]` used for the evaluation
+    //! \param[in] x  value at which spline is evaluated
+    //! \return the second derivative on segment `ni` at `x`
     //!
     [[nodiscard]] real_type id_DD( integer const ni, real_type const x ) const { return spl().id_DD( ni, x ); }
 
     //!
     //! Third derivative at `x`.
-    //! \param x  value at which spline is evaluated
-    //! \param ni select the component
+    //! \param[in] ni index of the segment `[x_ni,x_{ni+1}]` used for the evaluation
+    //! \param[in] x  value at which spline is evaluated
+    //! \return the third derivative on segment `ni` at `x`
     //!
     [[nodiscard]] real_type id_DDD( integer const ni, real_type const x ) const { return spl().id_DDD( ni, x ); }
 
     //!
     //! 4th derivative at `x`.
-    //! \param x  value at which spline is evaluated
-    //! \param ni select the component
+    //! \param[in] ni index of the segment `[x_ni,x_{ni+1}]` used for the evaluation
+    //! \param[in] x  value at which spline is evaluated
+    //! \return the 4th derivative on segment `ni` at `x`
     //!
     [[nodiscard]] real_type id_DDDD( integer const ni, real_type const x ) const { return spl().id_DDDD( ni, x ); }
 
     //!
     //! 5th derivative at `x`.
-    //! \param x  value at which spline is evaluated
-    //! \param ni select the component
+    //! \param[in] ni index of the segment `[x_ni,x_{ni+1}]` used for the evaluation
+    //! \param[in] x  value at which spline is evaluated
+    //! \return the 5th derivative on segment `ni` at `x`
     //!
     [[nodiscard]] real_type id_DDDDD( integer const ni, real_type const x ) const { return spl().id_DDDDD( ni, x ); }
 
     ///@}
 
     //!
-    //! Get the piecewise polinomials of the spline
+    //!
+    //! Get the piecewise polynomials of the spline.
+    //!
+    //! On segment \f$ [x_i, x_{i+1}] \f$ the spline is
+    //! \f$ \sum_{k=0}^{\mathrm{order}-1} c_{i,k} (x - x_i)^k \f$.
+    //! With `transpose == false` the coefficient \f$ c_{i,k} \f$ is stored in
+    //! `cfs[i + k*nseg]` (column-major `nseg x order` matrix); with
+    //! `transpose == true` in `cfs[i*order + k]`. The constant term comes first.
+    //!
+    //! \param[out] cfs       coefficients, `nseg*order` entries
+    //! \param[out] nodes     the `nseg+1` breakpoints
+    //! \param[in]  transpose layout of the coefficients (see above)
+    //! \return the order of the polynomials (`degree+1`)
     //!
     integer  // order
     coeffs( real_type cfs[], real_type nodes[], bool transpose = false ) const
@@ -459,25 +641,35 @@ namespace Splines
     //!
     //! Print spline coefficients.
     //!
+    //! \param[in,out] s output stream
+    //!
     void write_to_stream( ostream_type & s ) const { return spl().write_to_stream( s ); }
 
     //!
     //! Return spline typename.
+    //!
+    //! \return the name of the spline type as a C string
     //!
     [[nodiscard]] char const * type_name() const { return spl().type_name(); }
 
     //!
     //! Return spline type (as number).
     //!
+    //! \return the type of the spline
+    //!
     [[nodiscard]] SplineType1D type() const { return spl().type(); }
 
     //!
     //! String information of the kind and order of the spline
     //!
+    //! \return the information string
+    //!
     [[nodiscard]] string info() const { return spl().info(); }
 
     //!
     //! Print information of the kind and order of the spline
+    //!
+    //! \param[in,out] stream output stream
     //!
     void info( ostream_type & stream ) const { spl().info( stream ); }
 

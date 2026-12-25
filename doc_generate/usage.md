@@ -1,116 +1,144 @@
-# Splines
+# Getting started
 
-## Introduction
+`Splines` is a set of C++20 classes for spline interpolation in one and two
+dimensions, with a MATLAB toolbox, Python bindings and a plain C interface.
 
-`Splines` is a set of `C++` classes (with `MATLAB` mex interface) which
-implements various spline interpolation.
+- [GitHub repository](https://github.com/ebertolazzi/Splines)
+- [Releases (MATLAB toolbox)](https://github.com/ebertolazzi/Splines/releases)
 
-- [Github repository](https://github.com/ebertolazzi/Splines)
-- [Matlab Toolbox](https://github.com/ebertolazzi/Splines/releases)
+## Build and install
 
-## Matlab Toolbox
+Requires **CMake ≥ 3.28** and a **C++20** compiler (Clang, GCC or MSVC).
+The dependencies (GenericContainer, UtilsLite, quarticRootsFlocke,
+nlohmann/json) are taken from sibling checkouts (`../GC`, `../UtilsLite`, ...)
+or, with `-DSPLINES_ALLOW_NETWORK_FETCH=ON`, downloaded by `FetchContent`.
 
-To use in `MATLAB` install the toolbox `Splines.mltbx` then compile the
-necessary `mex` files running `CompileSplinesLib`.
+::::{tab-set}
 
-## C++ Usage
+:::{tab-item} CMake
+```bash
+cmake -S . -B build                             # configure (Release by default)
+cmake --build build                             # build
+ctest --test-dir build                          # run the test suite
+cmake --install build --prefix /path/to/prefix  # install
+```
+:::
 
-The usage is simple:
+:::{tab-item} rake
+```bash
+rake build   # configure, build and install the library (CMake)
+rake run     # build and run the tests
+rake debug   # same, with AddressSanitizer + UndefinedBehaviorSanitizer
+```
+:::
 
-```cpp
+:::{tab-item} scripts
+```bash
+./build.sh test Release     # macOS / Linux: configure, build and test
+./build.ps1 test Release    # Windows (PowerShell)
+```
+:::
 
-   #include "Splines.hh"
-   using namespace SplinesLoad;
+::::
 
-   // ....
+To use the library from another CMake project, fetch it and link the target
+`Splines::Splines` (its dependencies come along transitively):
 
-   CubicSpline spline;
-   double x[] = {1,2,3,4};
-   double y[] = {3,1,1,3};
-   spline.build(x,y,4); // build a cubic spline with 4 points
+```cmake
+include( FetchContent )
+FetchContent_Declare(
+  Splines
+  GIT_REPOSITORY https://github.com/ebertolazzi/Splines.git
+  GIT_TAG        develop   # pin to a commit or tag for reproducible builds
+)
+set( BUILD_TESTING OFF )
+FetchContent_MakeAvailable( Splines )
 
-   cout << spline(1.1)     << '\n'; // spline at x = 1.1
-   cout << spline.D(1.1)   << '\n'; // spline first derivative at x = 1.1
-   cout << spline.DD(1.1)  << '\n'; // spline second derivative at x = 1.1
-   cout << spline.DDD(1.1) << '\n'; // spline third derivative at x = 1.1
-
+add_executable( my_app main.cc )
+target_link_libraries( my_app PRIVATE Splines::Splines )
 ```
 
-splines can be built incrementally
+See the project README for all the CMake options.
+
+## C++ usage
+
+Include the single header `Splines.hh`. A spline can be built from C arrays:
 
 ```cpp
+#include "Splines.hh"
+#include <iostream>
 
-  #include "Splines.hh"
-  using namespace SplinesLoad;
+using namespace SplinesLoad;
 
-  // ....
-
+int main() {
   CubicSpline spline;
+  double x[] = { 1, 2, 3, 4 };
+  double y[] = { 3, 1, 1, 3 };
+  spline.build( x, y, 4 );  // build a cubic spline with 4 points
 
-  spline.pushBack( 1, 3 );
-  spline.pushBack( 2, 1 );
-  spline.pushBack( 3, 1 );
-  spline.pushBack( 4, 3 );
-  spline.build();
-
-  cout << spline(1.1)     << '\n'; // spline at x = 1.1
-  cout << spline.D(1.1)   << '\n'; // spline first derivative at x = 1.1
-  cout << spline.DD(1.1)  << '\n'; // spline second derivative at x = 1.1
-  cout << spline.DDD(1.1) << '\n'; // spline third derivative at x = 1.1
-
+  std::cout << spline( 1.1 )     << '\n'   // spline at x = 1.1
+            << spline.D( 1.1 )   << '\n'   // first derivative
+            << spline.DD( 1.1 )  << '\n'   // second derivative
+            << spline.DDD( 1.1 ) << '\n';  // third derivative
+}
 ```
 
-or by using standard vector
+incrementally (the abscissae must be non-decreasing):
 
 ```cpp
-
-  #include "Splines.hh"
-  #include <vector>
-  using namespace SplinesLoad;
-  using namespace std;
-
-  // ....
-
-  CubicSpline spline;
-  std::vector x, y;
-  x.push_back(1); y.push_back(3);
-  x.push_back(2); y.push_back(1);
-  x.push_back(3); y.push_back(1);
-  x.push_back(4); y.push_back(3);
-  spline.build(x,y);
-
-  cout << spline(1.1)     << '\n'; // spline at x = 1.1
-  cout << spline.D(1.1)   << '\n'; // spline first derivative at x = 1.1
-  cout << spline.DD(1.1)  << '\n'; // spline second derivative at x = 1.1
-  cout << spline.DDD(1.1) << '\n'; // spline third derivative at x = 1.1
-
+CubicSpline spline;
+spline.push_back( 1, 3 );
+spline.push_back( 2, 1 );
+spline.push_back( 3, 1 );
+spline.push_back( 4, 3 );
+spline.build();
 ```
 
-## Compile and tests
+or from standard vectors, evaluating many points at once:
+
+```cpp
+std::vector<double> x{ 1, 2, 3, 4 }, y{ 3, 1, 1, 3 };
+CubicSpline spline;
+spline.build( x, y );
+
+std::vector<double> xs{ 1.5, 2.5, 3.5 }, ys( xs.size() );
+spline.eval( xs, ys );  // ys[i] == spline( xs[i] )
+```
+
+The {doc}`tutorial <doxygen/html/index>` covers all the spline types, the run-time
+selection with `Spline1D`, sets, parametric curves, blends and surfaces.
+
+## MATLAB toolbox
+
+From the repository root, configure the main project (this populates
+`toolbox/src`) and then build the MEX files:
 
 ```bash
-  rake build_win    # on windows
-  rake build_linux  # on linux
-  rake build_osx    # on mac
+cmake -S . -B build/toolbox-dependencies \
+  -DSPLINES_POPULATE_TOOLBOX=ON -DSPLINES_UPDATE_3RDPARTY=OFF \
+  -DSPLINES_INSTALL=OFF -DBUILD_TESTING=OFF
+cmake -S toolbox -B toolbox/build
+cmake --build toolbox/build --parallel
 ```
 
-To run the test
+(`ruby toolbox/build.rb` runs both stages.) Then, in MATLAB, run
+`splines_setup` once before using the classes; see the
+{doc}`MATLAB reference <index_MATLAB>`.
 
-```bash
-  rake run     # on linux and osx
-  rake run_win # on windows
-```
+## Python bindings
+
+The `pybind11` module is described in {doc}`Python bindings <python>`.
 
 ## References
 
-- **F.N. Fritsch and R.E. Carlson**,  
-  *Monotone Piecewise Cubic Interpolation*,  
-  SIAM Journal of Numerical Analysis, Vol.17, No. 2, pp.238-246, 1980.
+- **F.N. Fritsch and R.E. Carlson**,
+  *Monotone Piecewise Cubic Interpolation*,
+  SIAM Journal on Numerical Analysis, Vol. 17, No. 2, pp. 238–246, 1980.
 
-- **Hiroshi Akima**,  
-  *Journal of the ACM*,  
-  Vol.17, No. 4, 589-602, 1970.
+- **Hiroshi Akima**,
+  *A New Method of Interpolation and Smooth Curve Fitting Based on Local Procedures*,
+  Journal of the ACM, Vol. 17, No. 4, pp. 589–602, 1970.
 
-- **Hiroshi Akima**,  
-  *A Method of Bivariate Interpolation and Smooth Surface Fitting for Irregularly Distributed Data Points*,  
-  ACM Transactions on Mathematical Software, Vol.4, 148-164, 1978.
+- **Hiroshi Akima**,
+  *A Method of Bivariate Interpolation and Smooth Surface Fitting for Irregularly Distributed Data Points*,
+  ACM Transactions on Mathematical Software, Vol. 4, pp. 148–164, 1978.

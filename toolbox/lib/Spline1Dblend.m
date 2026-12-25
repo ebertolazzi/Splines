@@ -12,17 +12,24 @@
   methods
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Build a spline given a table of point and type:
+    %> Build the blend \f$ (1-s)\,S_0(x) + s\,S_1(x) \f$ of two 1D splines
+    %> defined on the same interval. `S` is a struct with the two fields
+    %> `spline0` and `spline1`, each one describing a 1D spline
+    %> (fields `spline_type`, `xdata`, `ydata`):
     %>
     %>
     %> ```{matlab}
-    %>   % build a spline given points and spline spline
-    %>   obj = Spline1Dblend( x, y, kind );
-    %>   % build Hermite type spline (do not use kind)
-    %>   obj = Spline1Dblend( x, y, yp );
+    %>   S.spline0.spline_type = 'cubic';
+    %>   S.spline0.xdata       = X;
+    %>   S.spline0.ydata       = Y0;
+    %>   S.spline1.spline_type = 'quintic_pchip';
+    %>   S.spline1.xdata       = X;
+    %>   S.spline1.ydata       = Y1;
+    %>   spl = Spline1Dblend( S );
     %> ```
     %>
-    %> Kind is a string and can be any of
+    %> The two splines may have different type and nodes, but must have the
+    %> same first and last abscissa. `spline_type` can be any of
     %>
     %> |     kind         |   meaning                                                |
     %> | :-----------     | :------------------------------------------------------- |
@@ -33,8 +40,9 @@
     %> | 'vanleer'        | Van Leer non oscillatory spline (\f$ C^1 \f$ function)     |
     %> | 'pchip'          | Monotone \f$ C^1 \f$ function                            |
     %> | 'hermite'        | Hermite spline (set \f$ p_k \f$ and \f$ p'_k \f$)        |
-    %> | 'quintic'        | Quintic spline (\f$ C^2 \f$ function)                    |
-    %> | 'quintic_pchip'  | Quintic spline (\f$ C^2 \f$ function)                    |
+    %> | 'quintic'        | Quintic spline, same as 'quintic_pchip' (\f$ C^2 \f$)     |
+    %> | 'quintic_pchip'  | Quintic spline, Yp from pchip (\f$ C^2 \f$ function)     |
+    %> | 'quintic_cubic'  | Quintic spline, Yp from cubic spline (\f$ C^2 \f$)       |
     %> | 'quintic_akima'  | Quintic spline (\f$ C^2 \f$ function)                    |
     %> | 'quintic_vanleer'| Quintic spline (\f$ C^2 \f$ function)                    |
     %>
@@ -53,7 +61,7 @@
 
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Evaluate spline at `x` parameter `s` returning vaues and derivatives
+    %> Evaluate spline at `x` parameter `s` returning values and derivatives
     %>
     %> ```{matlab}
     %>   p = spl.eval( x, s );
@@ -61,7 +69,7 @@
     %>   [p,p_D,p_DD] = spl.eval( x, s );
     %>   [p,p_D,p_DD,p_DDD] = spl.eval( x, s );
     %>   [p,p_D,p_DD,p_DDD,p_DDDD] = spl.eval( x, s );
-    %>   [p,p_D],p_DD,p_DDD,p_DDDD,p_DDDDD] = spl.eval( x, s );
+    %>   [p,p_D,p_DD,p_DDD,p_DDDD,p_DDDDD] = spl.eval( x, s );
     %> ```
     %>
     function varargout = eval( self, x, s )

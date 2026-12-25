@@ -75,6 +75,8 @@ namespace Splines
       }
     }
 
+    //! \brief Replace the owned implementation with a new, empty spline of the given type.
+    //! \param[in] tp The type of spline surface to create (e.g., bilinear, bicubic, biquintic)
     void new_spline_impl( SplineType2D tp )
     {
       switch ( tp )
@@ -94,12 +96,17 @@ namespace Splines
     }
 
     //! \brief Access to the implementation, with a clear error if the surface was never built
+    //! \return reference to the owned spline surface
+    //! \throw Utils::Runtime_Error if the surface was never built
     [[nodiscard]] SplineSurf & impl()
     {
       SPLINE_assert( m_spline_2D != nullptr, "Spline2D[{}]: surface not built yet (call build() or setup() first)\n", m_name );
       return *m_spline_2D;
     }
 
+    //! \brief Access to the implementation (const), with a clear error if the surface was never built
+    //! \return const reference to the owned spline surface
+    //! \throw Utils::Runtime_Error if the surface was never built
     [[nodiscard]] SplineSurf const & impl() const
     {
       SPLINE_assert( m_spline_2D != nullptr, "Spline2D[{}]: surface not built yet (call build() or setup() first)\n", m_name );
@@ -110,10 +117,15 @@ namespace Splines
     //! \name Constructors and Destructor
     ///@{
 
+    //! Copy construction is disabled.
     Spline2D( Spline2D const & )                   = delete;
+    //! Copy assignment is disabled.
     Spline2D const & operator=( Spline2D const & ) = delete;
 
+    //! \brief Move constructor.
     Spline2D( Spline2D && )             = default;
+    //! \brief Move assignment.
+    //! \return reference to this object
     Spline2D & operator=( Spline2D && ) = default;
 
     //! \brief Constructs an empty spline surface with the given name.
@@ -130,6 +142,7 @@ namespace Splines
     ///@{
 
     //! \brief Returns true if the surface is closed (periodic) in the x-direction.
+    //! \return `true` if closed in `x`
     [[nodiscard]] bool is_x_closed() const { return impl().is_x_closed(); }
 
     //! \brief Makes the surface closed (periodic) in the x-direction.
@@ -139,6 +152,7 @@ namespace Splines
     void make_x_opened() { impl().make_x_opened(); }
 
     //! \brief Returns true if the surface is closed (periodic) in the y-direction.
+    //! \return `true` if closed in `y`
     [[nodiscard]] bool is_y_closed() const { return impl().is_y_closed(); }
 
     //! \brief Makes the surface closed (periodic) in the y-direction.
@@ -147,24 +161,26 @@ namespace Splines
     //! \brief Makes the surface open (non‑periodic) in the y‑direction.
     void make_y_opened() { impl().make_y_opened(); }
 
-    //! \brief Returns true if x-values are bounded (no extrapolation).
-    //! If false, the spline will extrapolate for x outside the defined range.
+    //! \brief Returns true if x-values are bounded.
+    //! If false, the spline may be extrapolated for x outside the defined range.
+    //! \return `true` if bounded in `x`
     [[nodiscard]] bool is_x_bounded() const { return impl().is_x_bounded(); }
 
-    //! \brief Allows extrapolation in the x‑direction (unbounded).
+    //! \brief Marks the surface as unbounded (extrapolation allowed) in the x-direction.
     void make_x_unbounded() { impl().make_x_unbounded(); }
 
-    //! \brief Restricts evaluation to the defined x‑range (bounded).
+    //! \brief Marks the surface as bounded in the x-direction.
     void make_x_bounded() { impl().make_x_bounded(); }
 
-    //! \brief Returns true if y-values are bounded (no extrapolation).
-    //! If false, the spline will extrapolate for y outside the defined range.
+    //! \brief Returns true if y-values are bounded.
+    //! If false, the spline may be extrapolated for y outside the defined range.
+    //! \return `true` if bounded in `y`
     [[nodiscard]] bool is_y_bounded() const { return impl().is_y_bounded(); }
 
-    //! \brief Allows extrapolation in the y‑direction (unbounded).
+    //! \brief Marks the surface as unbounded (extrapolation allowed) in the y-direction.
     void make_y_unbounded() { impl().make_y_unbounded(); }
 
-    //! \brief Restricts evaluation to the defined y‑range (bounded).
+    //! \brief Marks the surface as bounded in the y-direction.
     void make_y_bounded() { impl().make_y_bounded(); }
 
     ///@}
@@ -174,25 +190,31 @@ namespace Splines
     ///@{
 
     //! \brief Returns the name of the spline surface.
+    //! \return name of the surface
     [[nodiscard]] string_view name() const { return m_name; }
 
     //! \brief Returns the number of grid points in the x-direction.
+    //! \return number of nodes along `x`
     [[nodiscard]] integer num_point_x() const { return impl().num_point_x(); }
 
     //! \brief Returns the number of grid points in the y-direction.
+    //! \return number of nodes along `y`
     [[nodiscard]] integer num_point_y() const { return impl().num_point_y(); }
 
     //! \brief Returns the x-coordinate of the i-th grid node.
-    //! \param[in] i Index of the node in the x-direction (0‑based).
+    //! \param[in] i Index of the node in the x-direction (0-based).
+    //! \return `x` coordinate of the node
     [[nodiscard]] real_type x_node( integer const i ) const { return impl().x_node( i ); }
 
     //! \brief Returns the y-coordinate of the i-th grid node.
-    //! \param[in] i Index of the node in the y-direction (0‑based).
+    //! \param[in] i Index of the node in the y-direction (0-based).
+    //! \return `y` coordinate of the node
     [[nodiscard]] real_type y_node( integer const i ) const { return impl().y_node( i ); }
 
     //! \brief Returns the z-value at grid node (i, j).
-    //! \param[in] i Index in the x-direction (0‑based).
-    //! \param[in] j Index in the y-direction (0‑based).
+    //! \param[in] i Index in the x-direction (0-based).
+    //! \param[in] j Index in the y-direction (0-based).
+    //! \return value at node `(i,j)`
     [[nodiscard]] real_type z_node( integer const i, integer const j ) const { return impl().z_node( i, j ); }
 
     ///@}
@@ -205,21 +227,27 @@ namespace Splines
     ///@{
 
     //! \brief Minimum x-coordinate of the spline domain.
+    //! \return first `x` node
     [[nodiscard]] real_type x_min() const { return impl().x_min(); }
 
     //! \brief Maximum x-coordinate of the spline domain.
+    //! \return last `x` node
     [[nodiscard]] real_type x_max() const { return impl().x_max(); }
 
     //! \brief Minimum y-coordinate of the spline domain.
+    //! \return first `y` node
     [[nodiscard]] real_type y_min() const { return impl().y_min(); }
 
     //! \brief Maximum y-coordinate of the spline domain.
+    //! \return last `y` node
     [[nodiscard]] real_type y_max() const { return impl().y_max(); }
 
     //! \brief Minimum z-value over all grid points.
+    //! \return minimum of the node values
     [[nodiscard]] real_type z_min() const { return impl().z_min(); }
 
     //! \brief Maximum z-value over all grid points.
+    //! \return maximum of the node values
     [[nodiscard]] real_type z_max() const { return impl().z_max(); }
 
     ///@}
@@ -349,14 +377,18 @@ namespace Splines
 
     //! \brief Configures the spline from a GenericContainer.
     //!
-    //! The GenericContainer must contain a key "spline_type" with a string value:
+    //! The GenericContainer must contain a key "spline_type" with a string value
+    //! (case insensitive):
     //!   - "bilinear"  : bilinear spline surface.
-    //!   - "bicubic"   : bicubic spline surface.
-    //!   - "biquintic" : biquintic spline surface.
-    //!   - "Akima" or "akima": cubic spline using Akima algorithm.
+    //!   - "bicubic"   : bicubic spline surface (same as "bicubic_cubic").
+    //!   - "bicubic_akima", "bicubic_vanleer", "bicubic_pchip": bicubic with the given derivative estimator.
+    //!   - "biquintic" : biquintic spline surface (same as "biquintic_cubic").
+    //!   - "biquintic_akima", "biquintic_vanleer", "biquintic_pchip": biquintic with the given derivative estimator.
     //!
-    //! Other parameters (grid and Z data) are also read from the container.
+    //! Other parameters (grid and Z data) are read by SplineSurf::setup().
     //! \param[in] gc The GenericContainer holding the spline configuration.
+    //! \throw Utils::Runtime_Error if `spline_type` is missing or the data are not valid
+    //! \throw std::runtime_error if `spline_type` is unknown
     void setup( GenericContainer const & gc )
     {
       string const   where = std::format( "Spline2D[{}]::setup( gc ):", m_name );
@@ -366,6 +398,7 @@ namespace Splines
     }
 
     //! \brief Alias for setup().
+    //! \param[in] gc The GenericContainer holding the spline configuration.
     void build( GenericContainer const & gc ) { setup( gc ); }
 
     ///@}
@@ -389,18 +422,31 @@ namespace Splines
 #ifdef AUTODIFF_SUPPORT
 
     //! \brief Evaluates the spline using first‑order automatic differentiation.
+    //! \param[in] x x-coordinate, dual number.
+    //! \param[in] y y-coordinate, dual number.
+    //! \return S(x, y) as a first order dual number.
     autodiff::dual1st eval( autodiff::dual1st const & x, autodiff::dual1st const & y ) const
     { return impl().eval( x, y ); }
     //! \brief Evaluates the spline using second‑order automatic differentiation.
+    //! \param[in] x x-coordinate, second order dual number.
+    //! \param[in] y y-coordinate, second order dual number.
+    //! \return S(x, y) as a second order dual number.
     autodiff::dual2nd eval( autodiff::dual2nd const & x, autodiff::dual2nd const & y ) const
     { return impl().eval( x, y ); }
 
-    //! \brief Evaluates the spline with higher‑order automatic differentiation.
+    //! \brief Evaluates the spline at coordinates of mixed (arithmetic or dual) type.
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return S(x, y), of type `real_type` or a dual number.
     template <typename T1, typename T2> auto eval( T1 const & x, T2 const & y ) const
       -> decltype( m_spline_2D->eval( x, y ) )
     { return impl().eval( x, y ); }
 
     // Operator() per due parametri
+    //! \brief Alias for eval( T1 const &, T2 const & ) const.
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return S(x, y).
     template <typename T1, typename T2> auto operator()( T1 const & x, T2 const & y ) const
       -> decltype( m_spline_2D->eval( x, y ) )
     { return impl().eval( x, y ); }
@@ -423,15 +469,27 @@ namespace Splines
     void D( real_type const x, real_type const y, std::span<real_type,3> d ) const { return impl().D( x, y, d ); }
 
     //! \brief Returns ∂S/∂x at (x, y).
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_x(x,y) \f$
     real_type Dx( real_type const x, real_type const y ) const { return impl().Dx( x, y ); }
 
     //! \brief Returns ∂S/∂y at (x, y).
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_y(x,y) \f$
     real_type Dy( real_type const x, real_type const y ) const { return impl().Dy( x, y ); }
 
     //! \brief Alias for Dx().
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_x(x,y) \f$
     real_type eval_D_1( real_type const x, real_type const y ) const { return this->Dx( x, y ); }
 
     //! \brief Alias for Dy().
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_y(x,y) \f$
     real_type eval_D_2( real_type const x, real_type const y ) const { return this->Dy( x, y ); }
 
     ///@}
@@ -453,21 +511,39 @@ namespace Splines
     void DD( real_type const x, real_type const y, std::span<real_type,6> dd ) const { return impl().DD( x, y, dd ); }
 
     //! \brief Returns ∂²S/∂x² at (x, y).
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_{xx}(x,y) \f$
     real_type Dxx( real_type const x, real_type const y ) const { return impl().Dxx( x, y ); }
 
     //! \brief Returns ∂²S/∂x∂y at (x, y).
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_{xy}(x,y) \f$
     real_type Dxy( real_type const x, real_type const y ) const { return impl().Dxy( x, y ); }
 
     //! \brief Returns ∂²S/∂y² at (x, y).
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_{yy}(x,y) \f$
     real_type Dyy( real_type const x, real_type const y ) const { return impl().Dyy( x, y ); }
 
     //! \brief Alias for Dxx().
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_{xx}(x,y) \f$
     real_type eval_D_1_1( real_type const x, real_type const y ) const { return this->Dxx( x, y ); }
 
     //! \brief Alias for Dxy().
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_{xy}(x,y) \f$
     real_type eval_D_1_2( real_type const x, real_type const y ) const { return this->Dxy( x, y ); }
 
     //! \brief Alias for Dyy().
+    //! \param[in] x x-coordinate.
+    //! \param[in] y y-coordinate.
+    //! \return \f$ S_{yy}(x,y) \f$
     real_type eval_D_2_2( real_type const x, real_type const y ) const { return this->Dyy( x, y ); }
     ///@}
 
@@ -475,19 +551,24 @@ namespace Splines
     //! Methods for printing spline information and data.
     ///@{
 
-    //! \brief Writes a human‑readable representation of the spline to a stream.
+    //! \brief Writes a human-readable representation of the spline to a stream.
+    //! \param[in,out] s output stream
     void write_to_stream( ostream_type & s ) const { return impl().write_to_stream( s ); }
 
-    //! \brief Returns the spline type name as a C‑string.
+    //! \brief Returns the spline type name as a C-string.
+    //! \return null terminated name of the spline type
     char const * type_name() const { return impl().type_name(); }
 
     //! \brief Returns a string describing the spline kind and order.
+    //! \return string with the name and the type of the spline
     string info() const { return impl().info(); }
 
     //! \brief Prints the spline information to a stream.
+    //! \param[in,out] stream output stream
     void info( ostream_type & stream ) const { impl().info( stream ); }
 
-    //! \brief Dumps all spline data (grid and coefficients) to a stream.
+    //! \brief Dumps the nodes `x`, `y` and the matrix of values `z` to a stream.
+    //! \param[in,out] stream output stream
     void dump_data( ostream_type & stream ) const { impl().dump_data( stream ); }
 
 #ifdef SPLINES_BACK_COMPATIBILITY

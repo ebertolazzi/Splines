@@ -1,0 +1,14 @@
+.. meta::81393464192d64a8c95be6ebfde28f3a80419b590f569a12be1900dd709ab42a6bb9efe48ad9835774bc25d4274d7632ca151aba337b3c8b21cc6f9150d5340a
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::LinearSpline Class Reference
+
+LinearSpline Class Reference
+============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_linear_spline.html

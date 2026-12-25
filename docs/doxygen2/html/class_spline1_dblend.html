@@ -1,0 +1,998 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Splines: Spline1Dblend Class Reference &#8212; Splines</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen2/html/class_spline1_dblend';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Spline1Dblend Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="spline1dblend-class-reference">
+<h1>Spline1Dblend Class Reference<a class="headerlink" href="#spline1dblend-class-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Splines: Spline1Dblend Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Splines
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="class_spline1_dblend-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">Spline1Dblend Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="dynheader">
+Inheritance diagram for Spline1Dblend:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_spline1_dblend.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a91826736cdea31a61991c1bc69c0617e" id="r_a91826736cdea31a61991c1bc69c0617e"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a91826736cdea31a61991c1bc69c0617e">Spline1Dblend</a> (in S)</td></tr>
+<tr class="memitem:a3d4ec2fc729555825bd0dc8dee8a1e00" id="r_a3d4ec2fc729555825bd0dc8dee8a1e00"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a3d4ec2fc729555825bd0dc8dee8a1e00">eval</a> (in self, in x, in s)</td></tr>
+<tr class="memitem:ab8c44062c2d0ba7ee3fbbd651eac77a4" id="r_ab8c44062c2d0ba7ee3fbbd651eac77a4"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ab8c44062c2d0ba7ee3fbbd651eac77a4">eval_D</a> (in self, in x)</td></tr>
+<tr class="memitem:a57b32dd49e11fc82dc049a6cea8bf7d5" id="r_a57b32dd49e11fc82dc049a6cea8bf7d5"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a57b32dd49e11fc82dc049a6cea8bf7d5">eval_DD</a> (in self, in x, in s)</td></tr>
+<tr class="memitem:a3f5980a6373a0f2dbd3088aa49c219b7" id="r_a3f5980a6373a0f2dbd3088aa49c219b7"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a3f5980a6373a0f2dbd3088aa49c219b7">eval_DDD</a> (in self, in x, in s)</td></tr>
+<tr class="memitem:a1e96636b4364752d5293aaed18449474" id="r_a1e96636b4364752d5293aaed18449474"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a1e96636b4364752d5293aaed18449474">eval_DDDD</a> (in self, in x, in s)</td></tr>
+<tr class="memitem:a361617ba11568d7fd8c7d30e4b8b49e4" id="r_a361617ba11568d7fd8c7d30e4b8b49e4"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a361617ba11568d7fd8c7d30e4b8b49e4">eval_DDDDD</a> (in self, in x)</td></tr>
+<tr class="memitem:a4bebc7aed9b110e3dd392238ab9f29b8" id="r_a4bebc7aed9b110e3dd392238ab9f29b8"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a4bebc7aed9b110e3dd392238ab9f29b8">x_begin</a> (in self, in s)</td></tr>
+<tr class="memitem:af925ad9eb3b7451b6d37c71555cf2f4b" id="r_af925ad9eb3b7451b6d37c71555cf2f4b"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#af925ad9eb3b7451b6d37c71555cf2f4b">xBegin</a> (in self, in s)</td></tr>
+<tr class="memitem:a2f11e7f601c621cf66d83246591253dd" id="r_a2f11e7f601c621cf66d83246591253dd"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a2f11e7f601c621cf66d83246591253dd">x_end</a> (in self, in s)</td></tr>
+<tr class="memitem:ab0ad66471aaee33f68370bd671234623" id="r_ab0ad66471aaee33f68370bd671234623"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ab0ad66471aaee33f68370bd671234623">xEnd</a> (in self, in s)</td></tr>
+<tr class="memitem:a0d457082a090d6aa2c0e463878c89d5a" id="r_a0d457082a090d6aa2c0e463878c89d5a"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a0d457082a090d6aa2c0e463878c89d5a">y_begin</a> (in self, in s)</td></tr>
+<tr class="memitem:ae6f47765f15a1801dc4791e4654c9d49" id="r_ae6f47765f15a1801dc4791e4654c9d49"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae6f47765f15a1801dc4791e4654c9d49">yBegin</a> (in self)</td></tr>
+<tr class="memitem:a751bf6e106883ba728302fc071468311" id="r_a751bf6e106883ba728302fc071468311"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a751bf6e106883ba728302fc071468311">y_end</a> (in self, in s)</td></tr>
+<tr class="memitem:a2920ff3654311f53846f165acd6a2cae" id="r_a2920ff3654311f53846f165acd6a2cae"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a2920ff3654311f53846f165acd6a2cae">yEnd</a> (in self, in s)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>MATLAB class wrapper for the underlying C++ class </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a91826736cdea31a61991c1bc69c0617e" name="a91826736cdea31a61991c1bc69c0617e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91826736cdea31a61991c1bc69c0617e">&#9670;&#160;</a></span>Spline1Dblend()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::Spline1Dblend </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>S</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Build the blend \( (1-s)\,S_0(x) + s\,S_1(x) \) of two 1D splines defined on the same interval. <span class="tt">S</span> is a struct with the two fields <span class="tt">spline0</span> and <span class="tt">spline1</span>, each one describing a 1D spline (fields <span class="tt">spline_type</span>, <span class="tt">xdata</span>, <span class="tt">ydata</span>):</p>
+<div class="fragment"><div class="line">S.spline0.spline_type = &#39;cubic&#39;;</div>
+<div class="line">S.spline0.xdata       = X;</div>
+<div class="line">S.spline0.ydata       = Y0;</div>
+<div class="line">S.spline1.spline_type = &#39;quintic_pchip&#39;;</div>
+<div class="line">S.spline1.xdata       = X;</div>
+<div class="line">S.spline1.ydata       = Y1;</div>
+<div class="line">spl = Spline1Dblend( S );</div>
+</div><!-- fragment --><p>The two splines may have different type and nodes, but must have the same first and last abscissa. <span class="tt">spline_type</span> can be any of</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadLeft">kind  </th><th class="markdownTableHeadLeft">meaning  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'constant'  </td><td class="markdownTableBodyLeft">piecewise constant spline (discontinuous)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'linear'  </td><td class="markdownTableBodyLeft">linear spline (only continuous)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'cubic'  </td><td class="markdownTableBodyLeft">cubic spline ( \( C^2 \) function)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'akima'  </td><td class="markdownTableBodyLeft">Akima non oscillatory spline ( \( C^1 \) function)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'vanleer'  </td><td class="markdownTableBodyLeft">Van Leer non oscillatory spline ( \( C^1 \) function)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'pchip'  </td><td class="markdownTableBodyLeft">Monotone \( C^1 \) function  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'hermite'  </td><td class="markdownTableBodyLeft">Hermite spline (set \( p_k \) and \( p&#39;_k \))  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'quintic'  </td><td class="markdownTableBodyLeft">Quintic spline, same as 'quintic_pchip' ( \( C^2 \))  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'quintic_pchip'  </td><td class="markdownTableBodyLeft">Quintic spline, Yp from pchip ( \( C^2 \) function)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'quintic_cubic'  </td><td class="markdownTableBodyLeft">Quintic spline, Yp from cubic spline ( \( C^2 \))  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'quintic_akima'  </td><td class="markdownTableBodyLeft">Quintic spline ( \( C^2 \) function)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'quintic_vanleer'  </td><td class="markdownTableBodyLeft">Quintic spline ( \( C^2 \) function)  </td></tr>
+</table>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a3d4ec2fc729555825bd0dc8dee8a1e00" name="a3d4ec2fc729555825bd0dc8dee8a1e00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d4ec2fc729555825bd0dc8dee8a1e00">&#9670;&#160;</a></span>eval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::eval </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate spline at <span class="tt">x</span> parameter <span class="tt">s</span> returning values and derivatives</p>
+<div class="fragment"><div class="line">p = spl.eval( x, s );</div>
+<div class="line">[p,p_D] = spl.eval( x, s );</div>
+<div class="line">[p,p_D,p_DD] = spl.eval( x, s );</div>
+<div class="line">[p,p_D,p_DD,p_DDD] = spl.eval( x, s );</div>
+<div class="line">[p,p_D,p_DD,p_DDD,p_DDDD] = spl.eval( x, s );</div>
+<div class="line">[p,p_D,p_DD,p_DDD,p_DDDD,p_DDDDD] = spl.eval( x, s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="ab8c44062c2d0ba7ee3fbbd651eac77a4" name="ab8c44062c2d0ba7ee3fbbd651eac77a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8c44062c2d0ba7ee3fbbd651eac77a4">&#9670;&#160;</a></span>eval_D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::eval_D </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate spline derivative at <span class="tt">x</span> parameter <span class="tt">s</span></p>
+<div class="fragment"><div class="line">p_D = spl.eval_D( x, s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a57b32dd49e11fc82dc049a6cea8bf7d5" name="a57b32dd49e11fc82dc049a6cea8bf7d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57b32dd49e11fc82dc049a6cea8bf7d5">&#9670;&#160;</a></span>eval_DD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::eval_DD </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate spline second derivative at <span class="tt">x</span> parameter <span class="tt">s</span></p>
+<div class="fragment"><div class="line">p_DD = spl.eval_DD( x, s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a3f5980a6373a0f2dbd3088aa49c219b7" name="a3f5980a6373a0f2dbd3088aa49c219b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f5980a6373a0f2dbd3088aa49c219b7">&#9670;&#160;</a></span>eval_DDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::eval_DDD </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate spline third derivative at <span class="tt">x</span> parameter <span class="tt">s</span></p>
+<div class="fragment"><div class="line">p_DDD = spl.eval_DDD( x, s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a1e96636b4364752d5293aaed18449474" name="a1e96636b4364752d5293aaed18449474"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e96636b4364752d5293aaed18449474">&#9670;&#160;</a></span>eval_DDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::eval_DDDD </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate spline 4th derivative at <span class="tt">x</span> parameter <span class="tt">s</span></p>
+<div class="fragment"><div class="line">p_DDDD = spl.eval_DDDD( x, s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a361617ba11568d7fd8c7d30e4b8b49e4" name="a361617ba11568d7fd8c7d30e4b8b49e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a361617ba11568d7fd8c7d30e4b8b49e4">&#9670;&#160;</a></span>eval_DDDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::eval_DDDDD </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Evaluate spline 5th derivative at <span class="tt">x</span> parameter <span class="tt">s</span></p>
+<div class="fragment"><div class="line">p_DDDDD = spl.eval_DDDDD( x, s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a4bebc7aed9b110e3dd392238ab9f29b8" name="a4bebc7aed9b110e3dd392238ab9f29b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bebc7aed9b110e3dd392238ab9f29b8">&#9670;&#160;</a></span>x_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::x_begin </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return initial x-coordinate of the spline</p>
+<div class="fragment"><div class="line">x = spl.x_begin( s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a2f11e7f601c621cf66d83246591253dd" name="a2f11e7f601c621cf66d83246591253dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f11e7f601c621cf66d83246591253dd">&#9670;&#160;</a></span>x_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::x_end </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return final x-coordinate of the spline</p>
+<div class="fragment"><div class="line">x = spl.x_end( s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="af925ad9eb3b7451b6d37c71555cf2f4b" name="af925ad9eb3b7451b6d37c71555cf2f4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af925ad9eb3b7451b6d37c71555cf2f4b">&#9670;&#160;</a></span>xBegin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::xBegin </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000009">Deprecated</a></b></dt><dd>will be removed in future version </dd></dl>
+
+</div>
+</div>
+<a id="ab0ad66471aaee33f68370bd671234623" name="ab0ad66471aaee33f68370bd671234623"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0ad66471aaee33f68370bd671234623">&#9670;&#160;</a></span>xEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::xEnd </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000010">Deprecated</a></b></dt><dd>will be removed in future version </dd></dl>
+
+</div>
+</div>
+<a id="a0d457082a090d6aa2c0e463878c89d5a" name="a0d457082a090d6aa2c0e463878c89d5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d457082a090d6aa2c0e463878c89d5a">&#9670;&#160;</a></span>y_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::y_begin </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return initial y-coordinate of the spline</p>
+<div class="fragment"><div class="line">y = spl.y_begin( s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="a751bf6e106883ba728302fc071468311" name="a751bf6e106883ba728302fc071468311"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a751bf6e106883ba728302fc071468311">&#9670;&#160;</a></span>y_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::y_end </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Return final y-coordinate of the spline</p>
+<div class="fragment"><div class="line">y = spl.y_end( s );</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="ae6f47765f15a1801dc4791e4654c9d49" name="ae6f47765f15a1801dc4791e4654c9d49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae6f47765f15a1801dc4791e4654c9d49">&#9670;&#160;</a></span>yBegin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::yBegin </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000011">Deprecated</a></b></dt><dd>will be removed in future version </dd></dl>
+
+</div>
+</div>
+<a id="a2920ff3654311f53846f165acd6a2cae" name="a2920ff3654311f53846f165acd6a2cae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2920ff3654311f53846f165acd6a2cae">&#9670;&#160;</a></span>yEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">function Spline1Dblend::yEnd </td>
+          <td>(</td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>s</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000012">Deprecated</a></b></dt><dd>will be removed in future version </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>toolbox/lib/<b>Spline1Dblend.m</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

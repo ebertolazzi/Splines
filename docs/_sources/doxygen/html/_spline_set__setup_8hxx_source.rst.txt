@@ -1,0 +1,14 @@
+.. meta::f731f5b032846fdc2474819353aba4e7e995407539ed60a722dbeed0b4dd1e52ea46b17e3cab5d88f7dd13ee92cb00109869faa1749f769bd4035fb281bd5f15
+
+:orphan:
+
+.. title:: Splines: include/Splines/SplineSet_setup.hxx Source File
+
+include/Splines/SplineSet\_setup.hxx Source File
+================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _spline_set__setup_8hxx_source.html

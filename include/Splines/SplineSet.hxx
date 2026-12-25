@@ -749,7 +749,7 @@ namespace Splines
 
     ///@}
 
-    // \name Evaluate using another spline as independent using string
+    //! \name Evaluate using another spline as independent using string
     ///@{
 
 #include "SplineSet_eval2_ss.hxx"
@@ -774,9 +774,6 @@ namespace Splines
     ///@{
 
 #include "SplineSet_eval2_gc.hxx"
-
-    ///@}
-
 
     ///@}
 

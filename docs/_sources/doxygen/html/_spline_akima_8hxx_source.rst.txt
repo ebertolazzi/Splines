@@ -1,11 +1,11 @@
-.. meta::0739b233c25371d3b1059df330c195b1b2e6a27c27fbb403b0c8fbf2444e65b62ed03e1b999842c8ad72b4e54c1677d58269e212d0539bd3eab56aa9098e5a21
+.. meta::7d4197d3f33f7600367980e06a502e8f097c365fc5ec03ee9557f6e601271a2ba07c22e951c21543bbecb11d9a8745da93ead619431bf3007c4e19ae7cc17b50
 
 :orphan:
 
-.. title:: Splines: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineAkima.hxx Source File
+.. title:: Splines: include/Splines/SplineAkima.hxx Source File
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineAkima.hxx Source File
-=========================================================================================================================
+include/Splines/SplineAkima.hxx Source File
+===========================================
 
 .. container:: doxygen-content
 

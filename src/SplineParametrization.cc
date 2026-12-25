@@ -23,6 +23,11 @@
 
 #include "Splines.hh"
 
+#include <algorithm>
+#include <cmath>
+#include <numbers>
+#include <vector>
+
 namespace Splines
 {
   /*\
@@ -171,29 +176,35 @@ namespace Splines
       p0   = p1;
     }
 
-    // Calculate angles between consecutive segments (Foley-Nielsen modifiers)
-    for ( integer k = 1; k < npts; ++k )
+    // Foley-Nielson (1989): turning angle at the interior point P_k,
+    //   theta_hat_k = min( pi - interior angle, pi/2 ),  theta_hat_0 = theta_hat_{n} = 0,
+    // and knot spacing of segment k (from P_k to P_{k+1}, chord d_k)
+    //   Delta_k = d_k * ( 1 + 3/2 theta_hat_k     d_{k-1} / ( d_{k-1} + d_k )
+    //                       + 3/2 theta_hat_{k+1} d_{k+1} / ( d_k + d_{k+1} ) ).
+    // Same formula as SplineVec::set_knots_foley.
+    integer const          nseg = npts - 1;
+    std::vector<real_type> theta( npts, real_type( 0 ) );
+    real_type const        half_pi = std::numbers::pi_v<real_type> / 2;
+    for ( integer k = 1; k < nseg; ++k )
     {
-      real_type alpha_k = 0;
-
-      if ( k > 0 && k < npts - 1 )
+      real_type const * pm  = pnts + ( k - 1 ) * ld_pnts;
+      real_type const * pk  = pm + ld_pnts;
+      real_type const * pp  = pk + ld_pnts;
+      real_type         dot = 0;
+      for ( integer j = 0; j < dim; ++j ) dot += ( pk[j] - pm[j] ) * ( pp[j] - pk[j] );
+      real_type const nn = d[k - 1] * d[k];
+      if ( nn > 0 )
       {
-        // Calculate angle at point k
-        real_type const d_prev = d[k - 1];
-        real_type const d_next = d[k];
-        real_type const d_sum  = d_prev + d_next;
-
-        if ( d_sum > 0 )
-        {
-          // Adjustment factor based on angles
-          alpha_k = std::min( d_prev, d_next ) / d_sum;
-          alpha_k = std::min( alpha_k, real_type{ 0.5 } );
-        }
+        real_type const c = std::max( real_type( -1 ), std::min( real_type( 1 ), dot / nn ) );
+        theta[k]          = std::min( std::acos( c ), half_pi );  // turning angle
       }
-
-      // Foley-Nielsen parameterization with angular correction
-      real_type const correction = 1 + 1.5 * alpha_k;
-      t[k]                       = t[k - 1] + d[k - 1] * correction;
+    }
+    for ( integer k = 0; k < nseg; ++k )
+    {
+      real_type w = 1;
+      if ( k > 0 && d[k - 1] + d[k] > 0 ) w += real_type( 1.5 ) * theta[k] * d[k - 1] / ( d[k - 1] + d[k] );
+      if ( k + 1 < nseg && d[k] + d[k + 1] > 0 ) w += real_type( 1.5 ) * theta[k + 1] * d[k + 1] / ( d[k] + d[k + 1] );
+      t[k + 1] = t[k] + d[k] * w;
     }
 
     // Normalize (uniform fallback if the total length is zero)

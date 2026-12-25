@@ -392,11 +392,11 @@ static void spline_checks(
 //  - linear spline and all the Hermite-type splines (Akima, VanLeer, PCHIP, and the quintic with those slope
 //    estimators): degree 1 (the slope estimators return the secant for collinear data)
 //  - cubic spline (default end condition EXTRAPOLATE, i.e. third derivative extrapolated): degree <= 3
-//  - quintic with CUBIC slopes: degree <= 2. The first derivatives are exact for degree <= 3, the second ones come
-//    from WENO5_build, which uses uniform grid stencils and is clamped between the two secants of the first
-//    derivative: for a linear first derivative both secants are equal, so the clamp makes the second derivative
-//    exact, for a quadratic one (degree 3) it is only first order accurate on a non uniform grid and the quintic
-//    does NOT reproduce cubic polynomials (observed value error 6e-3 on the nodes below)
+//  - quintic with CUBIC slopes: degree <= 3. The first derivatives are exact for degree <= 3, the second ones come
+//    from WENO5_build, a nonuniform grid WENO derivative whose three candidates (quadratic interpolants) are exact
+//    for quadratics on any grid at every node (3-point formulas at the ends), and whose interior Hyman clamp
+//    (between the two adjacent secants) does not spoil a quadratic: the first derivative of a cubic is a quadratic,
+//    so its derivative, the second derivative, is exact and the quintic reproduces cubic polynomials
 static void polynomial_checks()
 {
   fmt::print( "\npolynomial reproduction on a non uniform grid\n" );
@@ -430,7 +430,7 @@ static void polynomial_checks()
   Splines::QuinticSpline  qp( Spline_sub_type::PCHIP, "q_pchip" );
   vector<Case> const      cases = { { &li, "Linear", 1 },        { &cs, "Cubic", 3 },
                                     { &ak, "Akima", 1 },         { &vl, "VanLeer", 1 },
-                                    { &pc, "Pchip", 1 },         { &qc, "Quintic (CUBIC)", 2 },
+                                    { &pc, "Pchip", 1 },         { &qc, "Quintic (CUBIC)", 3 },
                                     { &qa, "Quintic (AKIMA)", 1 }, { &qv, "Quintic (VANLEER)", 1 },
                                     { &qp, "Quintic (PCHIP)", 1 } };
 

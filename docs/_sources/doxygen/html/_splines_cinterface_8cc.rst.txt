@@ -1,0 +1,14 @@
+.. meta::e1b52fcd28bd45aa5614c5b970fdf7a56f49f89945d4ef901fa86eb315792dcfe704038fff85be905854771f296da5dcac76c67c6bdb2d045ac63ac0bc823886
+
+:orphan:
+
+.. title:: Splines: src/SplinesCinterface.cc File Reference
+
+src/SplinesCinterface.cc File Reference
+=======================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _splines_cinterface_8cc.html

@@ -39,8 +39,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_1 "res = BaseHermite('base',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_1
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -82,8 +82,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_2 "res = BaseHermite('base_D',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_2
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -125,8 +125,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_3 "res = BaseHermite('base_DD',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_3
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -168,8 +168,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_4 "res = BaseHermite('base_DDD',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_4
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4 outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 4, CMD ": expected 1 or 4 outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -211,8 +211,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_5 "res = BaseHermite( 'eval', t, P0, P1, T0, T1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_5
 
-    UTILS_MEX_ASSERT( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -220,7 +220,7 @@ namespace Splines
     double const * P1{ Utils::mex_vector_pointer( arg_in_3, nr3, CMD ": argument t" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_4, nr4, CMD ": argument t" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument t" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5,
       CMD " bad dimension |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       nr2,
@@ -245,8 +245,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_6 "res = BaseHermite( 'eval_D', t, P0, P1, T0, T1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_6
 
-    UTILS_MEX_ASSERT( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -254,7 +254,7 @@ namespace Splines
     double const * P1{ Utils::mex_vector_pointer( arg_in_3, nr3, CMD ": argument t" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_4, nr4, CMD ": argument t" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument t" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5,
       CMD " bad dimension |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       nr2,
@@ -279,8 +279,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_7 "res = BaseHermite( 'eval_DD', t, P0, P1, T0, T1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_7
 
-    UTILS_MEX_ASSERT( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -288,7 +288,7 @@ namespace Splines
     double const * P1{ Utils::mex_vector_pointer( arg_in_3, nr3, CMD ": argument P1" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_4, nr4, CMD ": argument T0" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument t1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5,
       CMD " bad dimension |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       nr2,
@@ -313,8 +313,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_8 "res = BaseHermite( 'eval_DDD', t, P0, P1, T0, T1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_8
 
-    UTILS_MEX_ASSERT( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 6 || nrhs == 7, CMD ": expected 6 or 7 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -322,7 +322,7 @@ namespace Splines
     double const * P1{ Utils::mex_vector_pointer( arg_in_3, nr3, CMD ": argument P1" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_4, nr4, CMD ": argument T0" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5,
       CMD " bad dimension |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       nr2,
@@ -347,15 +347,15 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_9 "[P0,P1,P2,P3] = BaseHermite('hermite_to_bezier',P0,P1,T0,T1)"
 #define CMD MEX_ERROR_MESSAGE_9
 
-    UTILS_MEX_ASSERT( nrhs == 4, CMD ": expected 4 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 4, CMD ": expected 4 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 4, CMD ": expected 4 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 4, CMD ": expected 4 output, nlhs = {}\n", nlhs );
     mwSize         n1, n2, n3, n4;
     double const * P0{ Utils::mex_vector_pointer( arg_in_1, n1, CMD ": P0" ) };
     double const * P1{ Utils::mex_vector_pointer( arg_in_2, n2, CMD ": P1" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_3, n3, CMD ": T0" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_4, n4, CMD ": T1" ) };
 
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       n1 == n2 && n2 == n3 && n3 == n4,
       CMD ": bad dimensions |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       n1,
@@ -383,15 +383,15 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_10 "[P0,P1,T0,T1] = BaseHermite('bezier_to_hermite',P0,P1,P2,P3)"
 #define CMD MEX_ERROR_MESSAGE_10
 
-    UTILS_MEX_ASSERT( nrhs == 4, CMD ": expected 4 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 4, CMD ": expected 4 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 4, CMD ": expected 4 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 4, CMD ": expected 4 output, nlhs = {}\n", nlhs );
     mwSize         n1, n2, n3, n4;
     double const * P0{ Utils::mex_vector_pointer( arg_in_1, n1, CMD ": P0" ) };
     double const * P1{ Utils::mex_vector_pointer( arg_in_2, n2, CMD ": P1" ) };
     double const * P2{ Utils::mex_vector_pointer( arg_in_3, n3, CMD ": P2" ) };
     double const * P3{ Utils::mex_vector_pointer( arg_in_4, n4, CMD ": P3" ) };
 
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       n1 == n2 && n2 == n3 && n3 == n4,
       CMD ": bad dimensions |P0| = {} |P1| = {} |P2| = {} |P3| = {}\n",
       n1,
@@ -419,8 +419,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_11 "res = BaseHermite('L2_first_derivative')"
 #define CMD MEX_ERROR_MESSAGE_11
 
-    UTILS_MEX_ASSERT( nrhs == 1, CMD ": expected 1 input, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 1, CMD ": expected 1 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     double * sqrtD1{ Utils::mex_create_matrix_value( arg_out_0, 3, 4 ) };
 
@@ -453,8 +453,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_12 "BaseHermite('L2_second_derivative',')"
 #define CMD MEX_ERROR_MESSAGE_12
 
-    UTILS_MEX_ASSERT( nrhs == 1, CMD ": expected 1 input, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 1, CMD ": expected 1 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     double * sqrtD2{ Utils::mex_create_matrix_value( arg_out_0, 2, 4 ) };
 
@@ -482,8 +482,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_13 "res = BaseHermite('L2_third_derivative',')"
 #define CMD MEX_ERROR_MESSAGE_13
 
-    UTILS_MEX_ASSERT( nrhs == 1, CMD ": expected 1 input, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 1, CMD ": expected 1 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     double * sqrtD3{ Utils::mex_create_matrix_value( arg_out_0, 1, 4 ) };
 
     *sqrtD3++ = 12;
@@ -500,8 +500,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_14 "[b0,b1,b2,b3,b4,b5] = BaseHermite('base5',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_14
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD "argument H" );
@@ -551,8 +551,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_15 "[b0,b1,b2,b3,b4,b5] = BaseHermite('base5_D',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_15
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -602,8 +602,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_16 "[b0,b1,b2,b3,b4,b5] = BaseHermite('base5_DD',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_16
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -653,8 +653,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_17 "[b0,b1,b2,b3,b4,b5] = BaseHermite('base5_DDD',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_17
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -704,8 +704,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_18 "[b0,b1,b2,b3,b4,b5] = BaseHermite_DDDD('base5',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_18
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -755,8 +755,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_19 "[b0,b1,b2,b3,b4,b5] = BaseHermite_DDDDD('base5',t [,H])"
 #define CMD MEX_ERROR_MESSAGE_19
 
-    UTILS_MEX_ASSERT( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2 || nrhs == 3, CMD ": expected 2 or 3  inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6  outputs, nlhs = {}\n", nlhs );
     mwSize nr;
     double H = 1;
     if ( nrhs == 3 ) H = Utils::mex_get_scalar_value( arg_in_2, CMD ": argument H" );
@@ -806,8 +806,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_20 "res = BaseHermite( 'eval5', t, P0, P1, T0, T1, J0, J1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_20
 
-    UTILS_MEX_ASSERT( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5, nr6, nr7;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -817,7 +817,7 @@ namespace Splines
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
     double const * J0{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument J0" ) };
     double const * J1{ Utils::mex_vector_pointer( arg_in_7, nr7, CMD ": argument J1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5 && nr5 == nr6 && nr6 == nr7,
       CMD
       ": bad dimensions\n"
@@ -847,8 +847,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_21 "res = BaseHermite( 'eval5_D', t, P0, P1, T0, T1, J0, J1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_21
 
-    UTILS_MEX_ASSERT( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5, nr6, nr7;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -858,7 +858,7 @@ namespace Splines
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
     double const * J0{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument J0" ) };
     double const * J1{ Utils::mex_vector_pointer( arg_in_7, nr7, CMD ": argument J1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5 && nr5 == nr6 && nr6 == nr7,
       CMD ": bad dimension |P0|={} |P1|={} |T0|={} |T1|={} |J0|={} |J1|={}\n",
       nr2,
@@ -886,8 +886,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_22 "res = BaseHermite( 'eval5_DD', t, P0, P1, T0, T1, J0, J1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_22
 
-    UTILS_MEX_ASSERT( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5, nr6, nr7;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -897,7 +897,7 @@ namespace Splines
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
     double const * J0{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument J0" ) };
     double const * J1{ Utils::mex_vector_pointer( arg_in_7, nr7, CMD ": argument J1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5 && nr5 == nr6 && nr6 == nr7,
       CMD ": bad dimension |P0|={} |P1|={} |T0|={} |T1|={} |J0|={} |J1|={}\n",
       nr2,
@@ -925,8 +925,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_23 "res = BaseHermite( 'eval5_DDD', t, P0, P1, T0, T1, J0, J1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_23
 
-    UTILS_MEX_ASSERT( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5, nr6, nr7;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -936,7 +936,7 @@ namespace Splines
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
     double const * J0{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument J0" ) };
     double const * J1{ Utils::mex_vector_pointer( arg_in_7, nr7, CMD ": argument J1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5 && nr5 == nr6 && nr6 == nr7,
       CMD ": bad dimension |P0|={} |P1|={} |T0|={} |T1|={} |J0|={} |J1|={}\n",
       nr2,
@@ -964,8 +964,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_24 "res = BaseHermite( 'eval5_DDDD', t, P0, P1, T0, T1, J0, J1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_24
 
-    UTILS_MEX_ASSERT( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5, nr6, nr7;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -975,7 +975,7 @@ namespace Splines
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
     double const * J0{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument J0" ) };
     double const * J1{ Utils::mex_vector_pointer( arg_in_7, nr7, CMD ": argument J1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5 && nr5 == nr6 && nr6 == nr7,
       CMD ": bad dimension |P0|={} |P1|={} |T0|={} |T1|={} |J0|={} |J1|={}\n",
       nr2,
@@ -1003,8 +1003,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_25 "res = BaseHermite( 'eval5_DDDDD', t, P0, P1, T0, T1, J0, J1 [,H] )"
 #define CMD MEX_ERROR_MESSAGE_25
 
-    UTILS_MEX_ASSERT( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 8 || nrhs == 9, CMD ": expected 8 or 9 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr, nr2, nr3, nr4, nr5, nr6, nr7;
     double         H = 1;
     double const * t{ Utils::mex_vector_pointer( arg_in_1, nr, CMD ": argument t" ) };
@@ -1014,7 +1014,7 @@ namespace Splines
     double const * T1{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T1" ) };
     double const * J0{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument J0" ) };
     double const * J1{ Utils::mex_vector_pointer( arg_in_7, nr7, CMD ": argument J1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr2 == nr3 && nr3 == nr4 && nr4 == nr5 && nr5 == nr6 && nr6 == nr7,
       CMD ": bad dimension |P0|={} |P1|={} |T0|={} |T1|={} |J0|={} |J1|={}\n",
       nr2,
@@ -1042,8 +1042,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_26 "[P0,P1,T0,T1] = BaseHermite( 'cut', a, b, P0, P1, T0, T1, [,H] )"
 #define CMD MEX_ERROR_MESSAGE_26
 
-    UTILS_MEX_ASSERT( nrhs == 7 || nrhs == 8, CMD ": expected 7 or 8 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 4, CMD ": expected 4 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 7 || nrhs == 8, CMD ": expected 7 or 8 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 4, CMD ": expected 4 output, nlhs = {}\n", nlhs );
     mwSize         nr3, nr4, nr5, nr6;
     double         H = 1;
     double const   a{ Utils::mex_get_scalar_value( arg_in_1, CMD ": argument a" ) };
@@ -1052,7 +1052,7 @@ namespace Splines
     double const * P1{ Utils::mex_vector_pointer( arg_in_4, nr4, CMD ": argument P1" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_5, nr5, CMD ": argument T0" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_6, nr6, CMD ": argument T1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr3 == nr4 && nr4 == nr5 && nr5 == nr6,
       CMD ": bad dimension |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       nr3,
@@ -1091,15 +1091,15 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_27 "res = BaseHermite( 'approximate_length', P0, P1, T0, T1, [,H] )"
 #define CMD MEX_ERROR_MESSAGE_27
 
-    UTILS_MEX_ASSERT( nrhs == 5 || nrhs == 6, CMD ": expected 5 or 6 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 5 || nrhs == 6, CMD ": expected 5 or 6 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
     mwSize         nr1, nr2, nr3, nr4;
     double         H = 1;
     double const * P0{ Utils::mex_vector_pointer( arg_in_1, nr1, CMD ": argument P0" ) };
     double const * P1{ Utils::mex_vector_pointer( arg_in_2, nr2, CMD ": argument P1" ) };
     double const * T0{ Utils::mex_vector_pointer( arg_in_3, nr3, CMD ": argument T0" ) };
     double const * T1{ Utils::mex_vector_pointer( arg_in_4, nr4, CMD ": argument T1" ) };
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       nr1 == nr2 && nr2 == nr3 && nr3 == nr4,
       CMD " bad dimension |P0| = {} |P1| = {} |T0| = {} |T1| = {}\n",
       nr1,
@@ -1206,7 +1206,7 @@ namespace Splines
 
     try
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_0 ), "First argument must be a string" );
+      Utils::mex_assert( mxIsChar( arg_in_0 ), "First argument must be a string" );
       mxGetString( arg_in_0, cmd, 256 );
       cmd_to_fun.at( cmd )( nlhs, plhs, nrhs, prhs );
     }

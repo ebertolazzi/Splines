@@ -1,11 +1,11 @@
-.. meta::4cc00f61936e63ec05cebf1512ebef9ce75ec9e4658140fd93533b7f3eefb4084150c0b423c77edd98b87e1feab822622f864cb90eb3ac2011f12732ac95f85a
+.. meta::2e1166eb20809159c0f739ecf3516c09119d6861fa19f59bd983724dbae2bd132742f3d61906e137a1f7321d5af7be28adc5fd56d788cd36976e9f40d3a0a0e9
 
 :orphan:
 
-.. title:: Splines: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/Splines1D.hxx Source File
+.. title:: Splines: include/Splines/Splines1D.hxx Source File
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/Splines1D.hxx Source File
-=======================================================================================================================
+include/Splines/Splines1D.hxx Source File
+=========================================
 
 .. container:: doxygen-content
 

@@ -1,0 +1,14 @@
+.. meta::f31d03b3c68b23b2067addfd271f3130a53e1e4aa7c25389e08b6a012998939351971e65d493a19e89c00e18fa5fa4b636adfc37920d05d391b569986131a633
+
+:orphan:
+
+.. title:: Splines: include/Splines/SplineBiQuinticBase.hxx Source File
+
+include/Splines/SplineBiQuinticBase.hxx Source File
+===================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _spline_bi_quintic_base_8hxx_source.html

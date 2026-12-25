@@ -201,7 +201,7 @@ classdef Spline2Dblend < handle
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Get definition domain of the 2D-spline
+    %> Return the minimum x-coordinate of the definition domain of the 2D-spline
     %>
     %> ```{matlab}
     %>   res = spl.x_min();
@@ -212,7 +212,7 @@ classdef Spline2Dblend < handle
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Get definition domain of the 2D-spline
+    %> Return the maximum x-coordinate of the definition domain of the 2D-spline
     %>
     %> ```{matlab}
     %>   res = spl.x_max();
@@ -223,7 +223,7 @@ classdef Spline2Dblend < handle
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Get definition domain of the 2D-spline
+    %> Return the minimum y-coordinate of the definition domain of the 2D-spline
     %>
     %> ```{matlab}
     %>   res = spl.y_min();
@@ -234,7 +234,7 @@ classdef Spline2Dblend < handle
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Get definition domain of the 2D-spline
+    %> Return the maximum y-coordinate of the definition domain of the 2D-spline
     %>
     %> ```{matlab}
     %>   res = spl.y_max();

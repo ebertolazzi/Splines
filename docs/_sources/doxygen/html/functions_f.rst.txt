@@ -1,0 +1,14 @@
+.. meta::a4f36f5af301d81b975f37abcf71431c1892754983010532d6e7f7b99411ed287064e2807fe46bbd049beb2095402e95f430e57b3f93efbd6541b9b0cc6a1f95
+
+:orphan:
+
+.. title:: Splines: Class Members
+
+Class Members
+=============
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_f.html

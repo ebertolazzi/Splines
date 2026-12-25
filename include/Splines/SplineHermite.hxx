@@ -51,7 +51,7 @@ namespace Splines
     //!
     ~HermiteSpline() override {}
 
-    //! Return spline type (as number)
+    //! \return spline type SplineType1D::HERMITE
     [[nodiscard]] SplineType1D type() const override { return SplineType1D::HERMITE; }
 
     // --------------------------- VIRTUALS -----------------------------------
@@ -68,21 +68,29 @@ namespace Splines
     //! Allocate memory for `npts` points; `Yp` is filled with NaN so that a
     //! data-only build is detected by `build()`.
     //!
+    //! \param[in] npts number of points to allocate
+    //!
     void reserve( integer npts ) override;
 
     //!
     //! Not available: a Hermite spline needs the derivative at each node.
     //! Always raises an error (use `build(x,y,yp,n)`).
     //!
+    //! \param[in] x abscissa (ignored)
+    //! \param[in] y ordinate (ignored)
+    //! \throw std::runtime_error always
+    //!
     void push_back( real_type const x, real_type const y );
 
-    //!
     //!
     //! Setup a spline using a `GenericContainer`
     //!
     //! - gc("xdata")  vector with the `x` coordinate of the data
     //! - gc("ydata")  vector with the `y` coordinate of the data
     //! - gc("ypdata") vector with the `y` derivative of the data
+    //!
+    //! \param[in] gc container with the data
+    //! \throw std::runtime_error if a field is missing or the data are invalid
     //!
     void setup( GenericContainer const & gc ) override;
   };

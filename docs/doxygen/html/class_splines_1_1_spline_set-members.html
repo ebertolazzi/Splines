@@ -1,83 +1,457 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Splines: Member List &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_splines_1_1_spline_set-members';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Member List</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="member-list">
-<h1>Member List<a class="headerlink" href="#member-list" title="Link to this heading">¶</a></h1>
+<h1>Member List<a class="headerlink" href="#member-list" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Splines: Member List</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -105,30 +479,34 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="namespace_splines.html">Splines</a></li><li class="navelem"><a class="el" href="class_splines_1_1_spline_set.html">SplineSet</a></li>  </ul>
+<li class="navelem"><a href="namespace_splines.html">Splines</a></li><li class="navelem"><a href="class_splines_1_1_spline_set.html">SplineSet</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -139,133 +517,186 @@ $(function(){ initResizable(false); });
 
 <p>This is the complete list of members for <a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a>, including all inherited members.</p>
 <table class="directory">
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a42cb155aadf62246ea1afd86dcfdb593">build</a>(integer nspl, integer npts, char const *headers[], SplineType1D const stype[], real_type const X[], real_type const *Y[], real_type const *Yp[]=nullptr)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a65f78f6b3f9c7acc8afd660651c513e3">build</a>(integer const nspl, integer const npts, char const *const headers[], SplineType1D const stype[], real_type const X[], real_type const *const Y[], real_type const *const Yp[]=nullptr)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae945c85451097057dd58a924260c7315">build</a>(GenericContainer const &amp;gc)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac3b19336658dfdfaa0518314cac2c0ae">D</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1d7c5057754649f9902ed7d46eeba624">DD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a518c67d4b64e310f2d1334d96910d1b6">DDD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afba184a1323067937596e62908355b6f">DDDD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a0f8aa34ab198a5755f81614e09bba366">DDDDD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a51564b52c8a9ff335993171480cd8770">dump_table</a>(ostream_type &amp;s, integer num_points) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad4dc94e17e08b48aa9ab6a221775aea7">eval</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6ac58aa013e0a3783741e8131238bc45">eval</a>(real_type x, char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af98dfe4c314766817c371a9f6e75f7c0">eval</a>(real_type x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a93d7f2d64753f832f9575807f44c1012">eval</a>(real_type x, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a56e4a4b716edeffd41f4e181471834e2">eval</a>(real_type x, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1ff13e05cbd94754eee7b090c275508c">eval</a>(vec_real_type const &amp;vec, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5e62569c460d29458ea905714d1c570b">eval</a>(real_type x, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3ff8bd850140ad01b08fe4735e8fe96f">eval</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afe95200df8a45b21901cfb432307e384">eval2</a>(integer spl, real_type zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a03aa0c5eaf7f80230dcc9f90ec0aafeb">eval2</a>(integer spl, real_type zeta, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac7855080cd01f1ae88c99a774416c94e">eval2</a>(real_type zeta, char const indep[], char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a804764d24acc988463cfb53d30dd6f29">eval2</a>(real_type zeta, integer indep, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a27011f83885afd8775ea9f1342a4274c">eval2</a>(real_type zeta, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a60386ada03bb1d31b7d65d07511afdf5">eval2</a>(vec_real_type const &amp;zetas, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8cfad48ac045f8db1272a06de67abe6a">eval2</a>(real_type zeta, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a51090695b20a5b33b57feae1fe5eb0d2">eval2</a>(vec_real_type const &amp;zetas, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afa4a621f001510a2ca60d580af09eaf6">eval2</a>(real_type zeta, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aacf94d95326db3ee77020c9918ebde6a">eval2</a>(vec_real_type const &amp;zetas, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a345f2ca0d787f4b046af416155a1cf1b">eval2</a>(real_type zeta, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afb95e479dc666dc17ca00a78ca863fef">eval2</a>(vec_real_type const &amp;zetas, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1a68e3346cd7db538110d094df34ca9e">eval2_D</a>(integer spl, real_type zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab64442b7b60648529aa06076f23fa505">eval2_D</a>(integer spl, real_type zeta, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6fc3243d3a015d903620c87c61628051">eval2_D</a>(real_type zeta, char const indep[], char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#add938484ace9701d0ad145712d1a2e41">eval2_D</a>(real_type zeta, integer indep, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a81ee781e17f437c7ef6c45d62ab681c8">eval2_D</a>(real_type zeta, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a413d57ffcc4ce2b8a56bac46f05bf899">eval2_D</a>(vec_real_type const &amp;zetas, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acc2de8e9ec4085f981d5ff1b65facf42">eval2_D</a>(real_type zeta, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a40c5a8953764bf7a6da2a91900cc82a9">eval2_D</a>(vec_real_type const &amp;zetas, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aeef73ed7b09c30b60578587d1338fd91">eval2_D</a>(real_type zeta, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a89a67b611af6237fb87b1716c7e51098">eval2_D</a>(vec_real_type const &amp;zetas, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1824090f2cdb4257e16c7209ce89e6f9">eval2_D</a>(real_type zeta, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4424f7f22f9f326e9bb5caff8a57ce41">eval2_D</a>(vec_real_type const &amp;zetas, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a85e7eab504e95b0a5ea368bcb4087b4e">eval2_DD</a>(integer spl, real_type zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3f65c5562fd571675ed6c649b596cede">eval2_DD</a>(integer spl, real_type zeta, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a27bc6061315c80c5e6758709db6dc94a">eval2_DD</a>(real_type zeta, char const indep[], char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a49f86cc87171248ca05d42abd5eb18a3">eval2_DD</a>(real_type zeta, integer indep, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac3ef65aeed29ac3be1a7c437bcdcfc54">eval2_DD</a>(real_type zeta, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a49cb269c9f527ddfaabe31ca3230e5f6">eval2_DD</a>(vec_real_type const &amp;zetas, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1418204d67a71448cef755045c015822">eval2_DD</a>(real_type zeta, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a0424923db81bb691ad0e57eeb3be4a43">eval2_DD</a>(vec_real_type const &amp;zetas, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a030a4d1795de54935e585ad6aefa52fd">eval2_DD</a>(real_type zeta, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a9af4cef9e5831d96aa0dd93bc66f26df">eval2_DD</a>(vec_real_type const &amp;zetas, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a77768bbfdcb480b2a80e8a30f723039c">eval2_DD</a>(real_type zeta, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af585934f0fd6ac2e3e033726267d8ad6">eval2_DD</a>(vec_real_type const &amp;zetas, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#abff045efd47aa584cea28b6f0e01a773">eval2_DDD</a>(integer spl, real_type zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad06443b458ef002e3a88b1b7bfd8ae52">eval2_DDD</a>(integer spl, real_type zeta, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acb4961d693a2ff248f1e533dbf9db1cb">eval2_DDD</a>(real_type zeta, char const indep[], char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8da098657c75767a8f9cfb9c1723461a">eval2_DDD</a>(real_type zeta, integer indep, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a997a652ccbf9eec633133775be48151a">eval2_DDD</a>(real_type zeta, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a33c4e378faa9216ad0209d92dd8d485d">eval2_DDD</a>(vec_real_type const &amp;zetas, integer indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acfb1d968183b1df2d12e39d98c5590bc">eval2_DDD</a>(real_type zeta, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae7420e28f6dd5913b24e428a89d53d52">eval2_DDD</a>(vec_real_type const &amp;zetas, integer indep, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a679918b57c6d424811c16c66103a51b3">eval2_DDD</a>(real_type zeta, char const *indep, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7917eaf70a2b83f70cf6d2fb1957bcee">eval2_DDD</a>(vec_real_type const &amp;zetas, char const indep[], GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1be286fcd209e034f97d45765ec24837">eval2_DDD</a>(real_type zeta, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a93df8d0694a0505b083f3f1c9937d652">eval2_DDD</a>(vec_real_type const &amp;zetas, char const indep[], vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#adcd4ccf768438db070ee0844ae2b5472">eval_D</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a879a0dbcf6bb5901eb3de9edc947e313">eval_D</a>(real_type x, char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aaaf06f270cd61d50886de7848854e179">eval_D</a>(real_type x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#adaf60f4da2405cc9557f7b019984e8b8">eval_D</a>(real_type x, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8606380e41d364759cdfcd52e8184d07">eval_D</a>(real_type x, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac7df3ef684097578edad2cf77774f495">eval_D</a>(vec_real_type const &amp;vec, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8875ee4a0a080b68dab0968c111ba899">eval_D</a>(real_type x, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5b50f300b8fa10f8930e994aa0ca6f47">eval_D</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af47f7b8ac03f3db61c0bb37989dea75c">eval_DD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab9c98a559968b8efe3e2d1bd586881dd">eval_DD</a>(real_type x, char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aed588d14ea215be3fb3e73f2b5645f61">eval_DD</a>(real_type x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a49f90ce19a23e53f7adc31fed2f06530">eval_DD</a>(real_type x, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af612358fa158b19ab6a9f63b1bc3a3c2">eval_DD</a>(real_type x, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aafdf9e55dd9a9d51d8dcd4188648763b">eval_DD</a>(vec_real_type const &amp;vec, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a91bd8c113ba938fff24f10c7318e745a">eval_DD</a>(real_type x, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8fcd7cf6d4cf83b671e2291b233e7ebc">eval_DD</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2796e38da32fa7f6b9c5cdfc8d0b8aca">eval_DDD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a540f486c5033cdf382d55142f646d445">eval_DDD</a>(real_type x, char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a86160ec72fb6c07ce81937046be05b2e">eval_DDD</a>(real_type x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8855c7a808d4ab8d44e60730a8c325fd">eval_DDD</a>(real_type x, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a63f1cdbda9f2ba095e2fb9c4ee308907">eval_DDD</a>(real_type x, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a617b515a8299584d4d9f92fe046579b1">eval_DDD</a>(vec_real_type const &amp;vec, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aee4c46c75c4921ae52f1d846ad01c601">eval_DDD</a>(real_type x, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5d5f132629395af3cb48b7a881986584">eval_DDD</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7b9bb6035b266fc8217492fac1f707ea">eval_DDDD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a852f1bd82a83328974f90ce6b3647af6">eval_DDDD</a>(real_type x, char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae31881bd5a8de16ca5246d022381a78b">eval_DDDD</a>(real_type x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2e514581b51166ef11e6806392f4254f">eval_DDDD</a>(real_type x, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac103681b1aae62c9e5d4ba098f270364">eval_DDDDD</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8c742f55d49a3de4cc64fbc26b3fda28">eval_DDDDD</a>(real_type x, char const name[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac42b467a05f7f2e171f731b0ad0a5ee0">eval_DDDDD</a>(real_type x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1c4f122a80472ed7c6278fa2f61c3bfc">eval_DDDDD</a>(real_type x, real_type vals[], integer incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4db60e3d41727aeb9bc8ba012bb684d2">get_headers</a>(std::vector&lt; std::string &gt; &amp;names) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6be4386d86f929590010657175ee7d24">get_position</a>(char const hdr[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aed84fe917a966ee47a09830498caca21">get_spline</a>(integer i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a02b729226e6f29c93cfafeea115822cb">get_spline</a>(char const hdr[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7b9af9b6e548f391a4a278431531ac7a">header</a>(integer i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab31367aa52124ceebe1f5c7836e4e853">info</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a04d51bb478327e8394dcb458f5f8bdad">info</a>(ostream_type &amp;stream) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aa6a36573123c4a9d1b45d5a3f22a4b55">is_monotone</a>(integer i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab6b3dfc0d39b138fbf96976321d1bbbe">name</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a36b4252e0875da5d9edb5555a6e3483b">name_list</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6b4ebf8374af951cde27c0ad94d76ba3">D</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a27f757d787bf71d37b43ad6067051dd7">DD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2786c90da4cb541c5f70dc7fd8fd3f5d">DDD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#adb9ddb437806b26dc9500d213c72c4d4">DDDD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab4b483c3d1cfdf46d50c32eb34e21f70">DDDDD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af9be5f2c3d30ecb8f5e1e9ae44fbcc9e">deep_copy_to</a>(SplineSet &amp;S) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae4ec19ad09f778bf5e8f9a4a2e4b3f37">dump_table</a>(ostream_type &amp;stream, integer const num_points) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a9d9aaaec78a281306cf2d5f9022e1a89">eval</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6b872ee4cd06aea32b18ef5978ac99d6">eval</a>(autodiff::dual1st const &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad4edf7f2a13c99a628dcf2cd2ae85c69">eval</a>(autodiff::dual2nd const &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aef934b2724240f3c474ebe09eb8be517">eval</a>(T const &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3e28e318c6351407ee72532b0acece2b">eval</a>(real_type const x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a87f8d392b11cf69497f45c3a71fe3730">eval</a>(autodiff::dual1st const &amp;x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af58d4fcddc1a34cfd68b98cb24898453">eval</a>(autodiff::dual2nd const &amp;x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a00515fb5bf4aa7070bbcba277721d5cf">eval</a>(T const &amp;x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7f9a4bd8deddfe23e5b1402b8b0ef42e">eval</a>(real_type const x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a451aad7d80bdac1a0a42b04bf73883d3">eval</a>(real_type const x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a16c43692a61ec1094aeba8db9e37dcc3">eval</a>(real_type const x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aad89982475f8715b2f6aae881e22bac0">eval</a>(vec_real_type const &amp;vec, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a214223142dae46049381e070b35c36e3">eval</a>(real_type const x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae5f1c8072e3b5e3882b5273f7261dcdb">eval</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7bc57dd832ab896155b801faeacdd546">eval2</a>(integer const spl, real_type const zeta, real_type &amp;x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2d9962d09c20db23b40f6e5b761bce86">eval2</a>(integer const spl, real_type const zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad4858e5b1a51ba70a784ff93c12f06ed">eval2</a>(integer const spl, real_type const zeta, real_type &amp;x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8c28908e0ae2090ec32c41a07e939d81">eval2</a>(integer const spl, real_type const zeta, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1da8be25abc0344fbd51bede6fcb4d04">eval2</a>(real_type const zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a998ddcc6805cc3fb6566ad6e7beb71c2">eval2</a>(real_type const zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2f9818aa94230119ab6cbb6f395ac70d">eval2</a>(autodiff::dual1st const &amp;zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1a7e36510dc8db5e283c8d62765cbd8e">eval2</a>(autodiff::dual1st const &amp;zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a9e2289eacd0e7ed3cd08c3104d282e1b">eval2</a>(autodiff::dual2nd const &amp;zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a40bfaf2e6b5f304bd8f45176c2e70073">eval2</a>(autodiff::dual2nd const &amp;zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af0b15026d92c808684b454ad6e105eee">eval2</a>(T const &amp;zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acf35a10f9f450c13d2c171db63e564d8">eval2</a>(T const &amp;zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a82546f625f9b6958562faab2dd73d99b">eval2</a>(real_type const zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a55bfe54f17dbccd324c71ac71c228e3f">eval2</a>(real_type const zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a29ceddcccc48bd16a8e3f04206e5bb9c">eval2</a>(autodiff::dual1st const &amp;zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af9eae6ee1a48745566de36a31d7ccbf6">eval2</a>(autodiff::dual1st const &amp;zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2b01de30f3c6761562691705cb7ecb63">eval2</a>(autodiff::dual2nd const &amp;zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac6860c8b6ad4d97ac2e85e09d117b422">eval2</a>(autodiff::dual2nd const &amp;zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab0e16e2fbd9e3f58d6755a6882ac32b7">eval2</a>(T const &amp;zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a01fe628e97d3ab47f77e2a92f0eaad27">eval2</a>(T const &amp;zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a87f5ce78313a1876f01e6269cde3af91">eval2</a>(real_type const zeta, integer const indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a655c3742021259690160e13792e45a3d">eval2</a>(vec_real_type const &amp;zetas, integer const indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a82a1155eec107c4bbd24a16ab28a3b61">eval2</a>(real_type const zeta, integer const indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac9952e633585ef86449050630cad3987">eval2</a>(vec_real_type const &amp;zetas, integer const indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae7c6018ab75bbc89c2f63511ef379528">eval2</a>(real_type const zeta, string_view indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3efa5589a99171561c9d2e74eb78b5b5">eval2</a>(vec_real_type const &amp;zetas, string_view indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a380329aabcf00b3e973ff1950abe3397">eval2</a>(real_type const zeta, string_view indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4187ec95b0dc7f424543ef69b7a66446">eval2</a>(vec_real_type const &amp;zetas, string_view indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acfd7ce80584f6bb0b201e104f5014f3e">eval2_D</a>(integer const spl, real_type const zeta, real_type &amp;x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acdabeb1b3e0e2a4d6b93fce48be58eb6">eval2_D</a>(integer const spl, real_type const zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afa5da3b0347c28b850e4b787031cbbd0">eval2_D</a>(integer const spl, real_type const zeta, real_type &amp;x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a45faf93a243750a93790cf7278f31433">eval2_D</a>(integer const spl, real_type const zeta, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a130f098b3a1e0d61083751ce35ead4b4">eval2_D</a>(real_type const zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8ac2c33a02f09000518f06983d8ff24a">eval2_D</a>(real_type const zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#abc9433eb4a1550b5d9641f2aaeb621f9">eval2_D</a>(real_type const zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad60678ba5db3eee7dec614e24e0f6698">eval2_D</a>(real_type const zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8a27b3b0944f4692437fcb48f8e6ec43">eval2_D</a>(real_type const zeta, integer const indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#adef2a022687eec8f50d1e9275e4fc6fb">eval2_D</a>(vec_real_type const &amp;zetas, integer const indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2564952a53d4c2cdeef58b2dbf2f4c59">eval2_D</a>(real_type const zeta, integer const indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afa73e9f1c638c1bd8cdd990df8335d58">eval2_D</a>(vec_real_type const &amp;zetas, integer const indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae94d60e5e5ebafe30e814ae9bb060c5c">eval2_D</a>(real_type const zeta, string_view indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5fea75fe4d7de96cb7a0c350d666c630">eval2_D</a>(vec_real_type const &amp;zetas, string_view indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7fed658702e9ea1fbd0cf70607b75228">eval2_D</a>(real_type const zeta, string_view indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad6853b599e5843d645855e03979aa767">eval2_D</a>(vec_real_type const &amp;zetas, string_view indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a414367e279f0cd1fd5c569d5a4b5b302">eval2_DD</a>(integer const spl, real_type const zeta, real_type &amp;x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad700926e43ff42df166be16ab261de69">eval2_DD</a>(integer const spl, real_type const zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2404207eb41df015b42fce88c0b1746c">eval2_DD</a>(integer const spl, real_type const zeta, real_type &amp;x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a43bb1a0979481d7bacca561592199d42">eval2_DD</a>(integer const spl, real_type const zeta, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#adff9e9907245ab95c88c319ad80e1917">eval2_DD</a>(real_type const zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ace7db07693129e942829db1c65711098">eval2_DD</a>(real_type const zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a58e8df33e573402c8837d9bce5ee717c">eval2_DD</a>(real_type const zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acefa5277a64ca1fbd87b8478de2147ab">eval2_DD</a>(real_type const zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab7626431a8a13a6875c90e7b91e830eb">eval2_DD</a>(real_type const zeta, integer const indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad1a01ea18fb1c0ba71cc904a2e8fc9b3">eval2_DD</a>(vec_real_type const &amp;zetas, integer const indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af44024be82c9c959340c9a0ae4d00b46">eval2_DD</a>(real_type const zeta, integer const indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4c030703a667451fed0442cc9cca698b">eval2_DD</a>(vec_real_type const &amp;zetas, integer const indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6787e41eef4f58ef2ad603970f3f1b0a">eval2_DD</a>(real_type const zeta, string_view indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aaf27ae5072645881e941fbac0560dabf">eval2_DD</a>(vec_real_type const &amp;zetas, string_view indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af51ccbda8144eba3e8710aa084e1f9b1">eval2_DD</a>(real_type const zeta, string_view indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8aac7ffe4a8a78c117e4b72126aad2d9">eval2_DD</a>(vec_real_type const &amp;zetas, string_view indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6ce6dab5168ef215d467f837cf94e799">eval2_DDD</a>(integer const spl, real_type const zeta, real_type &amp;x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7b858f6c2317c21722920effef1329ca">eval2_DDD</a>(integer const spl, real_type const zeta, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2a0433601c34351b04f37a7c418be9df">eval2_DDD</a>(integer const spl, real_type const zeta, real_type &amp;x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2106d6f784cb0527b5757877ae4c81c2">eval2_DDD</a>(integer const spl, real_type const zeta, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a9caee52173dc2ce916a35cf5696ef776">eval2_DDD</a>(real_type const zeta, string_view const indep, real_type &amp;x, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a30bea30775eb376155ac32cd6bcfa85b">eval2_DDD</a>(real_type const zeta, string_view const indep, string_view const name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6d8e4dd89e666399a3dfc8287ba76864">eval2_DDD</a>(real_type const zeta, integer const indep, real_type &amp;x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a081f7fed18292eb6b765e691cebbea52">eval2_DDD</a>(real_type const zeta, integer const indep, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6d00c4c41715c82304e7d213932fb248">eval2_DDD</a>(real_type const zeta, integer const indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a62bac1484bb9462177305ea1d9e5c3cc">eval2_DDD</a>(vec_real_type const &amp;zetas, integer const indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aee620b1194b7f7e2f9c772204d6d9d35">eval2_DDD</a>(real_type const zeta, integer const indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4be6903497447fd9057ab24fa44808ae">eval2_DDD</a>(vec_real_type const &amp;zetas, integer const indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad5ddd4c3ebbfe84de71543303727b926">eval2_DDD</a>(real_type const zeta, string_view indep, real_type &amp;x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a93d542a6936d4c47d0471bc7a9c03d29">eval2_DDD</a>(vec_real_type const &amp;zetas, string_view indep, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ada967b5ec7488226faea19a812e35efb">eval2_DDD</a>(real_type const zeta, string_view indep, real_type &amp;x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad521fc1e250d255163a7fa4ca2939cba">eval2_DDD</a>(vec_real_type const &amp;zetas, string_view indep, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afbe7af3b5448beda0a6e5335763ec1bd">eval_D</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8c70507e43e9c470dfd30ae1e955d67c">eval_D</a>(real_type const x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7f567e04d7d3e439c1f6f5af1966ab22">eval_D</a>(real_type const x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4f6034c4c56e0401b6860974ac2d7334">eval_D</a>(real_type const x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aab2276c38e383f34efae59bb408388e6">eval_D</a>(real_type const x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2d5c170f42f86a8c9ca60ace5496dd92">eval_D</a>(vec_real_type const &amp;vec, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab7c7493af290221a5db4f28a1fbfac00">eval_D</a>(real_type const x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a28ce20197065ca2dfb449f0208c50bc8">eval_D</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af4f9f7ab911d24c339fe282b7b20294d">eval_DD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae905f02cdc0d44336c8732bfed8bbcf0">eval_DD</a>(real_type const x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab62bc2167086d9c134c388c721a6325b">eval_DD</a>(real_type const x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a04d5ac4b5e3937b6060552172d5efcd3">eval_DD</a>(real_type const x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a419377c750282fb735a785e23fc1737e">eval_DD</a>(real_type const x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a54fd2648e984b13c282c97f69da50b88">eval_DD</a>(vec_real_type const &amp;vec, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a0a268fb4d47470bd484c080baa4e53d8">eval_DD</a>(real_type const x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad8497ef079d4e312a935816a399fbf65">eval_DD</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a73559b0ec98ee77509ff591b5af2f186">eval_DDD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a637268bf8b5c7fc6754bcaab1de90f37">eval_DDD</a>(real_type const x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad35026a7ec87bcb627ae67709792f21e">eval_DDD</a>(real_type const x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae7ab43098981b9968ed6c29f4b017148">eval_DDD</a>(real_type const x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a30113b287279363220d47b5e7df9e6ae">eval_DDD</a>(real_type const x, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad6828901f39c9dded64782d2c20eccb3">eval_DDD</a>(vec_real_type const &amp;vec, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ac254598d89b14e55cc11165cb3ba2ffd">eval_DDD</a>(real_type const x, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1628a389b244cc67b71ddf1b3ed094d5">eval_DDD</a>(vec_real_type const &amp;vec, vec_string_type const &amp;columns, GenericContainer &amp;gc) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#abb79b75a1c5df246192165a9cf520547">eval_DDDD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aed495a0755b27f6be6fe8edc544b75e7">eval_DDDD</a>(real_type const x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af484e633202599c1aeaa8049182651fc">eval_DDDD</a>(real_type const x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6f53e7163faae0b3ca9c67f37d2ae9bf">eval_DDDD</a>(real_type const x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a286e31bf0eb3ea979c4dbf7726cd33f3">eval_DDDDD</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a0f5ce83701c5d4907d0e19598734b4f9">eval_DDDDD</a>(real_type const x, string_view name) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7fc16455a5d33d3fff8465bc5688e644">eval_DDDDD</a>(real_type const x, vector&lt; real_type &gt; &amp;vals) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a166ddd15378c7d6fbb5eef5ac86b8b63">eval_DDDDD</a>(real_type const x, real_type vals[], integer const incy=1) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4db60e3d41727aeb9bc8ba012bb684d2">get_headers</a>(std::vector&lt; std::string &gt; &amp;names) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a39a1da7c95707cbc2c28ca1561ade8e2">get_position</a>(string_view hdr) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae2114b049f25e851faa134e8ed8954cc">get_spline</a>(integer const i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a340ee80cdee3ffdb192e4007289ab5c2">get_spline</a>(string_view hdr) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5292cba6202a8b67c0d23ea8ef27fafd">header</a>(integer const i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab31367aa52124ceebe1f5c7836e4e853">info</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a04d51bb478327e8394dcb458f5f8bdad">info</a>(ostream_type &amp;stream) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#af9d61ec17cb4ca64cbc17e33d81aa608">is_monotone</a>(integer const i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a59a206aeb096c3dd8ecfcc80f83518c9">m_header_to_position</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a4410f332f3396390e0a3eebe38185e2f">m_is_monotone</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a56046c6a3d4ed4ee4f33b08658589020">m_mem</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#abc251ee8ba110d47c551e5df5462e584">m_mem_int</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a032a30dbbdfadb15ea02ccbeab3efca8">m_mem_p</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a0b79a52c5dcaa6869e69530b85836b4f">m_name</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a1e756404f394827b86aa78bceea9cfba">m_npts</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a16e44df15805e29ca91573c3ae5ea7c7">m_nspl</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3e34207f4810bdb15f1f5e55b1780419">m_splines</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#afcd78b3ecadb6a0c74b333a085ff4eb9">m_X</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a8eb4488ed3026ffb7940a9baf2c14ffe">m_Y</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2f476904148900dd2c665824f9a15803">m_Ymax</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ad6e2901de37c9947ee83d8673fbd8c45">m_Ymin</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7341d56f12f811fdc6916db91be03fc1">m_Yp</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7c8709bfcc938b7d2ba260d408d8e8d1">m_Ypp</a></td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2503c47dd8a4cfcf9c908caa852cb0de">name</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a36b4252e0875da5d9edb5555a6e3483b">name_list</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aea7e5d7e9b6c4cea1f38f766488724e8">num_points</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
   <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a495f1704fa7f5aaa6896281a89330792">num_splines</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a6a5eee6ca84c57b6606ae80fd57ac1ea">operator()</a>(real_type x, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a54372dbcce6c3cfd6f3aa815642df352">setup</a>(GenericContainer const &amp;gc)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a2c4d2a0f5db6b384c24100d8a5f385e7">SplineSet</a>(string const &amp;name=&quot;SplineSet&quot;)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae21a2b0f6a820e49665ebbd78ccb81ad">type</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a88f19a7e4f120a956279656aa24208fe">x_max</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab6b987ae69d99ec47813b7bc3478cfec">x_min</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a597d6451bd7c49539af863140e9de5fb">x_node</a>(integer npt) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acac8573c275f79e917e36c77975cf318">x_nodes</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a18596a81e54f7feac21fde11cc2f8192">y_max</a>(integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a71bc3e3b8489853c1e54cacbab17c41b">y_max</a>(char const spl[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5b2bb13094bf687b0a5359698928fe40">y_min</a>(integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a7c1122b320bdafe64a6161db3917c43e">y_min</a>(char const spl[]) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a72fc83eb77455e91eda70e513b988c27">y_node</a>(integer npt, integer spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
-  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aa7ed751091862754ffd2bb955eece6b7">y_nodes</a>(integer i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
-  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3b0b43aa1f1e099b4070db20886f5caf">~SplineSet</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">virtual</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3b7445f1ce446dd7492a752eb2ddbd28">operator()</a>(real_type const x, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a5fda828bb1fbc19d692a44b6f8ffd1d4">operator()</a>(T const &amp;x, integer const spl) const -&gt; decltype(eval(x, spl))</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a469243510edaad0c0ccbe13508137f31">operator()</a>(T const &amp;x, string_view name) const -&gt; decltype(eval(x, name))</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a3b17a1b5d153970f7fd48d0d3fe78235">reset_empty</a>() noexcept</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">protected</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a54372dbcce6c3cfd6f3aa815642df352">setup</a>(GenericContainer const &amp;gc)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a45648cb9feb4b931f7a5d6572dc6b0ec">SplineSet</a>(string_view name=&quot;SplineSet&quot;)</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">explicit</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae21a2b0f6a820e49665ebbd78ccb81ad">type</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a88f19a7e4f120a956279656aa24208fe">x_max</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ab6b987ae69d99ec47813b7bc3478cfec">x_min</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a9c6e65fa2fcda3bab20216e21c8c23d3">x_node</a>(integer const npt) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#acac8573c275f79e917e36c77975cf318">x_nodes</a>() const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#aadcefd716fa001b552694dcb98453262">y_max</a>(integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#ae5928515848898a6eca21a652c4d7469">y_max</a>(string_view spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a979ffb5c8d9a7509464d2677b21b2baa">y_min</a>(integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#adf36bc23271400fd6c15d1d2226aec8c">y_min</a>(string_view spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a30071f16579d59fdfa655a841ed82a85">y_node</a>(integer const npt, integer const spl) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="even"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a192c6ebe85c963ca552d23fb9f131870">y_nodes</a>(integer const i) const</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span></td></tr>
+  <tr class="odd"><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html#a972b7b4e70e8bef38ce36e9c8c8b5260">~SplineSet</a>()</td><td class="entry"><a class="el" href="class_splines_1_1_spline_set.html">Splines::SplineSet</a></td><td class="entry"><span class="mlabel">inline</span><span class="mlabel">virtual</span></td></tr>
 </table></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -274,59 +705,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen/html/class_splines_1_1_spline_set-members.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

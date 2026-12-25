@@ -1,0 +1,14 @@
+.. meta::8e468a93dc9adc9085aad454ba8c24b5484cf9038f5357dd9330d7e8b14e4d34d6baf0d801a2d00c4340613e97afc86086aba4bc2326b331bdafbada68302071
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::QuinticSpline Class Reference
+
+QuinticSpline Class Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_quintic_spline.html

@@ -1,0 +1,2946 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Splines: SplinesLoad::Spline1D Class Reference &#8212; Splines</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_splines_load_1_1_spline1_d';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: SplinesLoad::Spline1D Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="spline1d-class-reference">
+<h1>Spline1D Class Reference<a class="headerlink" href="#spline1d-class-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Splines: SplinesLoad::Spline1D Class Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Splines
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_splines_load.html">SplinesLoad</a></li><li class="navelem"><a href="class_splines_load_1_1_spline1_d.html">Spline1D</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pro-methods">Protected Member Functions</a> &#124;
+<a href="#pro-static-methods">Static Protected Member Functions</a> &#124;
+<a href="#pro-attribs">Protected Attributes</a> &#124;
+<a href="class_splines_load_1_1_spline1_d-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">SplinesLoad::Spline1D Class Reference<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>One-dimensional spline whose type is chosen at run time.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_splines1_d_8hxx_source.html">Splines/Splines1D.hxx</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9d1ae7a18a721729ec2b1ff8bb168505" id="r_a9d1ae7a18a721729ec2b1ff8bb168505"><td class="memItemLeft"><a id="a9d1ae7a18a721729ec2b1ff8bb168505" name="a9d1ae7a18a721729ec2b1ff8bb168505"></a>
+&#160;</td><td class="memItemRight"><b>Spline1D</b> (Spline1D const &amp;)=delete</td></tr>
+<tr class="memdesc:a9d1ae7a18a721729ec2b1ff8bb168505"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy construction is disabled. <br /></td></tr>
+<tr class="memitem:a76921458088686238463899aa6bc4e8e" id="r_a76921458088686238463899aa6bc4e8e"><td class="memItemLeft"><a id="a76921458088686238463899aa6bc4e8e" name="a76921458088686238463899aa6bc4e8e"></a>
+<a class="el" href="#a9d1ae7a18a721729ec2b1ff8bb168505">Spline1D</a> const &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#a9d1ae7a18a721729ec2b1ff8bb168505">Spline1D</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:a76921458088686238463899aa6bc4e8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment is disabled. <br /></td></tr>
+<tr class="memitem:a553095ff4eec441c9e8d97c4540ff8d4" id="r_a553095ff4eec441c9e8d97c4540ff8d4"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a553095ff4eec441c9e8d97c4540ff8d4">num_points</a> () const</td></tr>
+<tr class="memitem:adb9aae7b39708c354259e8be7b7f18fd" id="r_adb9aae7b39708c354259e8be7b7f18fd"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#adb9aae7b39708c354259e8be7b7f18fd">x_node</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const i) const</td></tr>
+<tr class="memitem:a6cc5577276201a20a89b64f974e3f0f6" id="r_a6cc5577276201a20a89b64f974e3f0f6"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6cc5577276201a20a89b64f974e3f0f6">y_node</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const i) const</td></tr>
+<tr class="memitem:a30c430001d800080ca3e346d61e252cb" id="r_a30c430001d800080ca3e346d61e252cb"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a30c430001d800080ca3e346d61e252cb">x_begin</a> () const</td></tr>
+<tr class="memitem:a0f91f04ae6168614e503366021ab6321" id="r_a0f91f04ae6168614e503366021ab6321"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0f91f04ae6168614e503366021ab6321">y_begin</a> () const</td></tr>
+<tr class="memitem:af9b5eb960d7693bbc9697b1a095b635b" id="r_af9b5eb960d7693bbc9697b1a095b635b"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#af9b5eb960d7693bbc9697b1a095b635b">x_end</a> () const</td></tr>
+<tr class="memitem:aaa87617d652e8c41c10d0ca65667a3e2" id="r_aaa87617d652e8c41c10d0ca65667a3e2"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#aaa87617d652e8c41c10d0ca65667a3e2">y_end</a> () const</td></tr>
+<tr class="memitem:ad430c5920b903efa762c725871e22439" id="r_ad430c5920b903efa762c725871e22439"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad430c5920b903efa762c725871e22439">reserve</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const npts)</td></tr>
+<tr class="memitem:a4452fc8b269e8f08e08313ca2779d7f0" id="r_a4452fc8b269e8f08e08313ca2779d7f0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4452fc8b269e8f08e08313ca2779d7f0">push_back</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y)</td></tr>
+<tr class="memitem:a4de86f5c238ebcd66afc1556656906d9" id="r_a4de86f5c238ebcd66afc1556656906d9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4de86f5c238ebcd66afc1556656906d9">drop_back</a> ()</td></tr>
+<tr class="memitem:a545398886df9e8bc45eba0a7388cae7a" id="r_a545398886df9e8bc45eba0a7388cae7a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a545398886df9e8bc45eba0a7388cae7a">build</a> ()</td></tr>
+<tr class="memitem:af39ca767bdb7f99f6c4e0dcd08e4f91c" id="r_af39ca767bdb7f99f6c4e0dcd08e4f91c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af39ca767bdb7f99f6c4e0dcd08e4f91c">build</a> (GenericContainer const &amp;gc)</td></tr>
+<tr class="memitem:a83a1dbe8241153a997e4ae5a4e0f266a" id="r_a83a1dbe8241153a997e4ae5a4e0f266a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a83a1dbe8241153a997e4ae5a4e0f266a">build</a> (<a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> const tp, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incx, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incy, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const n)</td></tr>
+<tr class="memitem:a572a943c8bacaaf4b3428798cd7f094d" id="r_a572a943c8bacaaf4b3428798cd7f094d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a572a943c8bacaaf4b3428798cd7f094d">build</a> (<a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> tp, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const n)</td></tr>
+<tr class="memitem:a009f860dc1b1bc75407fed342ad7a0a1" id="r_a009f860dc1b1bc75407fed342ad7a0a1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a009f860dc1b1bc75407fed342ad7a0a1">build</a> (<a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> tp, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;x, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;y)</td></tr>
+<tr class="memitem:adc777d1156e295e28e378217498a2e5a" id="r_adc777d1156e295e28e378217498a2e5a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adc777d1156e295e28e378217498a2e5a">setup</a> (GenericContainer const &amp;gc)</td></tr>
+<tr class="memitem:a26de8637acad82c752b607c539e14b03" id="r_a26de8637acad82c752b607c539e14b03"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a26de8637acad82c752b607c539e14b03">clear</a> ()</td></tr>
+<tr class="memitem:a4dcaeec0158bceb72897b9f99a98ff6d" id="r_a4dcaeec0158bceb72897b9f99a98ff6d"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a4dcaeec0158bceb72897b9f99a98ff6d">x_min</a> () const</td></tr>
+<tr class="memitem:a903aab5cffa1719ea8b6bd31c262d18b" id="r_a903aab5cffa1719ea8b6bd31c262d18b"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a903aab5cffa1719ea8b6bd31c262d18b">x_max</a> () const</td></tr>
+<tr class="memitem:a493a6218691a677be6e57aa35a6129c1" id="r_a493a6218691a677be6e57aa35a6129c1"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a493a6218691a677be6e57aa35a6129c1">y_min</a> () const</td></tr>
+<tr class="memitem:af437031f1c50212d074609f7440c40a9" id="r_af437031f1c50212d074609f7440c40a9"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#af437031f1c50212d074609f7440c40a9">y_max</a> () const</td></tr>
+<tr class="memitem:afbd86104af6878597ec7d9722c7fb164" id="r_afbd86104af6878597ec7d9722c7fb164"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afbd86104af6878597ec7d9722c7fb164">set_origin</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x0) const</td></tr>
+<tr class="memitem:ad0c59148084f046960ca2bfc8d00225c" id="r_ad0c59148084f046960ca2bfc8d00225c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad0c59148084f046960ca2bfc8d00225c">set_range</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const xmin, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const xmax)</td></tr>
+<tr class="memitem:a5321e10fb0eb13e505e6c59f362fcb81" id="r_a5321e10fb0eb13e505e6c59f362fcb81"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a5321e10fb0eb13e505e6c59f362fcb81">dump</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> nintervals, string_view header=&quot;x\ty&quot;) const</td></tr>
+<tr class="memitem:a10f994a721020ef0938420dca6c9b8ca" id="r_a10f994a721020ef0938420dca6c9b8ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a10f994a721020ef0938420dca6c9b8ca">dump</a> (string_view fname, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> nintervals, string_view header=&quot;x\ty&quot;) const</td></tr>
+<tr class="memitem:ab230272a3ea189e75635411633459d97" id="r_ab230272a3ea189e75635411633459d97"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab230272a3ea189e75635411633459d97">coeffs</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> cfs[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> nodes[], bool transpose=false) const</td></tr>
+<tr class="memitem:ae9df1637967ab5739dab5c28c8f96bf5" id="r_ae9df1637967ab5739dab5c28c8f96bf5"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae9df1637967ab5739dab5c28c8f96bf5">order</a> () const</td></tr>
+<tr class="memitem:aa4b9dac17a0af560a45cd0a0d7bce873" id="r_aa4b9dac17a0af560a45cd0a0d7bce873"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa4b9dac17a0af560a45cd0a0d7bce873">write_to_stream</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s) const</td></tr>
+<tr class="memitem:ae433125f509d7199452d79976c5082c8" id="r_ae433125f509d7199452d79976c5082c8"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="#ae433125f509d7199452d79976c5082c8">type_name</a> () const</td></tr>
+<tr class="memitem:a01c95a900797b448bc880610909d802f" id="r_a01c95a900797b448bc880610909d802f"><td class="memItemLeft"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a>&#160;</td><td class="memItemRight"><a class="el" href="#a01c95a900797b448bc880610909d802f">type</a> () const</td></tr>
+<tr class="memitem:a3bf8600c71837c5797b26508c5e4e304" id="r_a3bf8600c71837c5797b26508c5e4e304"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a3bf8600c71837c5797b26508c5e4e304">info</a> () const</td></tr>
+<tr class="memitem:ab4ab04993d487d8c78e72fc2e909d91a" id="r_ab4ab04993d487d8c78e72fc2e909d91a"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab4ab04993d487d8c78e72fc2e909d91a">info</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;stream) const</td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors</div></td></tr>
+<tr class="memitem:a09638d81f9ddcdc1f082e6336da7018f" id="r_a09638d81f9ddcdc1f082e6336da7018f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a09638d81f9ddcdc1f082e6336da7018f">Spline1D</a> (string_view n)</td></tr>
+<tr class="memitem:aae4f703cfb85f9e1c2d24557b3c5e2fe" id="r_aae4f703cfb85f9e1c2d24557b3c5e2fe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aae4f703cfb85f9e1c2d24557b3c5e2fe">~Spline1D</a> ()</td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Open/Close</div></td></tr>
+<tr class="memitem:aefb1f83cf14e39518309040cf48b711a" id="r_aefb1f83cf14e39518309040cf48b711a"><td class="memItemLeft">string_view&#160;</td><td class="memItemRight"><a class="el" href="#aefb1f83cf14e39518309040cf48b711a">name</a> () const</td></tr>
+<tr class="memitem:a3cae5b716b43e67f516a6b6d2248d1d9" id="r_a3cae5b716b43e67f516a6b6d2248d1d9"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3cae5b716b43e67f516a6b6d2248d1d9">is_closed</a> () const</td></tr>
+<tr class="memitem:a2e6a476159fd3be2bfcd7b5a619dc62d" id="r_a2e6a476159fd3be2bfcd7b5a619dc62d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2e6a476159fd3be2bfcd7b5a619dc62d">make_closed</a> ()</td></tr>
+<tr class="memitem:ac48c6cb4990982cd63a983c82b6b760c" id="r_ac48c6cb4990982cd63a983c82b6b760c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac48c6cb4990982cd63a983c82b6b760c">make_opened</a> ()</td></tr>
+<tr class="memitem:a1ea91238b0a63e6cd3eab01abdcfce6b" id="r_a1ea91238b0a63e6cd3eab01abdcfce6b"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1ea91238b0a63e6cd3eab01abdcfce6b">is_bounded</a> () const</td></tr>
+<tr class="memitem:ae0d61e961d2ee5a9e8370fd10a182ed0" id="r_ae0d61e961d2ee5a9e8370fd10a182ed0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae0d61e961d2ee5a9e8370fd10a182ed0">make_unbounded</a> ()</td></tr>
+<tr class="memitem:a6d9ad7e0514886b42da625dfb34168b5" id="r_a6d9ad7e0514886b42da625dfb34168b5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6d9ad7e0514886b42da625dfb34168b5">make_bounded</a> ()</td></tr>
+<tr class="memitem:a966eebf472c166d58fac92afcf43bfd6" id="r_a966eebf472c166d58fac92afcf43bfd6"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a966eebf472c166d58fac92afcf43bfd6">is_extended_constant</a> () const</td></tr>
+<tr class="memitem:a0663c847fdb6e6603215c6deaa904339" id="r_a0663c847fdb6e6603215c6deaa904339"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0663c847fdb6e6603215c6deaa904339">make_extended_constant</a> ()</td></tr>
+<tr class="memitem:a52d279a2ef3dc53c4ff1431b7933bae1" id="r_a52d279a2ef3dc53c4ff1431b7933bae1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a52d279a2ef3dc53c4ff1431b7933bae1">make_extended_not_constant</a> ()</td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Evaluation</div></td></tr>
+<tr class="memitem:a605798b9396bc4f8cc56e5906e065141" id="r_a605798b9396bc4f8cc56e5906e065141"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a605798b9396bc4f8cc56e5906e065141">eval</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a1bacb97de8322d8f00b3954761b81f49" id="r_a1bacb97de8322d8f00b3954761b81f49"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1bacb97de8322d8f00b3954761b81f49">D</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a930fd02a33ecf419330c8d6047856e4e" id="r_a930fd02a33ecf419330c8d6047856e4e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a930fd02a33ecf419330c8d6047856e4e">D</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, 2 &gt; dd) const</td></tr>
+<tr class="memitem:abb482c1aa8d0ecbc4e3b6ce7c5df3937" id="r_abb482c1aa8d0ecbc4e3b6ce7c5df3937"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#abb482c1aa8d0ecbc4e3b6ce7c5df3937">DD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a2720ec02fe6405030f6bac53df0e61c6" id="r_a2720ec02fe6405030f6bac53df0e61c6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2720ec02fe6405030f6bac53df0e61c6">DD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, 3 &gt; dd) const</td></tr>
+<tr class="memitem:af20d4ec64cac888b2b11f09244086fce" id="r_af20d4ec64cac888b2b11f09244086fce"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#af20d4ec64cac888b2b11f09244086fce">DDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a6ac261c9b323058a4db110a25c9a69a2" id="r_a6ac261c9b323058a4db110a25c9a69a2"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6ac261c9b323058a4db110a25c9a69a2">DDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a7f3e39a401259586711cfd6036a0db10" id="r_a7f3e39a401259586711cfd6036a0db10"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7f3e39a401259586711cfd6036a0db10">DDDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Autodiff</div></td></tr>
+<tr class="memitem:acb1f287dc1e2085978d96c05c0f31d18" id="r_acb1f287dc1e2085978d96c05c0f31d18"><td class="memItemLeft">autodiff::dual1st&#160;</td><td class="memItemRight"><a class="el" href="#acb1f287dc1e2085978d96c05c0f31d18">eval</a> (autodiff::dual1st const &amp;x) const</td></tr>
+<tr class="memitem:abb1140caef6781d1f0c2936b661f22ef" id="r_abb1140caef6781d1f0c2936b661f22ef"><td class="memItemLeft">autodiff::dual2nd&#160;</td><td class="memItemRight"><a class="el" href="#abb1140caef6781d1f0c2936b661f22ef">eval</a> (autodiff::dual2nd const &amp;x) const</td></tr>
+<tr class="memitem:ae37adb785e83dade44e22f53c706faa5" id="r_ae37adb785e83dade44e22f53c706faa5"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:ae37adb785e83dade44e22f53c706faa5 template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#ae37adb785e83dade44e22f53c706faa5">eval</a> (T const &amp;x) const</td></tr>
+<tr class="memitem:a21a7980a137bc49a262bc920dc13bc4d" id="r_a21a7980a137bc49a262bc920dc13bc4d"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a21a7980a137bc49a262bc920dc13bc4d template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="#a21a7980a137bc49a262bc920dc13bc4d">operator()</a> (T const &amp;x) const -&gt; decltype(<a class="el" href="#a605798b9396bc4f8cc56e5906e065141">eval</a>(x))</td></tr>
+<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Evaluation Aliases</div></td></tr>
+<tr class="memitem:a6b5f7c22cf0cec7e2635ec2568f847d3" id="r_a6b5f7c22cf0cec7e2635ec2568f847d3"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a6b5f7c22cf0cec7e2635ec2568f847d3">operator()</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a61614e9068feba1cb17edf68ad3a4e05" id="r_a61614e9068feba1cb17edf68ad3a4e05"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a61614e9068feba1cb17edf68ad3a4e05">eval_D</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:aae11a0dbd5805f271f73d49ed6b16b88" id="r_aae11a0dbd5805f271f73d49ed6b16b88"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#aae11a0dbd5805f271f73d49ed6b16b88">eval_DD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a73ace551167ac533eeb3be5eea9cc535" id="r_a73ace551167ac533eeb3be5eea9cc535"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a73ace551167ac533eeb3be5eea9cc535">eval_DDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a16ef4151f864a98efb4b58c7e3900838" id="r_a16ef4151f864a98efb4b58c7e3900838"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a16ef4151f864a98efb4b58c7e3900838">eval_DDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:adf8d4adc49fde20f70f6e3093e52e6bc" id="r_adf8d4adc49fde20f70f6e3093e52e6bc"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#adf8d4adc49fde20f70f6e3093e52e6bc">eval_DDDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Evaluation when segment is known</div></td></tr>
+<tr class="memitem:ade459fe00e02f9ad8cb16dce8760c34a" id="r_ade459fe00e02f9ad8cb16dce8760c34a"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ade459fe00e02f9ad8cb16dce8760c34a">id_eval</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:ac935186411ad28e7fbdb5b311f9aff13" id="r_ac935186411ad28e7fbdb5b311f9aff13"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac935186411ad28e7fbdb5b311f9aff13">id_D</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a0d5478ce0fbd14d773311b07c8211346" id="r_a0d5478ce0fbd14d773311b07c8211346"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0d5478ce0fbd14d773311b07c8211346">id_DD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:ad0c1c5edacfe407ba6c7ad89184486ef" id="r_ad0c1c5edacfe407ba6c7ad89184486ef"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad0c1c5edacfe407ba6c7ad89184486ef">id_DDD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a91567a71994d8f8076d77289a426546c" id="r_a91567a71994d8f8076d77289a426546c"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a91567a71994d8f8076d77289a426546c">id_DDDD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:ac80a08a8ff26bb3c724b477c947ac473" id="r_ac80a08a8ff26bb3c724b477c947ac473"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac80a08a8ff26bb3c724b477c947ac473">id_DDDDD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:ab8bbbe81b840193d10b6459f82b03b63" id="r_ab8bbbe81b840193d10b6459f82b03b63"><td class="memItemLeft"><a id="ab8bbbe81b840193d10b6459f82b03b63" name="ab8bbbe81b840193d10b6459f82b03b63"></a>
+void&#160;</td><td class="memItemRight"><b>error_not_built</b> () const</td></tr>
+<tr class="memdesc:ab8bbbe81b840193d10b6459f82b03b63"><td class="mdescLeft">&#160;</td><td class="mdescRight">throws: the spline has not been built yet <br /></td></tr>
+<tr class="memitem:a0fe63631be37f15e75b936f5bdca9e64" id="r_a0fe63631be37f15e75b936f5bdca9e64"><td class="memItemLeft"><a class="el" href="class_splines_1_1_spline.html">Spline</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a0fe63631be37f15e75b936f5bdca9e64">spl</a> () const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-static-methods" class="groupheader"><a id="pro-static-methods" name="pro-static-methods"></a>
+Static Protected Member Functions</h2></td></tr>
+<tr class="memitem:a870f8740814d5c4b576e070ebe5aa692" id="r_a870f8740814d5c4b576e070ebe5aa692"><td class="memItemLeft">static std::unique_ptr&lt; <a class="el" href="class_splines_1_1_spline.html">Spline</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a870f8740814d5c4b576e070ebe5aa692">new_Spline1D</a> (string_view const _name, <a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> const tp)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-attribs" class="groupheader"><a id="pro-attribs" name="pro-attribs"></a>
+Protected Attributes</h2></td></tr>
+<tr class="memitem:a3d67755448dc83eef6fac095df856a1d" id="r_a3d67755448dc83eef6fac095df856a1d"><td class="memItemLeft"><a id="a3d67755448dc83eef6fac095df856a1d" name="a3d67755448dc83eef6fac095df856a1d"></a>
+std::string&#160;</td><td class="memItemRight"><b>m_name</b></td></tr>
+<tr class="memdesc:a3d67755448dc83eef6fac095df856a1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">name of the spline <br /></td></tr>
+<tr class="memitem:a9a37b48a1ef757c106518f5ec61ca603" id="r_a9a37b48a1ef757c106518f5ec61ca603"><td class="memItemLeft"><a id="a9a37b48a1ef757c106518f5ec61ca603" name="a9a37b48a1ef757c106518f5ec61ca603"></a>
+std::unique_ptr&lt; <a class="el" href="class_splines_1_1_spline.html">Spline</a> &gt;&#160;</td><td class="memItemRight"><b>m_spline</b></td></tr>
+<tr class="memdesc:a9a37b48a1ef757c106518f5ec61ca603"><td class="mdescLeft">&#160;</td><td class="mdescRight">underlying spline, <span class="tt">nullptr</span> until built <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>One-dimensional spline whose type is chosen at run time. </p>
+<p>Owning wrapper around a one-dimensional spline of run-time chosen type. The concrete spline is created by <span class="tt"><a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">build()</a></span> or <span class="tt"><a class="el" href="class_splines_1_1_spline1_d.html#adc777d1156e295e28e378217498a2e5a">setup()</a></span>; before that every accessor (and every evaluation) throws <span class="tt">std::runtime_error</span>. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a09638d81f9ddcdc1f082e6336da7018f" name="a09638d81f9ddcdc1f082e6336da7018f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09638d81f9ddcdc1f082e6336da7018f">&#9670;&#160;</a></span>Spline1D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_splines_1_1_spline1_d.html#a9d1ae7a18a721729ec2b1ff8bb168505">Splines::Spline1D::Spline1D</a> </td>
+          <td>(</td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build an empty spline of <span class="tt"><a class="el" href="class_splines_load_1_1_spline1_d.html" title="One-dimensional spline whose type is chosen at run time.">Spline1D</a></span> type</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>the name of the spline </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aae4f703cfb85f9e1c2d24557b3c5e2fe" name="aae4f703cfb85f9e1c2d24557b3c5e2fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae4f703cfb85f9e1c2d24557b3c5e2fe">&#9670;&#160;</a></span>~Spline1D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_splines_1_1_spline1_d.html#aae4f703cfb85f9e1c2d24557b3c5e2fe">Splines::Spline1D::~Spline1D</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p><a class="el" href="class_splines_load_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Spline</a> destructor. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a545398886df9e8bc45eba0a7388cae7a" name="a545398886df9e8bc45eba0a7388cae7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a545398886df9e8bc45eba0a7388cae7a">&#9670;&#160;</a></span>build() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">Splines::Spline1D::build</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build the spline from the points stored in the underlying spline (e.g. inserted with <span class="tt"><a class="el" href="class_splines_1_1_spline1_d.html#a4452fc8b269e8f08e08313ca2779d7f0">push_back()</a></span>). The spline must already exist, i.e. one of the other <span class="tt"><a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">build()</a></span> overloads or <span class="tt"><a class="el" href="class_splines_1_1_spline1_d.html#adc777d1156e295e28e378217498a2e5a">setup()</a></span> must have been called first. </p>
+
+</div>
+</div>
+<a id="af39ca767bdb7f99f6c4e0dcd08e4f91c" name="af39ca767bdb7f99f6c4e0dcd08e4f91c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af39ca767bdb7f99f6c4e0dcd08e4f91c">&#9670;&#160;</a></span>build() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">Splines::Spline1D::build</a> </td>
+          <td>(</td>
+          <td class="paramtype">GenericContainer const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline using data in <span class="tt">GenericContainer</span>, same as <span class="tt"><a class="el" href="class_splines_1_1_spline1_d.html#adc777d1156e295e28e378217498a2e5a">setup()</a></span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>the data </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a83a1dbe8241153a997e4ae5a4e0f266a" name="a83a1dbe8241153a997e4ae5a4e0f266a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83a1dbe8241153a997e4ae5a4e0f266a">&#9670;&#160;</a></span>build() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">Splines::Spline1D::build</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> const</td>          <td class="paramname"><span class="paramname"><em>tp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline of type <span class="tt">tp</span>, replacing any previously built spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">tp</td><td>spline type </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of <span class="tt">x</span>-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incx</td><td>access elements as <span class="tt">x[0]</span>, <span class="tt">x[incx]</span>, <span class="tt">x[2*incx]</span>,... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of <span class="tt">y</span>-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incy</td><td>access elements as <span class="tt">y[0]</span>, <span class="tt">y[incy]</span>, <span class="tt">y[2*incy]</span>,... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>total number of points </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a572a943c8bacaaf4b3428798cd7f094d" name="a572a943c8bacaaf4b3428798cd7f094d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a572a943c8bacaaf4b3428798cd7f094d">&#9670;&#160;</a></span>build() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">Splines::Spline1D::build</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a></td>          <td class="paramname"><span class="paramname"><em>tp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline of type <span class="tt">tp</span>, replacing any previously built spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">tp</td><td>spline type </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>total number of points </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a009f860dc1b1bc75407fed342ad7a0a1" name="a009f860dc1b1bc75407fed342ad7a0a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a009f860dc1b1bc75407fed342ad7a0a1">&#9670;&#160;</a></span>build() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a545398886df9e8bc45eba0a7388cae7a">Splines::Spline1D::build</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a></td>          <td class="paramname"><span class="paramname"><em>tp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline of type <span class="tt">tp</span>, replacing any previously built spline. The vectors must have the same size (an error is raised otherwise).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">tp</td><td>spline type </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a26de8637acad82c752b607c539e14b03" name="a26de8637acad82c752b607c539e14b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26de8637acad82c752b607c539e14b03">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a26de8637acad82c752b607c539e14b03">Splines::Spline1D::clear</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Cancel the support points, empty the spline. </p>
+
+</div>
+</div>
+<a id="ab230272a3ea189e75635411633459d97" name="ab230272a3ea189e75635411633459d97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab230272a3ea189e75635411633459d97">&#9670;&#160;</a></span>coeffs()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <a class="el" href="class_splines_1_1_spline1_d.html#ab230272a3ea189e75635411633459d97">Splines::Spline1D::coeffs</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a></td>          <td class="paramname"><span class="paramname"><em>cfs</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a></td>          <td class="paramname"><span class="paramname"><em>nodes</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>transpose</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Get the piecewise polynomials of the spline.</p>
+<p>On segment \( [x_i, x_{i+1}] \) the spline is \( \sum_{k=0}^{\mathrm{order}-1} c_{i,k} (x - x_i)^k \). With <span class="tt">transpose == false</span> the coefficient \( c_{i,k} \) is stored in <span class="tt">cfs[i + k*nseg]</span> (column-major <span class="tt">nseg x <a class="el" href="class_splines_1_1_spline1_d.html#ae9df1637967ab5739dab5c28c8f96bf5">order</a></span> matrix); with <span class="tt">transpose == true</span> in <span class="tt">cfs[i*order + k]</span>. The constant term comes first.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">cfs</td><td>coefficients, <span class="tt">nseg*order</span> entries </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">nodes</td><td>the <span class="tt">nseg+1</span> breakpoints </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">transpose</td><td>layout of the coefficients (see above) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the order of the polynomials (<span class="tt">degree+1</span>) </dd></dl>
+
+</div>
+</div>
+<a id="a1bacb97de8322d8f00b3954761b81f49" name="a1bacb97de8322d8f00b3954761b81f49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bacb97de8322d8f00b3954761b81f49">&#9670;&#160;</a></span>D() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a1bacb97de8322d8f00b3954761b81f49">Splines::Spline1D::D</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>First derivative at <span class="tt">x</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the first derivative of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a930fd02a33ecf419330c8d6047856e4e" name="a930fd02a33ecf419330c8d6047856e4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a930fd02a33ecf419330c8d6047856e4e">&#9670;&#160;</a></span>D() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a1bacb97de8322d8f00b3954761b81f49">Splines::Spline1D::D</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, 2 &gt;</td>          <td class="paramname"><span class="paramname"><em>dd</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Value and first derivative at <span class="tt">x</span> with a single interval search.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dd</td><td><span class="tt">dd[0]</span> is the value, <span class="tt">dd[1]</span> the first derivative </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="abb482c1aa8d0ecbc4e3b6ce7c5df3937" name="abb482c1aa8d0ecbc4e3b6ce7c5df3937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb482c1aa8d0ecbc4e3b6ce7c5df3937">&#9670;&#160;</a></span>DD() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#abb482c1aa8d0ecbc4e3b6ce7c5df3937">Splines::Spline1D::DD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Second derivative at <span class="tt">x</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the second derivative of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a2720ec02fe6405030f6bac53df0e61c6" name="a2720ec02fe6405030f6bac53df0e61c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2720ec02fe6405030f6bac53df0e61c6">&#9670;&#160;</a></span>DD() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#abb482c1aa8d0ecbc4e3b6ce7c5df3937">Splines::Spline1D::DD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, 3 &gt;</td>          <td class="paramname"><span class="paramname"><em>dd</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Value, first and second derivative at <span class="tt">x</span> with a single interval search.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">dd</td><td><span class="tt">dd[0]</span> is the value, <span class="tt">dd[1]</span> the first and <span class="tt">dd[2]</span> the second derivative </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af20d4ec64cac888b2b11f09244086fce" name="af20d4ec64cac888b2b11f09244086fce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af20d4ec64cac888b2b11f09244086fce">&#9670;&#160;</a></span>DDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#af20d4ec64cac888b2b11f09244086fce">Splines::Spline1D::DDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Third derivative at <span class="tt">x</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the third derivative of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a6ac261c9b323058a4db110a25c9a69a2" name="a6ac261c9b323058a4db110a25c9a69a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ac261c9b323058a4db110a25c9a69a2">&#9670;&#160;</a></span>DDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a6ac261c9b323058a4db110a25c9a69a2">Splines::Spline1D::DDDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>4th derivative at <span class="tt">x</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the 4th derivative of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a7f3e39a401259586711cfd6036a0db10" name="a7f3e39a401259586711cfd6036a0db10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f3e39a401259586711cfd6036a0db10">&#9670;&#160;</a></span>DDDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a7f3e39a401259586711cfd6036a0db10">Splines::Spline1D::DDDDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>5th derivative at <span class="tt">x</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the 5th derivative of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a4de86f5c238ebcd66afc1556656906d9" name="a4de86f5c238ebcd66afc1556656906d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4de86f5c238ebcd66afc1556656906d9">&#9670;&#160;</a></span>drop_back()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a4de86f5c238ebcd66afc1556656906d9">Splines::Spline1D::drop_back</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Drop last inserted point of the spline. </p>
+
+</div>
+</div>
+<a id="a5321e10fb0eb13e505e6c59f362fcb81" name="a5321e10fb0eb13e505e6c59f362fcb81"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5321e10fb0eb13e505e6c59f362fcb81">&#9670;&#160;</a></span>dump() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a5321e10fb0eb13e505e6c59f362fcb81">Splines::Spline1D::dump</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a></td>          <td class="paramname"><span class="paramname"><em>nintervals</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>header</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;x\ty&quot;</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Dump a sample of the spline to a stream as two tab separated columns <span class="tt">x</span> and <span class="tt">y</span>, the first line being <span class="tt">header</span>. The spline is sampled at <span class="tt">nintervals+1</span> equispaced points of <span class="tt">[<a class="el" href="class_splines_1_1_spline1_d.html#a4dcaeec0158bceb72897b9f99a98ff6d">x_min()</a>,<a class="el" href="class_splines_1_1_spline1_d.html#a903aab5cffa1719ea8b6bd31c262d18b">x_max()</a>]</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">s</td><td>output stream </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nintervals</td><td>number of sampling intervals, must be positive </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">header</td><td>first line written to the stream </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a10f994a721020ef0938420dca6c9b8ca" name="a10f994a721020ef0938420dca6c9b8ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10f994a721020ef0938420dca6c9b8ca">&#9670;&#160;</a></span>dump() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a5321e10fb0eb13e505e6c59f362fcb81">Splines::Spline1D::dump</a> </td>
+          <td>(</td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>fname</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a></td>          <td class="paramname"><span class="paramname"><em>nintervals</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>header</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;x\ty&quot;</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Dump a sample of the spline to the file <span class="tt">fname</span>, see the stream overload.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">fname</td><td>name of the output file </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nintervals</td><td>number of sampling intervals, must be positive </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">header</td><td>first line written to the file </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acb1f287dc1e2085978d96c05c0f31d18" name="acb1f287dc1e2085978d96c05c0f31d18"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb1f287dc1e2085978d96c05c0f31d18">&#9670;&#160;</a></span>eval() <span class="overload">[1/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">autodiff::dual1st <a class="el" href="class_splines_1_1_spline1_d.html#a605798b9396bc4f8cc56e5906e065141">Splines::Spline1D::eval</a> </td>
+          <td>(</td>
+          <td class="paramtype">autodiff::dual1st const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Evaluate spline value at a first order dual number (forward mode autodiff).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>dual argument </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\( s(x) \) as a dual number (chain rule applied) </dd></dl>
+
+</div>
+</div>
+<a id="abb1140caef6781d1f0c2936b661f22ef" name="abb1140caef6781d1f0c2936b661f22ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb1140caef6781d1f0c2936b661f22ef">&#9670;&#160;</a></span>eval() <span class="overload">[2/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">autodiff::dual2nd <a class="el" href="class_splines_1_1_spline1_d.html#a605798b9396bc4f8cc56e5906e065141">Splines::Spline1D::eval</a> </td>
+          <td>(</td>
+          <td class="paramtype">autodiff::dual2nd const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Evaluate spline value at a second order dual number.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>dual argument </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\( s(x) \) as a second order dual number </dd></dl>
+
+</div>
+</div>
+<a id="a605798b9396bc4f8cc56e5906e065141" name="a605798b9396bc4f8cc56e5906e065141"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a605798b9396bc4f8cc56e5906e065141">&#9670;&#160;</a></span>eval() <span class="overload">[3/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a605798b9396bc4f8cc56e5906e065141">Splines::Spline1D::eval</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Evaluate spline value at <span class="tt">x</span>. Outside the domain the behaviour depends on the open/closed and bounded/unbounded flags (wrapping, extrapolation, constant extension or error).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the value of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="ae37adb785e83dade44e22f53c706faa5" name="ae37adb785e83dade44e22f53c706faa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae37adb785e83dade44e22f53c706faa5">&#9670;&#160;</a></span>eval() <span class="overload">[4/4]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto <a class="el" href="class_splines_1_1_spline1_d.html#a605798b9396bc4f8cc56e5906e065141">Splines::Spline1D::eval</a> </td>
+          <td>(</td>
+          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Evaluate the spline at an arithmetic value (promoted to <span class="tt"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5" title="Floating point type for splines.">real_type</a></span>) or at an autodiff expression (converted to the matching dual type).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>argument </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\( s(x) \), of type <span class="tt"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5" title="Floating point type for splines.">real_type</a></span> or a dual number </dd></dl>
+
+</div>
+</div>
+<a id="a61614e9068feba1cb17edf68ad3a4e05" name="a61614e9068feba1cb17edf68ad3a4e05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61614e9068feba1cb17edf68ad3a4e05">&#9670;&#160;</a></span>eval_D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a61614e9068feba1cb17edf68ad3a4e05">Splines::Spline1D::eval_D</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The value of the first derivative of the spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the first derivative at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="aae11a0dbd5805f271f73d49ed6b16b88" name="aae11a0dbd5805f271f73d49ed6b16b88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae11a0dbd5805f271f73d49ed6b16b88">&#9670;&#160;</a></span>eval_DD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#aae11a0dbd5805f271f73d49ed6b16b88">Splines::Spline1D::eval_DD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The value of the second derivative of the spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the second derivative at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a73ace551167ac533eeb3be5eea9cc535" name="a73ace551167ac533eeb3be5eea9cc535"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73ace551167ac533eeb3be5eea9cc535">&#9670;&#160;</a></span>eval_DDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a73ace551167ac533eeb3be5eea9cc535">Splines::Spline1D::eval_DDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The value of the third derivative of the spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the third derivative at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a16ef4151f864a98efb4b58c7e3900838" name="a16ef4151f864a98efb4b58c7e3900838"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16ef4151f864a98efb4b58c7e3900838">&#9670;&#160;</a></span>eval_DDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a16ef4151f864a98efb4b58c7e3900838">Splines::Spline1D::eval_DDDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The value of the 4-th derivative of the spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the 4-th derivative at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="adf8d4adc49fde20f70f6e3093e52e6bc" name="adf8d4adc49fde20f70f6e3093e52e6bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf8d4adc49fde20f70f6e3093e52e6bc">&#9670;&#160;</a></span>eval_DDDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#adf8d4adc49fde20f70f6e3093e52e6bc">Splines::Spline1D::eval_DDDDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The value of the 5-th derivative of the spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the 5-th derivative at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="ac935186411ad28e7fbdb5b311f9aff13" name="ac935186411ad28e7fbdb5b311f9aff13"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac935186411ad28e7fbdb5b311f9aff13">&#9670;&#160;</a></span>id_D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#ac935186411ad28e7fbdb5b311f9aff13">Splines::Spline1D::id_D</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>ni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>First derivative at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ni</td><td>index of the segment <span class="tt">[x_ni,x_{ni+1}]</span> used for the evaluation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>value at which spline is evaluated </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the first derivative on segment <span class="tt">ni</span> at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a0d5478ce0fbd14d773311b07c8211346" name="a0d5478ce0fbd14d773311b07c8211346"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d5478ce0fbd14d773311b07c8211346">&#9670;&#160;</a></span>id_DD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a0d5478ce0fbd14d773311b07c8211346">Splines::Spline1D::id_DD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>ni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Second derivative at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ni</td><td>index of the segment <span class="tt">[x_ni,x_{ni+1}]</span> used for the evaluation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>value at which spline is evaluated </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the second derivative on segment <span class="tt">ni</span> at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="ad0c1c5edacfe407ba6c7ad89184486ef" name="ad0c1c5edacfe407ba6c7ad89184486ef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0c1c5edacfe407ba6c7ad89184486ef">&#9670;&#160;</a></span>id_DDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#ad0c1c5edacfe407ba6c7ad89184486ef">Splines::Spline1D::id_DDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>ni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Third derivative at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ni</td><td>index of the segment <span class="tt">[x_ni,x_{ni+1}]</span> used for the evaluation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>value at which spline is evaluated </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the third derivative on segment <span class="tt">ni</span> at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a91567a71994d8f8076d77289a426546c" name="a91567a71994d8f8076d77289a426546c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91567a71994d8f8076d77289a426546c">&#9670;&#160;</a></span>id_DDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a91567a71994d8f8076d77289a426546c">Splines::Spline1D::id_DDDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>ni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>4th derivative at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ni</td><td>index of the segment <span class="tt">[x_ni,x_{ni+1}]</span> used for the evaluation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>value at which spline is evaluated </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the 4th derivative on segment <span class="tt">ni</span> at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="ac80a08a8ff26bb3c724b477c947ac473" name="ac80a08a8ff26bb3c724b477c947ac473"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac80a08a8ff26bb3c724b477c947ac473">&#9670;&#160;</a></span>id_DDDDD()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#ac80a08a8ff26bb3c724b477c947ac473">Splines::Spline1D::id_DDDDD</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>ni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>5th derivative at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ni</td><td>index of the segment <span class="tt">[x_ni,x_{ni+1}]</span> used for the evaluation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>value at which spline is evaluated </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the 5th derivative on segment <span class="tt">ni</span> at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="ade459fe00e02f9ad8cb16dce8760c34a" name="ade459fe00e02f9ad8cb16dce8760c34a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ade459fe00e02f9ad8cb16dce8760c34a">&#9670;&#160;</a></span>id_eval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#ade459fe00e02f9ad8cb16dce8760c34a">Splines::Spline1D::id_eval</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>ni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Evaluate spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">ni</td><td>index of the segment <span class="tt">[x_ni,x_{ni+1}]</span> used for the evaluation </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>value at which spline is evaluated </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the value of the spline on segment <span class="tt">ni</span> at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a3bf8600c71837c5797b26508c5e4e304" name="a3bf8600c71837c5797b26508c5e4e304"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bf8600c71837c5797b26508c5e4e304">&#9670;&#160;</a></span>info() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string <a class="el" href="class_splines_1_1_spline1_d.html#a3bf8600c71837c5797b26508c5e4e304">Splines::Spline1D::info</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>String information of the kind and order of the spline</p>
+<dl class="section return"><dt>Returns</dt><dd>the information string </dd></dl>
+
+</div>
+</div>
+<a id="ab4ab04993d487d8c78e72fc2e909d91a" name="ab4ab04993d487d8c78e72fc2e909d91a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4ab04993d487d8c78e72fc2e909d91a">&#9670;&#160;</a></span>info() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a3bf8600c71837c5797b26508c5e4e304">Splines::Spline1D::info</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Print information of the kind and order of the spline</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">stream</td><td>output stream </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1ea91238b0a63e6cd3eab01abdcfce6b" name="a1ea91238b0a63e6cd3eab01abdcfce6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ea91238b0a63e6cd3eab01abdcfce6b">&#9670;&#160;</a></span>is_bounded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_splines_1_1_spline1_d.html#a1ea91238b0a63e6cd3eab01abdcfce6b">Splines::Spline1D::is_bounded</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if spline cannot extend outside interval of definition </dd></dl>
+
+</div>
+</div>
+<a id="a3cae5b716b43e67f516a6b6d2248d1d9" name="a3cae5b716b43e67f516a6b6d2248d1d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3cae5b716b43e67f516a6b6d2248d1d9">&#9670;&#160;</a></span>is_closed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_splines_1_1_spline1_d.html#a3cae5b716b43e67f516a6b6d2248d1d9">Splines::Spline1D::is_closed</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if spline is a closed spline </dd></dl>
+
+</div>
+</div>
+<a id="a966eebf472c166d58fac92afcf43bfd6" name="a966eebf472c166d58fac92afcf43bfd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a966eebf472c166d58fac92afcf43bfd6">&#9670;&#160;</a></span>is_extended_constant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_splines_1_1_spline1_d.html#a966eebf472c166d58fac92afcf43bfd6">Splines::Spline1D::is_extended_constant</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the spline extend with a constant value </dd></dl>
+
+</div>
+</div>
+<a id="a6d9ad7e0514886b42da625dfb34168b5" name="a6d9ad7e0514886b42da625dfb34168b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d9ad7e0514886b42da625dfb34168b5">&#9670;&#160;</a></span>make_bounded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a6d9ad7e0514886b42da625dfb34168b5">Splines::Spline1D::make_bounded</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Set spline as bounded. When evaluated if parameter is outside the domain an error is issued. </p>
+
+</div>
+</div>
+<a id="a2e6a476159fd3be2bfcd7b5a619dc62d" name="a2e6a476159fd3be2bfcd7b5a619dc62d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e6a476159fd3be2bfcd7b5a619dc62d">&#9670;&#160;</a></span>make_closed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a2e6a476159fd3be2bfcd7b5a619dc62d">Splines::Spline1D::make_closed</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Set spline as a closed spline. When evaluated if parameter is outside the domain is wrapped cyclically before evalation. </p>
+
+</div>
+</div>
+<a id="a0663c847fdb6e6603215c6deaa904339" name="a0663c847fdb6e6603215c6deaa904339"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0663c847fdb6e6603215c6deaa904339">&#9670;&#160;</a></span>make_extended_constant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a0663c847fdb6e6603215c6deaa904339">Splines::Spline1D::make_extended_constant</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Set spline to extend constant. When evaluated if parameter is outside the domain the value returned is the value of the closed border. </p>
+
+</div>
+</div>
+<a id="a52d279a2ef3dc53c4ff1431b7933bae1" name="a52d279a2ef3dc53c4ff1431b7933bae1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52d279a2ef3dc53c4ff1431b7933bae1">&#9670;&#160;</a></span>make_extended_not_constant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a52d279a2ef3dc53c4ff1431b7933bae1">Splines::Spline1D::make_extended_not_constant</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Set spline to extend NOT constant. When evaluated if parameter is outside the domain teh value returned is extrapolated using the last spline polynomial. </p>
+
+</div>
+</div>
+<a id="ac48c6cb4990982cd63a983c82b6b760c" name="ac48c6cb4990982cd63a983c82b6b760c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac48c6cb4990982cd63a983c82b6b760c">&#9670;&#160;</a></span>make_opened()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#ac48c6cb4990982cd63a983c82b6b760c">Splines::Spline1D::make_opened</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Set spline as an opened spline. When evaluated if parameter is outside the domain an error is produced. </p>
+
+</div>
+</div>
+<a id="ae0d61e961d2ee5a9e8370fd10a182ed0" name="ae0d61e961d2ee5a9e8370fd10a182ed0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0d61e961d2ee5a9e8370fd10a182ed0">&#9670;&#160;</a></span>make_unbounded()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#ae0d61e961d2ee5a9e8370fd10a182ed0">Splines::Spline1D::make_unbounded</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Set spline as unbounded. When evaluated if parameter is outside the domain an extrapolated value is used. </p>
+
+</div>
+</div>
+<a id="aefb1f83cf14e39518309040cf48b711a" name="aefb1f83cf14e39518309040cf48b711a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefb1f83cf14e39518309040cf48b711a">&#9670;&#160;</a></span>name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string_view <a class="el" href="class_splines_1_1_spline1_d.html#aefb1f83cf14e39518309040cf48b711a">Splines::Spline1D::name</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>string with the name of the spline </dd></dl>
+
+</div>
+</div>
+<a id="a870f8740814d5c4b576e070ebe5aa692" name="a870f8740814d5c4b576e070ebe5aa692"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a870f8740814d5c4b576e070ebe5aa692">&#9670;&#160;</a></span>new_Spline1D()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unique_ptr&lt; <a class="el" href="class_splines_1_1_spline.html">Spline</a> &gt; <a class="el" href="class_splines_1_1_spline1_d.html#a870f8740814d5c4b576e070ebe5aa692">Splines::Spline1D::new_Spline1D</a> </td>
+          <td>(</td>
+          <td class="paramtype">string_view const</td>          <td class="paramname"><span class="paramname"><em>_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> const</td>          <td class="paramname"><span class="paramname"><em>tp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Helper function to create a spline of the specified type (throws for types that cannot be built as a <span class="tt"><a class="el" href="class_splines_load_1_1_spline1_d.html" title="One-dimensional spline whose type is chosen at run time.">Spline1D</a></span>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">_name</td><td>name of the spline </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">tp</td><td>type of the spline to create </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the newly created (empty) spline </dd></dl>
+
+</div>
+</div>
+<a id="a553095ff4eec441c9e8d97c4540ff8d4" name="a553095ff4eec441c9e8d97c4540ff8d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a553095ff4eec441c9e8d97c4540ff8d4">&#9670;&#160;</a></span>num_points()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <a class="el" href="class_splines_1_1_spline1_d.html#a553095ff4eec441c9e8d97c4540ff8d4">Splines::Spline1D::num_points</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return the number of support points of the spline.</p>
+<dl class="section return"><dt>Returns</dt><dd>the number of support points </dd></dl>
+
+</div>
+</div>
+<a id="a6b5f7c22cf0cec7e2635ec2568f847d3" name="a6b5f7c22cf0cec7e2635ec2568f847d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b5f7c22cf0cec7e2635ec2568f847d3">&#9670;&#160;</a></span>operator()() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> Splines::Spline1D::operator() </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The value of the spline at <span class="tt">x</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the value of the spline at <span class="tt">x</span> </dd></dl>
+
+</div>
+</div>
+<a id="a21a7980a137bc49a262bc920dc13bc4d" name="a21a7980a137bc49a262bc920dc13bc4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21a7980a137bc49a262bc920dc13bc4d">&#9670;&#160;</a></span>operator()() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">auto Splines::Spline1D::operator() </td>
+          <td>(</td>
+          <td class="paramtype">T const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span></td><td>)</td>
+          <td> const -&gt; decltype(<a class="el" href="#a605798b9396bc4f8cc56e5906e065141">eval</a>(x))</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Alias for <a class="el" href="class_splines_1_1_spline1_d.html#ae37adb785e83dade44e22f53c706faa5">eval( T const &amp; ) const</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>argument </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>\( s(x) \) </dd></dl>
+
+</div>
+</div>
+<a id="ae9df1637967ab5739dab5c28c8f96bf5" name="ae9df1637967ab5739dab5c28c8f96bf5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9df1637967ab5739dab5c28c8f96bf5">&#9670;&#160;</a></span>order()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <a class="el" href="class_splines_1_1_spline1_d.html#ae9df1637967ab5739dab5c28c8f96bf5">Splines::Spline1D::order</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>the order of the spline (<span class="tt">degree+1</span>) </dd></dl>
+
+</div>
+</div>
+<a id="a4452fc8b269e8f08e08313ca2779d7f0" name="a4452fc8b269e8f08e08313ca2779d7f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4452fc8b269e8f08e08313ca2779d7f0">&#9670;&#160;</a></span>push_back()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#a4452fc8b269e8f08e08313ca2779d7f0">Splines::Spline1D::push_back</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Add a support point (x,y) to the spline. The abscissae must be non-decreasing (an error is raised otherwise).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa of the point </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>ordinate of the point </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad430c5920b903efa762c725871e22439" name="ad430c5920b903efa762c725871e22439"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad430c5920b903efa762c725871e22439">&#9670;&#160;</a></span>reserve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#ad430c5920b903efa762c725871e22439">Splines::Spline1D::reserve</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>npts</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Allocate memory for <span class="tt">npts</span> points.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">npts</td><td>number of points to reserve </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afbd86104af6878597ec7d9722c7fb164" name="afbd86104af6878597ec7d9722c7fb164"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbd86104af6878597ec7d9722c7fb164">&#9670;&#160;</a></span>set_origin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#afbd86104af6878597ec7d9722c7fb164">Splines::Spline1D::set_origin</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x0</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Change X-origin of the spline: all the nodes are translated so that the first node becomes <span class="tt">x0</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x0</td><td>the new first abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad0c59148084f046960ca2bfc8d00225c" name="ad0c59148084f046960ca2bfc8d00225c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad0c59148084f046960ca2bfc8d00225c">&#9670;&#160;</a></span>set_range()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#ad0c59148084f046960ca2bfc8d00225c">Splines::Spline1D::set_range</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>xmin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>xmax</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Change X-range of the spline: the nodes are linearly mapped onto <span class="tt">[xmin,xmax]</span>. Requires <span class="tt">xmax &gt; xmin</span> and at least two points (an error is raised otherwise).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">xmin</td><td>new first abscissa </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">xmax</td><td>new last abscissa </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adc777d1156e295e28e378217498a2e5a" name="adc777d1156e295e28e378217498a2e5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc777d1156e295e28e378217498a2e5a">&#9670;&#160;</a></span>setup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#adc777d1156e295e28e378217498a2e5a">Splines::Spline1D::setup</a> </td>
+          <td>(</td>
+          <td class="paramtype">GenericContainer const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Build a spline using data in <span class="tt">GenericContainer</span>. The container must be a map with the keys</p>
+<ul>
+<li><span class="tt">spline_type</span> string with the type of the spline: <span class="tt">constant</span>, <span class="tt">linear</span>, <span class="tt">cubic</span>, <span class="tt">akima</span>, <span class="tt">vanleer</span>, <span class="tt">pchip</span>, <span class="tt">quintic_cubic</span>, <span class="tt">quintic_akima</span>, <span class="tt">quintic_vanleer</span>, <span class="tt">quintic_pchip</span> (or <span class="tt">quintic</span>), <span class="tt">hermite</span>;</li>
+<li><span class="tt">xdata</span> vector with the <span class="tt">x</span> coordinates of the data;</li>
+<li><span class="tt">ydata</span> vector with the <span class="tt">y</span> coordinates of the data.</li>
+</ul>
+<p>An unknown <span class="tt">spline_type</span> raises an error.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>the data </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0fe63631be37f15e75b936f5bdca9e64" name="a0fe63631be37f15e75b936f5bdca9e64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fe63631be37f15e75b936f5bdca9e64">&#9670;&#160;</a></span>spl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_splines_1_1_spline.html">Spline</a> &amp; <a class="el" href="class_splines_1_1_spline1_d.html#a0fe63631be37f15e75b936f5bdca9e64">Splines::Spline1D::spl</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>the underlying spline, throws if not yet built </dd></dl>
+
+</div>
+</div>
+<a id="a01c95a900797b448bc880610909d802f" name="a01c95a900797b448bc880610909d802f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01c95a900797b448bc880610909d802f">&#9670;&#160;</a></span>type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> <a class="el" href="class_splines_1_1_spline1_d.html#a01c95a900797b448bc880610909d802f">Splines::Spline1D::type</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return spline type (as number).</p>
+<dl class="section return"><dt>Returns</dt><dd>the type of the spline </dd></dl>
+
+</div>
+</div>
+<a id="ae433125f509d7199452d79976c5082c8" name="ae433125f509d7199452d79976c5082c8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae433125f509d7199452d79976c5082c8">&#9670;&#160;</a></span>type_name()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char const  * <a class="el" href="class_splines_1_1_spline1_d.html#ae433125f509d7199452d79976c5082c8">Splines::Spline1D::type_name</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return spline typename.</p>
+<dl class="section return"><dt>Returns</dt><dd>the name of the spline type as a C string </dd></dl>
+
+</div>
+</div>
+<a id="aa4b9dac17a0af560a45cd0a0d7bce873" name="aa4b9dac17a0af560a45cd0a0d7bce873"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b9dac17a0af560a45cd0a0d7bce873">&#9670;&#160;</a></span>write_to_stream()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_spline1_d.html#aa4b9dac17a0af560a45cd0a0d7bce873">Splines::Spline1D::write_to_stream</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>s</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Print spline coefficients.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">s</td><td>output stream </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a30c430001d800080ca3e346d61e252cb" name="a30c430001d800080ca3e346d61e252cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30c430001d800080ca3e346d61e252cb">&#9670;&#160;</a></span>x_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a30c430001d800080ca3e346d61e252cb">Splines::Spline1D::x_begin</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return first node of the spline (x component).</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">x</span> coordinate of the first node </dd></dl>
+
+</div>
+</div>
+<a id="af9b5eb960d7693bbc9697b1a095b635b" name="af9b5eb960d7693bbc9697b1a095b635b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9b5eb960d7693bbc9697b1a095b635b">&#9670;&#160;</a></span>x_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#af9b5eb960d7693bbc9697b1a095b635b">Splines::Spline1D::x_end</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return last node of the spline (x component).</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">x</span> coordinate of the last node </dd></dl>
+
+</div>
+</div>
+<a id="a903aab5cffa1719ea8b6bd31c262d18b" name="a903aab5cffa1719ea8b6bd31c262d18b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a903aab5cffa1719ea8b6bd31c262d18b">&#9670;&#160;</a></span>x_max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a903aab5cffa1719ea8b6bd31c262d18b">Splines::Spline1D::x_max</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return x-maximum spline value.</p>
+<dl class="section return"><dt>Returns</dt><dd>the maximum of the <span class="tt">x</span> nodes (the last node) </dd></dl>
+
+</div>
+</div>
+<a id="a4dcaeec0158bceb72897b9f99a98ff6d" name="a4dcaeec0158bceb72897b9f99a98ff6d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dcaeec0158bceb72897b9f99a98ff6d">&#9670;&#160;</a></span>x_min()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a4dcaeec0158bceb72897b9f99a98ff6d">Splines::Spline1D::x_min</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return x-minumum spline value.</p>
+<dl class="section return"><dt>Returns</dt><dd>the minimum of the <span class="tt">x</span> nodes (the first node) </dd></dl>
+
+</div>
+</div>
+<a id="adb9aae7b39708c354259e8be7b7f18fd" name="adb9aae7b39708c354259e8be7b7f18fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb9aae7b39708c354259e8be7b7f18fd">&#9670;&#160;</a></span>x_node()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#adb9aae7b39708c354259e8be7b7f18fd">Splines::Spline1D::x_node</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return the i-th node of the spline (x component).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>index of the node, <span class="tt">0 &lt;= i &lt; <a class="el" href="class_splines_1_1_spline1_d.html#a553095ff4eec441c9e8d97c4540ff8d4">num_points()</a></span> (not checked) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the <span class="tt">x</span> coordinate of the i-th node </dd></dl>
+
+</div>
+</div>
+<a id="a0f91f04ae6168614e503366021ab6321" name="a0f91f04ae6168614e503366021ab6321"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f91f04ae6168614e503366021ab6321">&#9670;&#160;</a></span>y_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a0f91f04ae6168614e503366021ab6321">Splines::Spline1D::y_begin</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return first node of the spline (y component).</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">y</span> value of the first node </dd></dl>
+
+</div>
+</div>
+<a id="aaa87617d652e8c41c10d0ca65667a3e2" name="aaa87617d652e8c41c10d0ca65667a3e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa87617d652e8c41c10d0ca65667a3e2">&#9670;&#160;</a></span>y_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#aaa87617d652e8c41c10d0ca65667a3e2">Splines::Spline1D::y_end</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return last node of the spline (y component).</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">y</span> value of the last node </dd></dl>
+
+</div>
+</div>
+<a id="af437031f1c50212d074609f7440c40a9" name="af437031f1c50212d074609f7440c40a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af437031f1c50212d074609f7440c40a9">&#9670;&#160;</a></span>y_max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#af437031f1c50212d074609f7440c40a9">Splines::Spline1D::y_max</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return y-maximum spline value (on the support point of the spline).</p>
+<dl class="section return"><dt>Returns</dt><dd>the maximum of the <span class="tt">y</span> values at the nodes </dd></dl>
+
+</div>
+</div>
+<a id="a493a6218691a677be6e57aa35a6129c1" name="a493a6218691a677be6e57aa35a6129c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a493a6218691a677be6e57aa35a6129c1">&#9670;&#160;</a></span>y_min()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a493a6218691a677be6e57aa35a6129c1">Splines::Spline1D::y_min</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return y-minumum spline value (on the support point of the spline).</p>
+<dl class="section return"><dt>Returns</dt><dd>the minimum of the <span class="tt">y</span> values at the nodes </dd></dl>
+
+</div>
+</div>
+<a id="a6cc5577276201a20a89b64f974e3f0f6" name="a6cc5577276201a20a89b64f974e3f0f6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6cc5577276201a20a89b64f974e3f0f6">&#9670;&#160;</a></span>y_node()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="el" href="class_splines_1_1_spline1_d.html#a6cc5577276201a20a89b64f974e3f0f6">Splines::Spline1D::y_node</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>i</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Return the i-th node of the spline (y component).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">i</td><td>index of the node, <span class="tt">0 &lt;= i &lt; <a class="el" href="class_splines_1_1_spline1_d.html#a553095ff4eec441c9e8d97c4540ff8d4">num_points()</a></span> (not checked) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the <span class="tt">y</span> value of the i-th node </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>include/Splines/<a class="el" href="_splines1_d_8hxx_source.html">Splines1D.hxx</a></li>
+<li>src/<b>Splines1D.cc</b></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

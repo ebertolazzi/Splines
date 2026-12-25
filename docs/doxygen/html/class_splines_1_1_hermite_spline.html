@@ -1,83 +1,457 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Splines: Splines::HermiteSpline Class Reference &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_splines_1_1_hermite_spline';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Splines::HermiteSpline Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="hermitespline-class-reference">
-<h1>HermiteSpline Class Reference<a class="headerlink" href="#hermitespline-class-reference" title="Link to this heading">¶</a></h1>
+<h1>HermiteSpline Class Reference<a class="headerlink" href="#hermitespline-class-reference" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Splines: Splines::HermiteSpline Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -105,30 +479,34 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="namespace_splines.html">Splines</a></li><li class="navelem"><a class="el" href="class_splines_1_1_hermite_spline.html">HermiteSpline</a></li>  </ul>
+<li class="navelem"><a href="namespace_splines.html">Splines</a></li><li class="navelem"><a href="class_splines_1_1_hermite_spline.html">HermiteSpline</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -136,186 +514,208 @@ $(function(){ initResizable(false); });
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="class_splines_1_1_hermite_spline-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">Splines::HermiteSpline Class Reference</div></div>
+  <div class="headertitle"><div class="title">Splines::HermiteSpline Class Reference<span class="mlabels"><span class="mlabel final">final</span></span></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Hermite <a class="el" href="class_splines_1_1_spline.html">Spline</a> Management Class.  
+<p>Hermite <a class="el" href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Spline</a> Management Class.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="_spline_hermite_8hxx_source.html">SplineHermite.hxx</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="_spline_hermite_8hxx_source.html">Splines/SplineHermite.hxx</a>&gt;</code></p>
 <div class="dynheader">
 Inheritance diagram for Splines::HermiteSpline:</div>
 <div class="dyncontent">
  <div class="center">
-  <img src="class_splines_1_1_hermite_spline.png" usemap="#Splines::HermiteSpline_map" alt=""/>
-  <map id="Splines::HermiteSpline_map" name="Splines::HermiteSpline_map">
-<area href="class_splines_1_1_cubic_spline_base.html" alt="Splines::CubicSplineBase" shape="rect" coords="0,56,155,80"/>
-<area href="class_splines_1_1_spline.html" alt="Splines::Spline" shape="rect" coords="0,0,155,24"/>
+  <img src="class_splines_1_1_hermite_spline.png" usemap="#Splines_3A_3AHermiteSpline_map" alt=""/>
+  <map id="Splines_3A_3AHermiteSpline_map" name="Splines_3A_3AHermiteSpline_map">
+<area href="class_splines_1_1_cubic_spline_base.html" title="Base class of the piecewise cubic splines." alt="Splines::CubicSplineBase" shape="rect" coords="0,56,155,80"/>
+<area href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines." alt="Splines::Spline" shape="rect" coords="0,0,155,24"/>
   </map>
 </div></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aa97c832866f904be01023fcc52c9ac24" id="r_aa97c832866f904be01023fcc52c9ac24"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa97c832866f904be01023fcc52c9ac24">HermiteSpline</a> (string const &amp;<a class="el" href="class_splines_1_1_spline.html#a98da3b1c417735358065c970cfd1e9f5">name</a>=&quot;HermiteSpline&quot;)</td></tr>
-<tr class="separator:aa97c832866f904be01023fcc52c9ac24"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3afeba16e78ca6c32ffde3a815132da" id="r_ad3afeba16e78ca6c32ffde3a815132da"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3afeba16e78ca6c32ffde3a815132da">~HermiteSpline</a> () override</td></tr>
-<tr class="separator:ad3afeba16e78ca6c32ffde3a815132da"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae8c4224081d368d86e758399e8fa3423" id="r_ae8c4224081d368d86e758399e8fa3423"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#a8804c503e6ef4487638d61b1c1a25f42">SplineType1D</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8c4224081d368d86e758399e8fa3423">type</a> () const override</td></tr>
-<tr class="memdesc:ae8c4224081d368d86e758399e8fa3423"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return spline type (as number)  <br /></td></tr>
-<tr class="separator:ae8c4224081d368d86e758399e8fa3423"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0aaee3a1537c84263a399154110b1949" id="r_a0aaee3a1537c84263a399154110b1949"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0aaee3a1537c84263a399154110b1949">build</a> () override</td></tr>
-<tr class="separator:a0aaee3a1537c84263a399154110b1949"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa33c95dc45323941a64af39a3bccf470" id="r_aa33c95dc45323941a64af39a3bccf470"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa33c95dc45323941a64af39a3bccf470">build</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const [], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const [], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>, <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>) override</td></tr>
-<tr class="separator:aa33c95dc45323941a64af39a3bccf470"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c32fb66039b73026eede63ac964653b" id="r_a7c32fb66039b73026eede63ac964653b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c32fb66039b73026eede63ac964653b">setup</a> (GenericContainer const &amp;gc) override</td></tr>
-<tr class="separator:a7c32fb66039b73026eede63ac964653b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_class_splines_1_1_cubic_spline_base"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_splines_1_1_cubic_spline_base')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="class_splines_1_1_cubic_spline_base.html">Splines::CubicSplineBase</a></td></tr>
-<tr class="memitem:ab665b0bafe3d760cc56db4213fcefd68 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab665b0bafe3d760cc56db4213fcefd68"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab665b0bafe3d760cc56db4213fcefd68">copy_spline</a> (<a class="el" href="class_splines_1_1_cubic_spline_base.html">CubicSplineBase</a> const &amp;S)</td></tr>
-<tr class="separator:ab665b0bafe3d760cc56db4213fcefd68 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab21d626511543bacac43dcc62f68730d inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab21d626511543bacac43dcc62f68730d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab21d626511543bacac43dcc62f68730d">yp_node</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i) const</td></tr>
-<tr class="separator:ab21d626511543bacac43dcc62f68730d inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f77b3266d3bccc94c08d13f1e047558 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a7f77b3266d3bccc94c08d13f1e047558"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a7f77b3266d3bccc94c08d13f1e047558">set_range</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmin, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmax)</td></tr>
-<tr class="separator:a7f77b3266d3bccc94c08d13f1e047558 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3cbd1ab4f0248dac2dcb09149a0b3711 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a3cbd1ab4f0248dac2dcb09149a0b3711"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a3cbd1ab4f0248dac2dcb09149a0b3711">reserve_external</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> n, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> *&amp;p_x, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> *&amp;p_y, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> *&amp;p_dy)</td></tr>
-<tr class="separator:a3cbd1ab4f0248dac2dcb09149a0b3711 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a358bf53a6e0ebc5e280370823bd35925 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a358bf53a6e0ebc5e280370823bd35925"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a358bf53a6e0ebc5e280370823bd35925">y_min_max</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> &amp;i_min_pos, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp;x_min_pos, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp;<a class="el" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a>, <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> &amp;i_max_pos, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp;x_max_pos, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp;<a class="el" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a>) const override</td></tr>
-<tr class="separator:a358bf53a6e0ebc5e280370823bd35925 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9e57d8dc177670c510d2f198e83e344f inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a9e57d8dc177670c510d2f198e83e344f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a9e57d8dc177670c510d2f198e83e344f">y_min_max</a> (vector&lt; <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> &gt; &amp;i_min_pos, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; &amp;x_min_pos, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; &amp;<a class="el" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a>, vector&lt; <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> &gt; &amp;i_max_pos, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; &amp;x_max_pos, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; &amp;<a class="el" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a>) const override</td></tr>
-<tr class="separator:a9e57d8dc177670c510d2f198e83e344f inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ea4b091d58bbae51008b2b8ee72d7fc inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a3ea4b091d58bbae51008b2b8ee72d7fc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a3ea4b091d58bbae51008b2b8ee72d7fc">write_to_stream</a> (ostream_type &amp;s) const override</td></tr>
-<tr class="separator:a3ea4b091d58bbae51008b2b8ee72d7fc inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab3bec7a8946f2709450b639170ddf684 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab3bec7a8946f2709450b639170ddf684"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab3bec7a8946f2709450b639170ddf684">clear</a> () override</td></tr>
-<tr class="separator:ab3bec7a8946f2709450b639170ddf684 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a895cfcf56f8755cf479bcefa19cd4b23 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a895cfcf56f8755cf479bcefa19cd4b23"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a895cfcf56f8755cf479bcefa19cd4b23">coeffs</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> cfs[], <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> nodes[], bool transpose=false) const override</td></tr>
-<tr class="separator:a895cfcf56f8755cf479bcefa19cd4b23 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2999b4cca4001e6a1604510e8d6d7b77 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a2999b4cca4001e6a1604510e8d6d7b77"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a2999b4cca4001e6a1604510e8d6d7b77">order</a> () const override</td></tr>
-<tr class="separator:a2999b4cca4001e6a1604510e8d6d7b77 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7b5d21049b6d538dabcf2c125890175c inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a7b5d21049b6d538dabcf2c125890175c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a7b5d21049b6d538dabcf2c125890175c">CubicSplineBase</a> (string const &amp;<a class="el" href="class_splines_1_1_spline.html#a98da3b1c417735358065c970cfd1e9f5">name</a>=&quot;CubicSplineBase&quot;)</td></tr>
-<tr class="separator:a7b5d21049b6d538dabcf2c125890175c inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a30850499c16d90f75b4c95cb7ebed4f5 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a30850499c16d90f75b4c95cb7ebed4f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a30850499c16d90f75b4c95cb7ebed4f5">eval</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:a30850499c16d90f75b4c95cb7ebed4f5 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa31c245cfd3c6abe6b92831aa027009b inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_aa31c245cfd3c6abe6b92831aa027009b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aa31c245cfd3c6abe6b92831aa027009b">D</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:aa31c245cfd3c6abe6b92831aa027009b inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a22d5dccfb4a11390c379206134deb4a6 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a22d5dccfb4a11390c379206134deb4a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a22d5dccfb4a11390c379206134deb4a6">DD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:a22d5dccfb4a11390c379206134deb4a6 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab6694659017ba6c048b3271fb75b596d inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab6694659017ba6c048b3271fb75b596d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab6694659017ba6c048b3271fb75b596d">DDD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:ab6694659017ba6c048b3271fb75b596d inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8235eca612fba13a0a081638487f5c80 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a8235eca612fba13a0a081638487f5c80"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a8235eca612fba13a0a081638487f5c80">DDDD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>) const override</td></tr>
-<tr class="separator:a8235eca612fba13a0a081638487f5c80 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a009a7e902154acbe7c63a61792c54e88 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a009a7e902154acbe7c63a61792c54e88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a009a7e902154acbe7c63a61792c54e88">DDDDD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>) const override</td></tr>
-<tr class="separator:a009a7e902154acbe7c63a61792c54e88 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6343163c603f13e931ccc1245d6ea6fd inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a6343163c603f13e931ccc1245d6ea6fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a6343163c603f13e931ccc1245d6ea6fd">id_eval</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:a6343163c603f13e931ccc1245d6ea6fd inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaf0fc83bfce4a5ae45b721e3deecbe14 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_aaf0fc83bfce4a5ae45b721e3deecbe14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aaf0fc83bfce4a5ae45b721e3deecbe14">id_D</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:aaf0fc83bfce4a5ae45b721e3deecbe14 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac96cfb2da69a2c7d99ab175fc9befa51 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_ac96cfb2da69a2c7d99ab175fc9befa51"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ac96cfb2da69a2c7d99ab175fc9befa51">id_DD</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:ac96cfb2da69a2c7d99ab175fc9befa51 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a879011327d8f2e7352db90cdd5bdcdd7 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a879011327d8f2e7352db90cdd5bdcdd7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a879011327d8f2e7352db90cdd5bdcdd7">id_DDD</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const override</td></tr>
-<tr class="separator:a879011327d8f2e7352db90cdd5bdcdd7 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a402d3c4ed7efae52a700644c9ff30fc2 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a402d3c4ed7efae52a700644c9ff30fc2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a402d3c4ed7efae52a700644c9ff30fc2">id_DDDD</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>) const override</td></tr>
-<tr class="separator:a402d3c4ed7efae52a700644c9ff30fc2 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a594ccfa4b69555c2d831646abc212dd1 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a594ccfa4b69555c2d831646abc212dd1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a594ccfa4b69555c2d831646abc212dd1">id_DDDDD</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>) const override</td></tr>
-<tr class="separator:a594ccfa4b69555c2d831646abc212dd1 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4f6006edbd241713e9a3441427323998 inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a4f6006edbd241713e9a3441427323998"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a4f6006edbd241713e9a3441427323998">build</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const x[], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> incx, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const y[], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> incy, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const yp[], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> incyp, <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> n)</td></tr>
-<tr class="separator:a4f6006edbd241713e9a3441427323998 inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a38e755321f75b7e2a568db56c407142a inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_a38e755321f75b7e2a568db56c407142a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a38e755321f75b7e2a568db56c407142a">build</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const x[], <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const y[], <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const yp[], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> n)</td></tr>
-<tr class="separator:a38e755321f75b7e2a568db56c407142a inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aea37c5ead14b80c9288d38829f51215d inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_aea37c5ead14b80c9288d38829f51215d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aea37c5ead14b80c9288d38829f51215d">build</a> (vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; const &amp;x, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; const &amp;y, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; const &amp;yp)</td></tr>
-<tr class="separator:aea37c5ead14b80c9288d38829f51215d inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acbb7ec9ddedf54901dfd9c29908611ac inherit pub_methods_class_splines_1_1_cubic_spline_base" id="r_acbb7ec9ddedf54901dfd9c29908611ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_cubic_spline_base.html#acbb7ec9ddedf54901dfd9c29908611ac">reserve</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> npts) override</td></tr>
-<tr class="separator:acbb7ec9ddedf54901dfd9c29908611ac inherit pub_methods_class_splines_1_1_cubic_spline_base"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="inherit_header pub_methods_class_splines_1_1_spline"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_class_splines_1_1_spline')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="class_splines_1_1_spline.html">Splines::Spline</a></td></tr>
-<tr class="memitem:abf0c16473fe51177afb5d3ec8e80c80b inherit pub_methods_class_splines_1_1_spline" id="r_abf0c16473fe51177afb5d3ec8e80c80b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#abf0c16473fe51177afb5d3ec8e80c80b">search</a> (std::pair&lt; <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; &amp;res) const</td></tr>
-<tr class="separator:abf0c16473fe51177afb5d3ec8e80c80b inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35040c875d89dd19984870464b301bc4 inherit pub_methods_class_splines_1_1_spline" id="r_a35040c875d89dd19984870464b301bc4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a35040c875d89dd19984870464b301bc4">Spline</a> (string const &amp;<a class="el" href="class_splines_1_1_spline.html#a98da3b1c417735358065c970cfd1e9f5">name</a>=&quot;Spline&quot;)</td></tr>
-<tr class="separator:a35040c875d89dd19984870464b301bc4 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ade42f06b129e46b59ed005d004458adb inherit pub_methods_class_splines_1_1_spline" id="r_ade42f06b129e46b59ed005d004458adb"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#ade42f06b129e46b59ed005d004458adb">~Spline</a> ()</td></tr>
-<tr class="separator:ade42f06b129e46b59ed005d004458adb inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a98da3b1c417735358065c970cfd1e9f5 inherit pub_methods_class_splines_1_1_spline" id="r_a98da3b1c417735358065c970cfd1e9f5"><td class="memItemLeft" align="right" valign="top">string const &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a98da3b1c417735358065c970cfd1e9f5">name</a> () const</td></tr>
-<tr class="separator:a98da3b1c417735358065c970cfd1e9f5 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a431472a7d4aa2a31a58abe297e786e96 inherit pub_methods_class_splines_1_1_spline" id="r_a431472a7d4aa2a31a58abe297e786e96"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a431472a7d4aa2a31a58abe297e786e96">is_closed</a> () const</td></tr>
-<tr class="separator:a431472a7d4aa2a31a58abe297e786e96 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54493db067c02d0c4c758609c45e0012 inherit pub_methods_class_splines_1_1_spline" id="r_a54493db067c02d0c4c758609c45e0012"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a54493db067c02d0c4c758609c45e0012">make_closed</a> ()</td></tr>
-<tr class="separator:a54493db067c02d0c4c758609c45e0012 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80ab8ff6188bc9be6a09152c19e88519 inherit pub_methods_class_splines_1_1_spline" id="r_a80ab8ff6188bc9be6a09152c19e88519"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a80ab8ff6188bc9be6a09152c19e88519">make_opened</a> ()</td></tr>
-<tr class="separator:a80ab8ff6188bc9be6a09152c19e88519 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1cdaf9ec387cbdb53faf6aca30d02997 inherit pub_methods_class_splines_1_1_spline" id="r_a1cdaf9ec387cbdb53faf6aca30d02997"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a1cdaf9ec387cbdb53faf6aca30d02997">is_bounded</a> () const</td></tr>
-<tr class="separator:a1cdaf9ec387cbdb53faf6aca30d02997 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4cb02493a9e83dd14f6aa79c2d1c9b80 inherit pub_methods_class_splines_1_1_spline" id="r_a4cb02493a9e83dd14f6aa79c2d1c9b80"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a4cb02493a9e83dd14f6aa79c2d1c9b80">make_unbounded</a> ()</td></tr>
-<tr class="separator:a4cb02493a9e83dd14f6aa79c2d1c9b80 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab4d4f0e173b89874c88240be3fb4464f inherit pub_methods_class_splines_1_1_spline" id="r_ab4d4f0e173b89874c88240be3fb4464f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#ab4d4f0e173b89874c88240be3fb4464f">make_bounded</a> ()</td></tr>
-<tr class="separator:ab4d4f0e173b89874c88240be3fb4464f inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad288fd41f0bfe53a72e515a224ae9684 inherit pub_methods_class_splines_1_1_spline" id="r_ad288fd41f0bfe53a72e515a224ae9684"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#ad288fd41f0bfe53a72e515a224ae9684">is_extended_constant</a> () const</td></tr>
-<tr class="separator:ad288fd41f0bfe53a72e515a224ae9684 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a136031149f0d37c34485aa4ab61a0fa1 inherit pub_methods_class_splines_1_1_spline" id="r_a136031149f0d37c34485aa4ab61a0fa1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a136031149f0d37c34485aa4ab61a0fa1">make_extended_constant</a> ()</td></tr>
-<tr class="separator:a136031149f0d37c34485aa4ab61a0fa1 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03b4785b5902ab438e4ba1d4d28accfc inherit pub_methods_class_splines_1_1_spline" id="r_a03b4785b5902ab438e4ba1d4d28accfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a03b4785b5902ab438e4ba1d4d28accfc">make_extended_not_constant</a> ()</td></tr>
-<tr class="separator:a03b4785b5902ab438e4ba1d4d28accfc inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad1e66a1760c8ad982a519f7908d86194 inherit pub_methods_class_splines_1_1_spline" id="r_ad1e66a1760c8ad982a519f7908d86194"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#ad1e66a1760c8ad982a519f7908d86194">num_points</a> () const</td></tr>
-<tr class="separator:ad1e66a1760c8ad982a519f7908d86194 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeaf6b5d949161b16a83327f07f29d738 inherit pub_methods_class_splines_1_1_spline" id="r_aeaf6b5d949161b16a83327f07f29d738"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#aeaf6b5d949161b16a83327f07f29d738">x_node</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i) const</td></tr>
-<tr class="separator:aeaf6b5d949161b16a83327f07f29d738 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad04ea5ac2576127cdc6a0c2146e69ffe inherit pub_methods_class_splines_1_1_spline" id="r_ad04ea5ac2576127cdc6a0c2146e69ffe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#ad04ea5ac2576127cdc6a0c2146e69ffe">y_node</a> (<a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i) const</td></tr>
-<tr class="separator:ad04ea5ac2576127cdc6a0c2146e69ffe inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5d0f819c0f569925c56eee9383d23f10 inherit pub_methods_class_splines_1_1_spline" id="r_a5d0f819c0f569925c56eee9383d23f10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a5d0f819c0f569925c56eee9383d23f10">x_begin</a> () const</td></tr>
-<tr class="separator:a5d0f819c0f569925c56eee9383d23f10 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c0de5d6d3170d0442270ffb10ae7bef inherit pub_methods_class_splines_1_1_spline" id="r_a7c0de5d6d3170d0442270ffb10ae7bef"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a7c0de5d6d3170d0442270ffb10ae7bef">y_begin</a> () const</td></tr>
-<tr class="separator:a7c0de5d6d3170d0442270ffb10ae7bef inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa0415b5f9ebaf4345be611b90bff48f7 inherit pub_methods_class_splines_1_1_spline" id="r_aa0415b5f9ebaf4345be611b90bff48f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#aa0415b5f9ebaf4345be611b90bff48f7">x_end</a> () const</td></tr>
-<tr class="separator:aa0415b5f9ebaf4345be611b90bff48f7 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1f42e77d3b33a4e7fc0d38aebafbdce3 inherit pub_methods_class_splines_1_1_spline" id="r_a1f42e77d3b33a4e7fc0d38aebafbdce3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a1f42e77d3b33a4e7fc0d38aebafbdce3">y_end</a> () const</td></tr>
-<tr class="separator:a1f42e77d3b33a4e7fc0d38aebafbdce3 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a87c61ebfd31ea70ae750cdda7923521a inherit pub_methods_class_splines_1_1_spline" id="r_a87c61ebfd31ea70ae750cdda7923521a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a87c61ebfd31ea70ae750cdda7923521a">x_min</a> () const</td></tr>
-<tr class="separator:a87c61ebfd31ea70ae750cdda7923521a inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0beca2555d5822f0c27f8bfb453d3d05 inherit pub_methods_class_splines_1_1_spline" id="r_a0beca2555d5822f0c27f8bfb453d3d05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a0beca2555d5822f0c27f8bfb453d3d05">x_max</a> () const</td></tr>
-<tr class="separator:a0beca2555d5822f0c27f8bfb453d3d05 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4598ed7723f0ad1584548f8a0c5431af inherit pub_methods_class_splines_1_1_spline" id="r_a4598ed7723f0ad1584548f8a0c5431af"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a> () const</td></tr>
-<tr class="separator:a4598ed7723f0ad1584548f8a0c5431af inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a147caa0838528810273af91f09bf46b2 inherit pub_methods_class_splines_1_1_spline" id="r_a147caa0838528810273af91f09bf46b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a> () const</td></tr>
-<tr class="separator:a147caa0838528810273af91f09bf46b2 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af3000785216d55f29dbfd442796d7fea inherit pub_methods_class_splines_1_1_spline" id="r_af3000785216d55f29dbfd442796d7fea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">build</a> (GenericContainer const &amp;gc)</td></tr>
-<tr class="separator:af3000785216d55f29dbfd442796d7fea inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3fb553efd748115cb428bf8433c4eae3 inherit pub_methods_class_splines_1_1_spline" id="r_a3fb553efd748115cb428bf8433c4eae3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a3fb553efd748115cb428bf8433c4eae3">build</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const x[], <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const y[], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> n)</td></tr>
-<tr class="separator:a3fb553efd748115cb428bf8433c4eae3 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a006b9d1017bd68ad2947ea5ba2ac9e9d inherit pub_methods_class_splines_1_1_spline" id="r_a006b9d1017bd68ad2947ea5ba2ac9e9d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a006b9d1017bd68ad2947ea5ba2ac9e9d">build</a> (vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; const &amp;x, vector&lt; <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &gt; const &amp;y)</td></tr>
-<tr class="separator:a006b9d1017bd68ad2947ea5ba2ac9e9d inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a24fdd3820d691037f31c9e4601dbfa5b inherit pub_methods_class_splines_1_1_spline" id="r_a24fdd3820d691037f31c9e4601dbfa5b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a24fdd3820d691037f31c9e4601dbfa5b">push_back</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> y)</td></tr>
-<tr class="separator:a24fdd3820d691037f31c9e4601dbfa5b inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a193ef70c736e16955750d666150ba1d4 inherit pub_methods_class_splines_1_1_spline" id="r_a193ef70c736e16955750d666150ba1d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a193ef70c736e16955750d666150ba1d4">drop_back</a> ()</td></tr>
-<tr class="separator:a193ef70c736e16955750d666150ba1d4 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c91c376e28463d2149fb9728f3d081a inherit pub_methods_class_splines_1_1_spline" id="r_a7c91c376e28463d2149fb9728f3d081a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a7c91c376e28463d2149fb9728f3d081a">set_origin</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x0)</td></tr>
-<tr class="separator:a7c91c376e28463d2149fb9728f3d081a inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb8366509ab6992274e763d4511fa023 inherit pub_methods_class_splines_1_1_spline" id="r_adb8366509ab6992274e763d4511fa023"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#adb8366509ab6992274e763d4511fa023">set_range</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmin, <a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmax)</td></tr>
-<tr class="separator:adb8366509ab6992274e763d4511fa023 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a53fc3d765e18422d72448680342ffbb4 inherit pub_methods_class_splines_1_1_spline" id="r_a53fc3d765e18422d72448680342ffbb4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a53fc3d765e18422d72448680342ffbb4">dump</a> (ostream_type &amp;s, <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> nintervals, char const header[]=&quot;x\ty&quot;) const</td></tr>
-<tr class="separator:a53fc3d765e18422d72448680342ffbb4 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1443415fc7194a0dc7a470b1c5563570 inherit pub_methods_class_splines_1_1_spline" id="r_a1443415fc7194a0dc7a470b1c5563570"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a1443415fc7194a0dc7a470b1c5563570">dump</a> (char const fname[], <a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> nintervals, char const header[]=&quot;x\ty&quot;) const</td></tr>
-<tr class="separator:a1443415fc7194a0dc7a470b1c5563570 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a26a374013f5751b6da2e97726dfa1009 inherit pub_methods_class_splines_1_1_spline" id="r_a26a374013f5751b6da2e97726dfa1009"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a26a374013f5751b6da2e97726dfa1009">operator()</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const</td></tr>
-<tr class="separator:a26a374013f5751b6da2e97726dfa1009 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1e535c0fb806e665f2fa20d77acfa3de inherit pub_methods_class_splines_1_1_spline" id="r_a1e535c0fb806e665f2fa20d77acfa3de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a1e535c0fb806e665f2fa20d77acfa3de">eval_D</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const</td></tr>
-<tr class="separator:a1e535c0fb806e665f2fa20d77acfa3de inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3763f7cf8c1090809dc58c5d5a7f9bec inherit pub_methods_class_splines_1_1_spline" id="r_a3763f7cf8c1090809dc58c5d5a7f9bec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a3763f7cf8c1090809dc58c5d5a7f9bec">eval_DD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const</td></tr>
-<tr class="separator:a3763f7cf8c1090809dc58c5d5a7f9bec inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a45f52cb16cf6cef77ab882cb7170e804 inherit pub_methods_class_splines_1_1_spline" id="r_a45f52cb16cf6cef77ab882cb7170e804"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a45f52cb16cf6cef77ab882cb7170e804">eval_DDD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const</td></tr>
-<tr class="separator:a45f52cb16cf6cef77ab882cb7170e804 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc73e70d2637c45cdb36aa6a1ba55c3e inherit pub_methods_class_splines_1_1_spline" id="r_acc73e70d2637c45cdb36aa6a1ba55c3e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#acc73e70d2637c45cdb36aa6a1ba55c3e">eval_DDDD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const</td></tr>
-<tr class="separator:acc73e70d2637c45cdb36aa6a1ba55c3e inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aba331446570d9d540d04947c145d924f inherit pub_methods_class_splines_1_1_spline" id="r_aba331446570d9d540d04947c145d924f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#aba331446570d9d540d04947c145d924f">eval_DDDDD</a> (<a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x) const</td></tr>
-<tr class="separator:aba331446570d9d540d04947c145d924f inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af51c77b5e8431f77c7fc3049cc801fbd inherit pub_methods_class_splines_1_1_spline" id="r_af51c77b5e8431f77c7fc3049cc801fbd"><td class="memItemLeft" align="right" valign="top">char const *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#af51c77b5e8431f77c7fc3049cc801fbd">type_name</a> () const</td></tr>
-<tr class="separator:af51c77b5e8431f77c7fc3049cc801fbd inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a057639e428f28b666c0d63bfed63084d inherit pub_methods_class_splines_1_1_spline" id="r_a057639e428f28b666c0d63bfed63084d"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a057639e428f28b666c0d63bfed63084d">info</a> () const</td></tr>
-<tr class="separator:a057639e428f28b666c0d63bfed63084d inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a75ef33bb6139f24d671fe45f78698019 inherit pub_methods_class_splines_1_1_spline" id="r_a75ef33bb6139f24d671fe45f78698019"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_splines_1_1_spline.html#a75ef33bb6139f24d671fe45f78698019">info</a> (ostream_type &amp;stream) const</td></tr>
-<tr class="separator:a75ef33bb6139f24d671fe45f78698019 inherit pub_methods_class_splines_1_1_spline"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa757f31dce0ed09f7cbcc24ddef1d50" id="r_aaa757f31dce0ed09f7cbcc24ddef1d50"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaa757f31dce0ed09f7cbcc24ddef1d50">HermiteSpline</a> (string_view name=&quot;HermiteSpline&quot;)</td></tr>
+<tr class="memitem:ad3afeba16e78ca6c32ffde3a815132da" id="r_ad3afeba16e78ca6c32ffde3a815132da"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad3afeba16e78ca6c32ffde3a815132da">~HermiteSpline</a> () override</td></tr>
+<tr class="memitem:ae8c4224081d368d86e758399e8fa3423" id="r_ae8c4224081d368d86e758399e8fa3423"><td class="memItemLeft"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a>&#160;</td><td class="memItemRight"><a class="el" href="#ae8c4224081d368d86e758399e8fa3423">type</a> () const override</td></tr>
+<tr class="memitem:a0aaee3a1537c84263a399154110b1949" id="r_a0aaee3a1537c84263a399154110b1949"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0aaee3a1537c84263a399154110b1949">build</a> () override</td></tr>
+<tr class="memitem:a0bd4ac4d1d99cf403357299792f90bbc" id="r_a0bd4ac4d1d99cf403357299792f90bbc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0bd4ac4d1d99cf403357299792f90bbc">reserve</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> npts) override</td></tr>
+<tr class="memitem:a3780a9aecdcc34ba58c7d19fafb495cd" id="r_a3780a9aecdcc34ba58c7d19fafb495cd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3780a9aecdcc34ba58c7d19fafb495cd">push_back</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y)</td></tr>
+<tr class="memitem:a7c32fb66039b73026eede63ac964653b" id="r_a7c32fb66039b73026eede63ac964653b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a7c32fb66039b73026eede63ac964653b">setup</a> (GenericContainer const &amp;gc) override</td></tr>
+<tr class="memitem:a0b293efbe615915f609d90f14a8c73b1" id="r_a0b293efbe615915f609d90f14a8c73b1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0b293efbe615915f609d90f14a8c73b1">build</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incx, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incy, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const yp[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incyp, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:a33b26188248147b0bec2e1f342fc5474" id="r_a33b26188248147b0bec2e1f342fc5474"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a33b26188248147b0bec2e1f342fc5474">build</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const yp[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const n)</td></tr>
+<tr class="memitem:aea37c5ead14b80c9288d38829f51215d" id="r_aea37c5ead14b80c9288d38829f51215d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aea37c5ead14b80c9288d38829f51215d">build</a> (vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;x, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;y, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;yp)</td></tr>
+<tr class="memitem:af3000785216d55f29dbfd442796d7fea" id="r_af3000785216d55f29dbfd442796d7fea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af3000785216d55f29dbfd442796d7fea">build</a> (GenericContainer const &amp;gc)</td></tr>
+<tr class="memitem:a3ed213068974f6358ef79d68096e15e6" id="r_a3ed213068974f6358ef79d68096e15e6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3ed213068974f6358ef79d68096e15e6">build</a> (string const &amp;file_name)</td></tr>
+<tr class="memitem:ac8761f35ec0d40b94353809811d1bfef" id="r_ac8761f35ec0d40b94353809811d1bfef"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:ac8761f35ec0d40b94353809811d1bfef template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac8761f35ec0d40b94353809811d1bfef">build</a> (VectorX const &amp;x, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incx, VectorY const &amp;y, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incy, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:a25e7486625761b0c59596da2e9f959b2" id="r_a25e7486625761b0c59596da2e9f959b2"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:a25e7486625761b0c59596da2e9f959b2 template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a25e7486625761b0c59596da2e9f959b2">build</a> (VectorX const &amp;x, VectorY const &amp;y, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:aa35d19627935bf244fffad277c820d6a" id="r_aa35d19627935bf244fffad277c820d6a"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:aa35d19627935bf244fffad277c820d6a template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa35d19627935bf244fffad277c820d6a">build</a> (VectorX const &amp;x, VectorY const &amp;y)</td></tr>
+<tr class="inherit_header pub_methods_class_splines_1_1_cubic_spline_base"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_splines_1_1_cubic_spline_base.html">Splines::CubicSplineBase</a></td></tr>
+<tr class="memitem:ab665b0bafe3d760cc56db4213fcefd68 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab665b0bafe3d760cc56db4213fcefd68"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab665b0bafe3d760cc56db4213fcefd68">copy_spline</a> (<a class="el" href="class_splines_1_1_cubic_spline_base.html#a5651fd87d62225e5a98f6a6219e1424b">CubicSplineBase</a> const &amp;S)</td></tr>
+<tr class="memitem:a7342cd694c1241efc870987c7a486cc0 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a7342cd694c1241efc870987c7a486cc0"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const *&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a7342cd694c1241efc870987c7a486cc0">yp_nodes</a> () const noexcept</td></tr>
+<tr class="memitem:a5cddbf34e924d7a642def1b63ccfa586 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a5cddbf34e924d7a642def1b63ccfa586"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a5cddbf34e924d7a642def1b63ccfa586">yp_node</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> i) const noexcept</td></tr>
+<tr class="memitem:acc6d97ee01ef060b68dfb62b30d6130b pub_methods_class_splines_1_1_cubic_spline_base" id="r_acc6d97ee01ef060b68dfb62b30d6130b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#acc6d97ee01ef060b68dfb62b30d6130b">set_range</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> xmin, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> xmax) override</td></tr>
+<tr class="memitem:a3cbd1ab4f0248dac2dcb09149a0b3711 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a3cbd1ab4f0248dac2dcb09149a0b3711"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a3cbd1ab4f0248dac2dcb09149a0b3711">reserve_external</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp;p_x, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp;p_y, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp;p_dy)</td></tr>
+<tr class="memitem:a358bf53a6e0ebc5e280370823bd35925 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a358bf53a6e0ebc5e280370823bd35925"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a358bf53a6e0ebc5e280370823bd35925">y_min_max</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &amp;i_min_pos, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp;x_min_pos, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp;y_min, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &amp;i_max_pos, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp;x_max_pos, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp;y_max) const override</td></tr>
+<tr class="memitem:a9e57d8dc177670c510d2f198e83e344f pub_methods_class_splines_1_1_cubic_spline_base" id="r_a9e57d8dc177670c510d2f198e83e344f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a9e57d8dc177670c510d2f198e83e344f">y_min_max</a> (vector&lt; <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &gt; &amp;i_min_pos, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; &amp;x_min_pos, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; &amp;y_min, vector&lt; <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &gt; &amp;i_max_pos, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; &amp;x_max_pos, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; &amp;y_max) const override</td></tr>
+<tr class="memitem:a3ea4b091d58bbae51008b2b8ee72d7fc pub_methods_class_splines_1_1_cubic_spline_base" id="r_a3ea4b091d58bbae51008b2b8ee72d7fc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a3ea4b091d58bbae51008b2b8ee72d7fc">write_to_stream</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s) const override</td></tr>
+<tr class="memitem:a1a339e6ce184be1e2fb1935680b0fc34 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a1a339e6ce184be1e2fb1935680b0fc34"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a1a339e6ce184be1e2fb1935680b0fc34">export_csv</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s) const</td></tr>
+<tr class="memitem:a7f94a7d923bd56b4283c1701df4582ea pub_methods_class_splines_1_1_cubic_spline_base" id="r_a7f94a7d923bd56b4283c1701df4582ea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a7f94a7d923bd56b4283c1701df4582ea">export_csv</a> (string_view fname) const</td></tr>
+<tr class="memitem:abbdc337ebbdc9ded366bd4e94306f28b pub_methods_class_splines_1_1_cubic_spline_base" id="r_abbdc337ebbdc9ded366bd4e94306f28b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#abbdc337ebbdc9ded366bd4e94306f28b">export_json</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s) const</td></tr>
+<tr class="memitem:a844c37abd9f1b426c683eb1e0d42192d pub_methods_class_splines_1_1_cubic_spline_base" id="r_a844c37abd9f1b426c683eb1e0d42192d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a844c37abd9f1b426c683eb1e0d42192d">export_json</a> (string_view fname) const</td></tr>
+<tr class="memitem:a4f3839249d5caa7aef793dc1eaf8f605 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a4f3839249d5caa7aef793dc1eaf8f605"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a4f3839249d5caa7aef793dc1eaf8f605">export_yaml</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s) const</td></tr>
+<tr class="memitem:a00295b5d5dc3f700103994a1308a0720 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a00295b5d5dc3f700103994a1308a0720"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a00295b5d5dc3f700103994a1308a0720">export_yaml</a> (string_view fname) const</td></tr>
+<tr class="memitem:ab3bec7a8946f2709450b639170ddf684 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab3bec7a8946f2709450b639170ddf684"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab3bec7a8946f2709450b639170ddf684">clear</a> () override</td></tr>
+<tr class="memitem:a895cfcf56f8755cf479bcefa19cd4b23 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a895cfcf56f8755cf479bcefa19cd4b23"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a895cfcf56f8755cf479bcefa19cd4b23">coeffs</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> cfs[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> nodes[], bool transpose=false) const override</td></tr>
+<tr class="memitem:a2999b4cca4001e6a1604510e8d6d7b77 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a2999b4cca4001e6a1604510e8d6d7b77"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a2999b4cca4001e6a1604510e8d6d7b77">order</a> () const override</td></tr>
+<tr class="memitem:a7b4ff7a20d24e8a608af608a5cfb2765 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a7b4ff7a20d24e8a608af608a5cfb2765"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a7b4ff7a20d24e8a608af608a5cfb2765">monotonicity</a> () const</td></tr>
+<tr class="memitem:a1db19b8e74183b59e96cd6d88c8d608a pub_methods_class_splines_1_1_cubic_spline_base" id="r_a1db19b8e74183b59e96cd6d88c8d608a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a1db19b8e74183b59e96cd6d88c8d608a">is_monotone</a> () const</td></tr>
+<tr class="memitem:af3000785216d55f29dbfd442796d7fea pub_methods_class_splines_1_1_cubic_spline_base" id="r_af3000785216d55f29dbfd442796d7fea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#af3000785216d55f29dbfd442796d7fea">build</a> (GenericContainer const &amp;gc)</td></tr>
+<tr class="memitem:a3ed213068974f6358ef79d68096e15e6 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a3ed213068974f6358ef79d68096e15e6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a3ed213068974f6358ef79d68096e15e6">build</a> (string const &amp;file_name)</td></tr>
+<tr class="memitem:ac8761f35ec0d40b94353809811d1bfef pub_methods_class_splines_1_1_cubic_spline_base" id="r_ac8761f35ec0d40b94353809811d1bfef"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:ac8761f35ec0d40b94353809811d1bfef pub_methods_class_splines_1_1_cubic_spline_base template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ac8761f35ec0d40b94353809811d1bfef">build</a> (VectorX const &amp;x, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incx, VectorY const &amp;y, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incy, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:a25e7486625761b0c59596da2e9f959b2 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a25e7486625761b0c59596da2e9f959b2"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:a25e7486625761b0c59596da2e9f959b2 pub_methods_class_splines_1_1_cubic_spline_base template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a25e7486625761b0c59596da2e9f959b2">build</a> (VectorX const &amp;x, VectorY const &amp;y, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:aa35d19627935bf244fffad277c820d6a pub_methods_class_splines_1_1_cubic_spline_base" id="r_aa35d19627935bf244fffad277c820d6a"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:aa35d19627935bf244fffad277c820d6a pub_methods_class_splines_1_1_cubic_spline_base template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aa35d19627935bf244fffad277c820d6a">build</a> (VectorX const &amp;x, VectorY const &amp;y)</td></tr>
+<tr class="memitem:a5651fd87d62225e5a98f6a6219e1424b pub_methods_class_splines_1_1_cubic_spline_base" id="r_a5651fd87d62225e5a98f6a6219e1424b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a5651fd87d62225e5a98f6a6219e1424b">CubicSplineBase</a> (string_view name=&quot;CubicSplineBase&quot;)</td></tr>
+<tr class="memitem:ac91c7b2249d1bf2958e191842a29002d pub_methods_class_splines_1_1_cubic_spline_base" id="r_ac91c7b2249d1bf2958e191842a29002d"><td class="memItemLeft">
+&#160;</td><td class="memItemRight"><b>~CubicSplineBase</b> () override</td></tr>
+<tr class="memdesc:ac91c7b2249d1bf2958e191842a29002d pub_methods_class_splines_1_1_cubic_spline_base"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Spline</a> destructor. <br /></td></tr>
+<tr class="memitem:a0fe60cf6ce9bb8da83c14dc80211fd3e pub_methods_class_splines_1_1_cubic_spline_base" id="r_a0fe60cf6ce9bb8da83c14dc80211fd3e"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a0fe60cf6ce9bb8da83c14dc80211fd3e">eval</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:ac89400ac931430cd1f60143873287582 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ac89400ac931430cd1f60143873287582"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ac89400ac931430cd1f60143873287582">D</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:ad6a4588dfdc9dd75f79466d4ba231399 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ad6a4588dfdc9dd75f79466d4ba231399"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ad6a4588dfdc9dd75f79466d4ba231399">DD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:a3cdeef86f7d608ae710277f0bfabf535 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a3cdeef86f7d608ae710277f0bfabf535"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a3cdeef86f7d608ae710277f0bfabf535">DDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:ab5376a3e0fbcfa397dd55841eef77c22 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab5376a3e0fbcfa397dd55841eef77c22"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab5376a3e0fbcfa397dd55841eef77c22">DDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const) const override</td></tr>
+<tr class="memitem:a818ba5aaf46acbc302ae44eb239751fd pub_methods_class_splines_1_1_cubic_spline_base" id="r_a818ba5aaf46acbc302ae44eb239751fd"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a818ba5aaf46acbc302ae44eb239751fd">DDDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const) const override</td></tr>
+<tr class="memitem:ab6a25e50f7506ee9040702f36604d375 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ab6a25e50f7506ee9040702f36604d375"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ab6a25e50f7506ee9040702f36604d375">D</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, 2 &gt; dd) const override</td></tr>
+<tr class="memitem:a778597b1b09d5ec698305d76a4ddccb0 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a778597b1b09d5ec698305d76a4ddccb0"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a778597b1b09d5ec698305d76a4ddccb0">DD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, 3 &gt; dd) const override</td></tr>
+<tr class="memitem:a0d5f70bed93507940be5d5c73c32157e pub_methods_class_splines_1_1_cubic_spline_base" id="r_a0d5f70bed93507940be5d5c73c32157e"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a0d5f70bed93507940be5d5c73c32157e">id_eval</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:aac72516935dd10dc64c9684c1056a758 pub_methods_class_splines_1_1_cubic_spline_base" id="r_aac72516935dd10dc64c9684c1056a758"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aac72516935dd10dc64c9684c1056a758">id_D</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:aac38233e74b5faff57c2d51e5bb3c599 pub_methods_class_splines_1_1_cubic_spline_base" id="r_aac38233e74b5faff57c2d51e5bb3c599"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aac38233e74b5faff57c2d51e5bb3c599">id_DD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:a5e0955f6bf86a3fbe8c5147ce4e45844 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a5e0955f6bf86a3fbe8c5147ce4e45844"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a5e0955f6bf86a3fbe8c5147ce4e45844">id_DDD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const ni, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const override</td></tr>
+<tr class="memitem:a5698e11b6f0661f8f94261ec2382b08d pub_methods_class_splines_1_1_cubic_spline_base" id="r_a5698e11b6f0661f8f94261ec2382b08d"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a5698e11b6f0661f8f94261ec2382b08d">id_DDDD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const) const override</td></tr>
+<tr class="memitem:ac8b05b73ec1b02f7e2dc3664a7dab009 pub_methods_class_splines_1_1_cubic_spline_base" id="r_ac8b05b73ec1b02f7e2dc3664a7dab009"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#ac8b05b73ec1b02f7e2dc3664a7dab009">id_DDDDD</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const) const override</td></tr>
+<tr class="memitem:aeead356f170289b46b0935662607ea4b pub_methods_class_splines_1_1_cubic_spline_base" id="r_aeead356f170289b46b0935662607ea4b"><td class="memItemLeft">autodiff::dual1st&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aeead356f170289b46b0935662607ea4b">eval</a> (autodiff::dual1st const &amp;x) const override</td></tr>
+<tr class="memitem:abe63dea6f1d7008ab4b3f332531a9c82 pub_methods_class_splines_1_1_cubic_spline_base" id="r_abe63dea6f1d7008ab4b3f332531a9c82"><td class="memItemLeft">autodiff::dual2nd&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#abe63dea6f1d7008ab4b3f332531a9c82">eval</a> (autodiff::dual2nd const &amp;x) const override</td></tr>
+<tr class="memitem:a0b293efbe615915f609d90f14a8c73b1 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a0b293efbe615915f609d90f14a8c73b1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a0b293efbe615915f609d90f14a8c73b1">build</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incx, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incy, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const yp[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incyp, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:a33b26188248147b0bec2e1f342fc5474 pub_methods_class_splines_1_1_cubic_spline_base" id="r_a33b26188248147b0bec2e1f342fc5474"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#a33b26188248147b0bec2e1f342fc5474">build</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y[], <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const yp[], <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const n)</td></tr>
+<tr class="memitem:aea37c5ead14b80c9288d38829f51215d pub_methods_class_splines_1_1_cubic_spline_base" id="r_aea37c5ead14b80c9288d38829f51215d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_cubic_spline_base.html#aea37c5ead14b80c9288d38829f51215d">build</a> (vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;x, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;y, vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;yp)</td></tr>
+<tr class="inherit_header pub_methods_class_splines_1_1_spline"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_splines_1_1_spline.html">Splines::Spline</a></td></tr>
+<tr class="memitem:a86448ec0f2b6eb699944ee7261542bc3 pub_methods_class_splines_1_1_spline" id="r_a86448ec0f2b6eb699944ee7261542bc3"><td class="memItemLeft">
+&#160;</td><td class="memItemRight"><b>Spline</b> (Spline const &amp;)=delete</td></tr>
+<tr class="memdesc:a86448ec0f2b6eb699944ee7261542bc3 pub_methods_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy construction is disabled. <br /></td></tr>
+<tr class="memitem:ad595bc331decb0d9fb137680e24d1226 pub_methods_class_splines_1_1_spline" id="r_ad595bc331decb0d9fb137680e24d1226"><td class="memItemLeft">
+<a class="el" href="class_splines_1_1_spline.html#a86448ec0f2b6eb699944ee7261542bc3">Spline</a> const &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="class_splines_1_1_spline.html#a86448ec0f2b6eb699944ee7261542bc3">Spline</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:ad595bc331decb0d9fb137680e24d1226 pub_methods_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy assignment is disabled. <br /></td></tr>
+<tr class="memitem:a519fa69075d88763dfba6c53ad23375a pub_methods_class_splines_1_1_spline" id="r_a519fa69075d88763dfba6c53ad23375a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a519fa69075d88763dfba6c53ad23375a">Spline</a> (string_view const name=&quot;Spline&quot;)</td></tr>
+<tr class="memitem:ac7ebd26e9bbe6f14ab4319315fa200d3 pub_methods_class_splines_1_1_spline" id="r_ac7ebd26e9bbe6f14ab4319315fa200d3"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ac7ebd26e9bbe6f14ab4319315fa200d3">~Spline</a> ()=default</td></tr>
+<tr class="memitem:a23c5a9d471d543f5890bef01a7722bbe pub_methods_class_splines_1_1_spline" id="r_a23c5a9d471d543f5890bef01a7722bbe"><td class="memItemLeft">string_view&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a23c5a9d471d543f5890bef01a7722bbe">name</a> () const noexcept</td></tr>
+<tr class="memitem:a57985d755acc49aef0a68ae3d671e914 pub_methods_class_splines_1_1_spline" id="r_a57985d755acc49aef0a68ae3d671e914"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a57985d755acc49aef0a68ae3d671e914">is_closed</a> () const noexcept</td></tr>
+<tr class="memitem:a54493db067c02d0c4c758609c45e0012 pub_methods_class_splines_1_1_spline" id="r_a54493db067c02d0c4c758609c45e0012"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a54493db067c02d0c4c758609c45e0012">make_closed</a> ()</td></tr>
+<tr class="memitem:a80ab8ff6188bc9be6a09152c19e88519 pub_methods_class_splines_1_1_spline" id="r_a80ab8ff6188bc9be6a09152c19e88519"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a80ab8ff6188bc9be6a09152c19e88519">make_opened</a> ()</td></tr>
+<tr class="memitem:a80fe73f6c390bbd0b83316994b152d36 pub_methods_class_splines_1_1_spline" id="r_a80fe73f6c390bbd0b83316994b152d36"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a80fe73f6c390bbd0b83316994b152d36">is_bounded</a> () const noexcept</td></tr>
+<tr class="memitem:a4cb02493a9e83dd14f6aa79c2d1c9b80 pub_methods_class_splines_1_1_spline" id="r_a4cb02493a9e83dd14f6aa79c2d1c9b80"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a4cb02493a9e83dd14f6aa79c2d1c9b80">make_unbounded</a> ()</td></tr>
+<tr class="memitem:ab4d4f0e173b89874c88240be3fb4464f pub_methods_class_splines_1_1_spline" id="r_ab4d4f0e173b89874c88240be3fb4464f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ab4d4f0e173b89874c88240be3fb4464f">make_bounded</a> ()</td></tr>
+<tr class="memitem:ade352963a8cdd902a93e05af1b42daab pub_methods_class_splines_1_1_spline" id="r_ade352963a8cdd902a93e05af1b42daab"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ade352963a8cdd902a93e05af1b42daab">is_extended_constant</a> () const noexcept</td></tr>
+<tr class="memitem:a136031149f0d37c34485aa4ab61a0fa1 pub_methods_class_splines_1_1_spline" id="r_a136031149f0d37c34485aa4ab61a0fa1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a136031149f0d37c34485aa4ab61a0fa1">make_extended_constant</a> ()</td></tr>
+<tr class="memitem:a03b4785b5902ab438e4ba1d4d28accfc pub_methods_class_splines_1_1_spline" id="r_a03b4785b5902ab438e4ba1d4d28accfc"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a03b4785b5902ab438e4ba1d4d28accfc">make_extended_not_constant</a> ()</td></tr>
+<tr class="memitem:afd143e7f07e2ac9955c29910b910d0ac pub_methods_class_splines_1_1_spline" id="r_afd143e7f07e2ac9955c29910b910d0ac"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#afd143e7f07e2ac9955c29910b910d0ac">empty</a> () const noexcept</td></tr>
+<tr class="memitem:a6a878ec4fbb773d7acc6ad971f357d21 pub_methods_class_splines_1_1_spline" id="r_a6a878ec4fbb773d7acc6ad971f357d21"><td class="memItemLeft"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a6a878ec4fbb773d7acc6ad971f357d21">num_points</a> () const noexcept</td></tr>
+<tr class="memitem:a642246f8d99887594d88033834df25e8 pub_methods_class_splines_1_1_spline" id="r_a642246f8d99887594d88033834df25e8"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const *&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a642246f8d99887594d88033834df25e8">x_nodes</a> () const noexcept</td></tr>
+<tr class="memitem:a49f4e46ff28b0b425788de1134ff6c40 pub_methods_class_splines_1_1_spline" id="r_a49f4e46ff28b0b425788de1134ff6c40"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const *&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a49f4e46ff28b0b425788de1134ff6c40">y_nodes</a> () const noexcept</td></tr>
+<tr class="memitem:a155f95be26a88c66c181074c1dbef6c8 pub_methods_class_splines_1_1_spline" id="r_a155f95be26a88c66c181074c1dbef6c8"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a155f95be26a88c66c181074c1dbef6c8">x_node</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const i) const noexcept</td></tr>
+<tr class="memitem:a0fb08c0fd7040f9024dc9711d270fc05 pub_methods_class_splines_1_1_spline" id="r_a0fb08c0fd7040f9024dc9711d270fc05"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a0fb08c0fd7040f9024dc9711d270fc05">y_node</a> (<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const i) const noexcept</td></tr>
+<tr class="memitem:ad0bc9d7146827dfa502d5be851f0e3cf pub_methods_class_splines_1_1_spline" id="r_ad0bc9d7146827dfa502d5be851f0e3cf"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ad0bc9d7146827dfa502d5be851f0e3cf">x_begin</a> () const noexcept</td></tr>
+<tr class="memitem:a0b16d5e70ddd7d5644e5b1f4e8918f55 pub_methods_class_splines_1_1_spline" id="r_a0b16d5e70ddd7d5644e5b1f4e8918f55"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a0b16d5e70ddd7d5644e5b1f4e8918f55">y_begin</a> () const noexcept</td></tr>
+<tr class="memitem:a5f56ef266820dd6d92576ac30d5c145b pub_methods_class_splines_1_1_spline" id="r_a5f56ef266820dd6d92576ac30d5c145b"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a5f56ef266820dd6d92576ac30d5c145b">x_end</a> () const noexcept</td></tr>
+<tr class="memitem:a30df50faf3267e54ac60df8a3af76e56 pub_methods_class_splines_1_1_spline" id="r_a30df50faf3267e54ac60df8a3af76e56"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a30df50faf3267e54ac60df8a3af76e56">y_end</a> () const noexcept</td></tr>
+<tr class="memitem:a229b6f3eb098c09c397c8c4f8be90df9 pub_methods_class_splines_1_1_spline" id="r_a229b6f3eb098c09c397c8c4f8be90df9"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a229b6f3eb098c09c397c8c4f8be90df9">x_min</a> () const noexcept</td></tr>
+<tr class="memitem:ad50e5bf3f809b4c71cd8d5ef91d76109 pub_methods_class_splines_1_1_spline" id="r_ad50e5bf3f809b4c71cd8d5ef91d76109"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ad50e5bf3f809b4c71cd8d5ef91d76109">x_max</a> () const noexcept</td></tr>
+<tr class="memitem:a4598ed7723f0ad1584548f8a0c5431af pub_methods_class_splines_1_1_spline" id="r_a4598ed7723f0ad1584548f8a0c5431af"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a> () const</td></tr>
+<tr class="memitem:a147caa0838528810273af91f09bf46b2 pub_methods_class_splines_1_1_spline" id="r_a147caa0838528810273af91f09bf46b2"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a> () const</td></tr>
+<tr class="memitem:af3000785216d55f29dbfd442796d7fea pub_methods_class_splines_1_1_spline" id="r_af3000785216d55f29dbfd442796d7fea"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">build</a> (GenericContainer const &amp;gc)</td></tr>
+<tr class="memitem:a3ed213068974f6358ef79d68096e15e6 pub_methods_class_splines_1_1_spline" id="r_a3ed213068974f6358ef79d68096e15e6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a3ed213068974f6358ef79d68096e15e6">build</a> (string const &amp;file_name)</td></tr>
+<tr class="memitem:ac8761f35ec0d40b94353809811d1bfef pub_methods_class_splines_1_1_spline" id="r_ac8761f35ec0d40b94353809811d1bfef"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:ac8761f35ec0d40b94353809811d1bfef pub_methods_class_splines_1_1_spline template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ac8761f35ec0d40b94353809811d1bfef">build</a> (VectorX const &amp;x, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incx, VectorY const &amp;y, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const incy, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:a25e7486625761b0c59596da2e9f959b2 pub_methods_class_splines_1_1_spline" id="r_a25e7486625761b0c59596da2e9f959b2"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:a25e7486625761b0c59596da2e9f959b2 pub_methods_class_splines_1_1_spline template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a25e7486625761b0c59596da2e9f959b2">build</a> (VectorX const &amp;x, VectorY const &amp;y, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> n)</td></tr>
+<tr class="memitem:aa35d19627935bf244fffad277c820d6a pub_methods_class_splines_1_1_spline" id="r_aa35d19627935bf244fffad277c820d6a"><td class="memTemplParams" colspan="2">template&lt;typename VectorX, typename VectorY&gt; </td></tr>
+<tr class="memitem:aa35d19627935bf244fffad277c820d6a pub_methods_class_splines_1_1_spline template"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#aa35d19627935bf244fffad277c820d6a">build</a> (VectorX const &amp;x, VectorY const &amp;y)</td></tr>
+<tr class="memitem:a1abb5f36823f570a8f4016856628f5d1 pub_methods_class_splines_1_1_spline" id="r_a1abb5f36823f570a8f4016856628f5d1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a1abb5f36823f570a8f4016856628f5d1">setup</a> (string const &amp;file_name)</td></tr>
+<tr class="memitem:a75b1ad4e9a36ef6ecec6843a8e4c4e49 pub_methods_class_splines_1_1_spline" id="r_a75b1ad4e9a36ef6ecec6843a8e4c4e49"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a75b1ad4e9a36ef6ecec6843a8e4c4e49">push_back</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x, <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const y)</td></tr>
+<tr class="memitem:a193ef70c736e16955750d666150ba1d4 pub_methods_class_splines_1_1_spline" id="r_a193ef70c736e16955750d666150ba1d4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a193ef70c736e16955750d666150ba1d4">drop_back</a> ()</td></tr>
+<tr class="memitem:a59f75baa484825e5e2b12725cc771665 pub_methods_class_splines_1_1_spline" id="r_a59f75baa484825e5e2b12725cc771665"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a59f75baa484825e5e2b12725cc771665">set_origin</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x0)</td></tr>
+<tr class="memitem:a09b1e0f5b1cd980987e02c4e45a13142 pub_methods_class_splines_1_1_spline" id="r_a09b1e0f5b1cd980987e02c4e45a13142"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a09b1e0f5b1cd980987e02c4e45a13142">dump</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;s, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const nintervals, string_view header=&quot;x\ty&quot;) const</td></tr>
+<tr class="memitem:a096a080db4e402e038ab463f8926f170 pub_methods_class_splines_1_1_spline" id="r_a096a080db4e402e038ab463f8926f170"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a096a080db4e402e038ab463f8926f170">dump</a> (string_view fname, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const nintervals, string_view header=&quot;x\ty&quot;) const</td></tr>
+<tr class="memitem:a490188f008a3c1140d5e07f9b770b270 pub_methods_class_splines_1_1_spline" id="r_a490188f008a3c1140d5e07f9b770b270"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a490188f008a3c1140d5e07f9b770b270 pub_methods_class_splines_1_1_spline template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a490188f008a3c1140d5e07f9b770b270">eval</a> (T const &amp;x) const</td></tr>
+<tr class="memitem:a8c890cb3bc8d7a1e008f5459a5f58199 pub_methods_class_splines_1_1_spline" id="r_a8c890cb3bc8d7a1e008f5459a5f58199"><td class="memTemplParams" colspan="2">template&lt;typename T&gt; </td></tr>
+<tr class="memitem:a8c890cb3bc8d7a1e008f5459a5f58199 pub_methods_class_splines_1_1_spline template"><td class="memItemLeft">auto&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a8c890cb3bc8d7a1e008f5459a5f58199">operator()</a> (T const &amp;x) const -&gt; decltype(<a class="el" href="class_splines_1_1_spline.html#ae70455117407925be26b33bb7be7a758">eval</a>(x))</td></tr>
+<tr class="memitem:a20b70f35c196c6c3b72195aacd84240e pub_methods_class_splines_1_1_spline" id="r_a20b70f35c196c6c3b72195aacd84240e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a20b70f35c196c6c3b72195aacd84240e">eval</a> (std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const &gt; x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; y) const</td></tr>
+<tr class="memitem:a375d016563b1395d2596c6db3c5b35df pub_methods_class_splines_1_1_spline" id="r_a375d016563b1395d2596c6db3c5b35df"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a375d016563b1395d2596c6db3c5b35df">D</a> (std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const &gt; x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; y) const</td></tr>
+<tr class="memitem:a842b6a9c163b3d1f8c21f4237a63a76f pub_methods_class_splines_1_1_spline" id="r_a842b6a9c163b3d1f8c21f4237a63a76f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a842b6a9c163b3d1f8c21f4237a63a76f">DD</a> (std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const &gt; x, std::span&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; y) const</td></tr>
+<tr class="memitem:a8862e58288ebece486f07b49f59a4c49 pub_methods_class_splines_1_1_spline" id="r_a8862e58288ebece486f07b49f59a4c49"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a8862e58288ebece486f07b49f59a4c49">operator()</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:ae5b72ca35285419366a3edb35badffa0 pub_methods_class_splines_1_1_spline" id="r_ae5b72ca35285419366a3edb35badffa0"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#ae5b72ca35285419366a3edb35badffa0">eval_D</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a46b5e35f7d50f58535d15d46aae9e5fb pub_methods_class_splines_1_1_spline" id="r_a46b5e35f7d50f58535d15d46aae9e5fb"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a46b5e35f7d50f58535d15d46aae9e5fb">eval_DD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:adc08271c19f060f75a32c64312c7bb85 pub_methods_class_splines_1_1_spline" id="r_adc08271c19f060f75a32c64312c7bb85"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#adc08271c19f060f75a32c64312c7bb85">eval_DDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:acf7d1c1a12731d8aa282fed77d20f69b pub_methods_class_splines_1_1_spline" id="r_acf7d1c1a12731d8aa282fed77d20f69b"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#acf7d1c1a12731d8aa282fed77d20f69b">eval_DDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:a5abcb9a7326d35c21ad6295a2fe764b3 pub_methods_class_splines_1_1_spline" id="r_a5abcb9a7326d35c21ad6295a2fe764b3"><td class="memItemLeft"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a5abcb9a7326d35c21ad6295a2fe764b3">eval_DDDDD</a> (<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const x) const</td></tr>
+<tr class="memitem:af51c77b5e8431f77c7fc3049cc801fbd pub_methods_class_splines_1_1_spline" id="r_af51c77b5e8431f77c7fc3049cc801fbd"><td class="memItemLeft">char const *&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#af51c77b5e8431f77c7fc3049cc801fbd">type_name</a> () const</td></tr>
+<tr class="memitem:a057639e428f28b666c0d63bfed63084d pub_methods_class_splines_1_1_spline" id="r_a057639e428f28b666c0d63bfed63084d"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a057639e428f28b666c0d63bfed63084d">info</a> () const</td></tr>
+<tr class="memitem:a75ef33bb6139f24d671fe45f78698019 pub_methods_class_splines_1_1_spline" id="r_a75ef33bb6139f24d671fe45f78698019"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a75ef33bb6139f24d671fe45f78698019">info</a> (<a class="el" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp;stream) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
+Additional Inherited Members</h2></td></tr>
+<tr class="inherit_header pro_methods_class_splines_1_1_spline"><td colspan="2">Protected Member Functions inherited from <a class="el" href="class_splines_1_1_spline.html">Splines::Spline</a></td></tr>
+<tr class="memitem:a397a2e323b497a4213e65b524019b8de pro_methods_class_splines_1_1_spline" id="r_a397a2e323b497a4213e65b524019b8de"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_splines_1_1_spline.html#a397a2e323b497a4213e65b524019b8de">copy_flags</a> (<a class="el" href="class_splines_1_1_spline.html#a86448ec0f2b6eb699944ee7261542bc3">Spline</a> const &amp;S)</td></tr>
+<tr class="inherit_header pro_attribs_class_splines_1_1_cubic_spline_base"><td colspan="2">Protected Attributes inherited from <a class="el" href="class_splines_1_1_cubic_spline_base.html">Splines::CubicSplineBase</a></td></tr>
+<tr class="memitem:a94b3f965c9122f031550180d55e257ed pro_attribs_class_splines_1_1_cubic_spline_base" id="r_a94b3f965c9122f031550180d55e257ed"><td class="memItemLeft">
+<a class="el" href="namespace_splines.html#a7b28b8a45be95fcf1f46686c3ce39c90">Malloc_real</a>&#160;</td><td class="memItemRight"><b>m_mem_cubic</b></td></tr>
+<tr class="memdesc:a94b3f965c9122f031550180d55e257ed pro_attribs_class_splines_1_1_cubic_spline_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">memory block holding <span class="tt">X</span>, <span class="tt">Y</span> and <span class="tt">Yp</span> <br /></td></tr>
+<tr class="memitem:ad4576e84c11486cd70361d0df9708384 pro_attribs_class_splines_1_1_cubic_spline_base" id="r_ad4576e84c11486cd70361d0df9708384"><td class="memItemLeft">
+<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&#160;</td><td class="memItemRight"><b>m_Yp</b> = nullptr</td></tr>
+<tr class="memdesc:ad4576e84c11486cd70361d0df9708384 pro_attribs_class_splines_1_1_cubic_spline_base"><td class="mdescLeft">&#160;</td><td class="mdescRight">first derivatives at the nodes <br /></td></tr>
+<tr class="memitem:abad2191d17a6c29bbf8571af2e0c3e90 pro_attribs_class_splines_1_1_cubic_spline_base" id="r_abad2191d17a6c29bbf8571af2e0c3e90"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>m_external_alloc</b> = false</td></tr>
+<tr class="memdesc:abad2191d17a6c29bbf8571af2e0c3e90 pro_attribs_class_splines_1_1_cubic_spline_base"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">true</span> if the arrays are externally allocated <br /></td></tr>
+<tr class="inherit_header pro_attribs_class_splines_1_1_spline"><td colspan="2">Protected Attributes inherited from <a class="el" href="class_splines_1_1_spline.html">Splines::Spline</a></td></tr>
+<tr class="memitem:a6e28dd4d529f1439d302fd29f9979a61 pro_attribs_class_splines_1_1_spline" id="r_a6e28dd4d529f1439d302fd29f9979a61"><td class="memItemLeft">
+string const&#160;</td><td class="memItemRight"><b>m_name</b></td></tr>
+<tr class="memdesc:a6e28dd4d529f1439d302fd29f9979a61 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">name of the spline <br /></td></tr>
+<tr class="memitem:a46352ff6a08a74612e99f8ba5ea7247c pro_attribs_class_splines_1_1_spline" id="r_a46352ff6a08a74612e99f8ba5ea7247c"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>m_curve_is_closed</b> = false</td></tr>
+<tr class="memdesc:a46352ff6a08a74612e99f8ba5ea7247c pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">true</span> if the abscissa is wrapped periodically <br /></td></tr>
+<tr class="memitem:a27bfc989f3ab0302a7506a17d0459097 pro_attribs_class_splines_1_1_spline" id="r_a27bfc989f3ab0302a7506a17d0459097"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>m_curve_can_extend</b> = true</td></tr>
+<tr class="memdesc:a27bfc989f3ab0302a7506a17d0459097 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">false</span> if the spline is marked as bounded <br /></td></tr>
+<tr class="memitem:a8643656645c1b7d5f6de2c6e27c65c35 pro_attribs_class_splines_1_1_spline" id="r_a8643656645c1b7d5f6de2c6e27c65c35"><td class="memItemLeft">
+bool&#160;</td><td class="memItemRight"><b>m_curve_extended_constant</b> = false</td></tr>
+<tr class="memdesc:a8643656645c1b7d5f6de2c6e27c65c35 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">true</span> if extrapolation is constant <br /></td></tr>
+<tr class="memitem:a78b7770f3c0acee4680164fa437ec806 pro_attribs_class_splines_1_1_spline" id="r_a78b7770f3c0acee4680164fa437ec806"><td class="memItemLeft">
+<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><b>m_npts</b> = 0</td></tr>
+<tr class="memdesc:a78b7770f3c0acee4680164fa437ec806 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">number of stored points <br /></td></tr>
+<tr class="memitem:aaa8deabe02f23c6cfa79dcf6a7578f8e pro_attribs_class_splines_1_1_spline" id="r_aaa8deabe02f23c6cfa79dcf6a7578f8e"><td class="memItemLeft">
+<a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>&#160;</td><td class="memItemRight"><b>m_npts_reserved</b> = 0</td></tr>
+<tr class="memdesc:aaa8deabe02f23c6cfa79dcf6a7578f8e pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">number of points that fit in the allocated memory <br /></td></tr>
+<tr class="memitem:acab8929b9488fc761ec29198e6741008 pro_attribs_class_splines_1_1_spline" id="r_acab8929b9488fc761ec29198e6741008"><td class="memItemLeft">
+<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&#160;</td><td class="memItemRight"><b>m_X</b> = nullptr</td></tr>
+<tr class="memdesc:acab8929b9488fc761ec29198e6741008 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">x-nodes (allocated in the derived class!) <br /></td></tr>
+<tr class="memitem:ac71d21d1ce24cf2e5744089c509df057 pro_attribs_class_splines_1_1_spline" id="r_ac71d21d1ce24cf2e5744089c509df057"><td class="memItemLeft">
+<a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&#160;</td><td class="memItemRight"><b>m_Y</b> = nullptr</td></tr>
+<tr class="memdesc:ac71d21d1ce24cf2e5744089c509df057 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">y-nodes (allocated in the derived class!) <br /></td></tr>
+<tr class="memitem:a9ec34c7128b75213a6a3fbb89b6cdf23 pro_attribs_class_splines_1_1_spline" id="r_a9ec34c7128b75213a6a3fbb89b6cdf23"><td class="memItemLeft">
+Utils::SearchInterval&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a>, <a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &gt;&#160;</td><td class="memItemRight"><b>m_search</b></td></tr>
+<tr class="memdesc:a9ec34c7128b75213a6a3fbb89b6cdf23 pro_attribs_class_splines_1_1_spline"><td class="mdescLeft">&#160;</td><td class="mdescRight">interval search engine on <span class="tt"><a class="el" href="class_splines_1_1_spline.html#acab8929b9488fc761ec29198e6741008" title="x-nodes (allocated in the derived class!)">m_X</a></span> <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Hermite <a class="el" href="class_splines_1_1_spline.html">Spline</a> Management Class. </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="aa97c832866f904be01023fcc52c9ac24" name="aa97c832866f904be01023fcc52c9ac24"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa97c832866f904be01023fcc52c9ac24">&#9670;&#160;</a></span>HermiteSpline()</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Hermite <a class="el" href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Spline</a> Management Class. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="aaa757f31dce0ed09f7cbcc24ddef1d50" name="aaa757f31dce0ed09f7cbcc24ddef1d50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa757f31dce0ed09f7cbcc24ddef1d50">&#9670;&#160;</a></span>HermiteSpline()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -326,17 +726,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">Splines::HermiteSpline::HermiteSpline </td>
           <td>(</td>
-          <td class="paramtype">string const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;HermiteSpline&quot;</span></td><td>)</td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>name</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;HermiteSpline&quot;</span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Build an empty spline of <code><a class="el" href="class_splines_1_1_hermite_spline.html" title="Hermite Spline Management Class.">HermiteSpline</a></code> type</p>
+<p>Build an empty spline of <span class="tt"><a class="el" href="class_splines_1_1_hermite_spline.html" title="Hermite Spline Management Class.">HermiteSpline</a></span> type</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">name</td><td>the name of the spline </td></tr>
@@ -364,17 +764,17 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p><a class="el" href="class_splines_1_1_spline.html">Spline</a> destructor. </p>
+<p><a class="el" href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Spline</a> destructor. </p>
 
 </div>
 </div>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a0aaee3a1537c84263a399154110b1949" name="a0aaee3a1537c84263a399154110b1949"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0aaee3a1537c84263a399154110b1949">&#9670;&#160;</a></span>build() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0aaee3a1537c84263a399154110b1949">&#9670;&#160;</a></span>build() <span class="overload">[1/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -391,18 +791,18 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Build a spline using internal stored data </p>
+<p>Finalize the spline. The derivatives <span class="tt">Yp</span> must have been provided (<span class="tt">build(x,y,yp,n)</span>, <span class="tt">build(x,y,yp)</span>, <span class="tt"><a class="el" href="#a7c32fb66039b73026eede63ac964653b">setup()</a></span> with <span class="tt">ypdata</span>, or external storage); data-only builds (<span class="tt">build(x,y)</span>, <span class="tt">push_back(x,y)</span>) leave <span class="tt">Yp</span> undefined and raise an error. </p>
 
-<p>Implements <a class="el" href="class_splines_1_1_spline.html#a211dc8867bf3cbf6ae7eab0f1f93e58b">Splines::Spline</a>.</p>
+<p>Reimplemented from <a class="el" href="class_splines_1_1_cubic_spline_base.html#a211dc8867bf3cbf6ae7eab0f1f93e58b">Splines::CubicSplineBase</a>.</p>
 
 </div>
 </div>
-<a id="aa33c95dc45323941a64af39a3bccf470" name="aa33c95dc45323941a64af39a3bccf470"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa33c95dc45323941a64af39a3bccf470">&#9670;&#160;</a></span>build() <span class="overload">[2/2]</span></h2>
+<a id="af3000785216d55f29dbfd442796d7fea" name="af3000785216d55f29dbfd442796d7fea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3000785216d55f29dbfd442796d7fea">&#9670;&#160;</a></span>build() <span class="overload">[2/9]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -411,50 +811,437 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void Splines::HermiteSpline::build </td>
+          <td class="memname">void <a class="el" href="class_splines_load_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Splines::Spline::build</a> </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>[], </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">GenericContainer const &amp;</td>          <td class="paramname"><span class="paramname"><em>gc</em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a></td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>[], </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a></td>          <td class="paramname"><span class="paramname"><em>incy</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline using data in <span class="tt">GenericContainer</span> (same as <a class="el" href="#a7c32fb66039b73026eede63ac964653b">setup()</a>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>data, see <a class="el" href="#a7c32fb66039b73026eede63ac964653b">setup( GenericContainer const &amp; )</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0b293efbe615915f609d90f14a8c73b1" name="a0b293efbe615915f609d90f14a8c73b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b293efbe615915f609d90f14a8c73b1">&#9670;&#160;</a></span>build() <span class="overload">[3/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_cubic_spline_base.html#a0b293efbe615915f609d90f14a8c73b1">Splines::CubicSplineBase::build</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>yp</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incyp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Build a spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incx</td><td>access elements as x[0], x[incx], x[2*incx],... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incy</td><td>access elements as y[0], y[incy], y[2*incy],... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">yp</td><td>vector of y-derivatives </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incyp</td><td>access elements as yp[0], yp[incyp], yp[2*incyp],... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>total number of points </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a33b26188248147b0bec2e1f342fc5474" name="a33b26188248147b0bec2e1f342fc5474"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33b26188248147b0bec2e1f342fc5474">&#9670;&#160;</a></span>build() <span class="overload">[4/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_cubic_spline_base.html#a0b293efbe615915f609d90f14a8c73b1">Splines::CubicSplineBase::build</a> </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>yp</em></span>[], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 <p>Build a spline.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">x</td><td>vector of x-coordinates </td></tr>
-    <tr><td class="paramname">incx</td><td>access elements as <code>x[0]</code>, <code>x[incx]</code>, <code>x[2*incx]</code>,... </td></tr>
-    <tr><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
-    <tr><td class="paramname">incy</td><td>access elements as <code>y[0]</code>, <code>y[incx]</code>, <code>y[2*incx]</code>,... </td></tr>
-    <tr><td class="paramname">n</td><td>total number of points </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">yp</td><td>vector of y'-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>total number of points </td></tr>
   </table>
   </dd>
 </dl>
 
-<p>Reimplemented from <a class="el" href="class_splines_1_1_spline.html#aa2c6dbcd9a7cae6508744962720bfd64">Splines::Spline</a>.</p>
+</div>
+</div>
+<a id="a3ed213068974f6358ef79d68096e15e6" name="a3ed213068974f6358ef79d68096e15e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ed213068974f6358ef79d68096e15e6">&#9670;&#160;</a></span>build() <span class="overload">[5/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_load_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Splines::Spline::build</a> </td>
+          <td>(</td>
+          <td class="paramtype">string const &amp;</td>          <td class="paramname"><span class="paramname"><em>file_name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline using data in a file <span class="tt">file_name</span> (same as <a class="el" href="#a7c32fb66039b73026eede63ac964653b">setup()</a>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">file_name</td><td>JSON, YAML or TOML file, see <a class="el" href="class_splines_1_1_spline.html#a1abb5f36823f570a8f4016856628f5d1">setup( string const &amp; )</a> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aea37c5ead14b80c9288d38829f51215d" name="aea37c5ead14b80c9288d38829f51215d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea37c5ead14b80c9288d38829f51215d">&#9670;&#160;</a></span>build() <span class="overload">[6/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_1_1_cubic_spline_base.html#a0b293efbe615915f609d90f14a8c73b1">Splines::CubicSplineBase::build</a> </td>
+          <td>(</td>
+          <td class="paramtype">vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">vector&lt; <a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>yp</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">yp</td><td>vector of y'-coordinates </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac8761f35ec0d40b94353809811d1bfef" name="ac8761f35ec0d40b94353809811d1bfef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8761f35ec0d40b94353809811d1bfef">&#9670;&#160;</a></span>build() <span class="overload">[7/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VectorX, typename VectorY&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_load_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Splines::Spline::build</a> </td>
+          <td>(</td>
+          <td class="paramtype">VectorX const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">VectorY const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>incy</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates (non-decreasing) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incx</td><td>access elements as <span class="tt">x[0]</span>, <span class="tt">x[incx]</span>, <span class="tt">x[2*incx]</span>,... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">incy</td><td>access elements as <span class="tt">y[0]</span>, <span class="tt">y[incy]</span>, <span class="tt">y[2*incy]</span>,... </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>total number of points </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the data are not valid for the spline type (e.g. decreasing <span class="tt">x</span>) </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa35d19627935bf244fffad277c820d6a" name="aa35d19627935bf244fffad277c820d6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa35d19627935bf244fffad277c820d6a">&#9670;&#160;</a></span>build() <span class="overload">[8/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VectorX, typename VectorY&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_load_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Splines::Spline::build</a> </td>
+          <td>(</td>
+          <td class="paramtype">VectorX const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">VectorY const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>container of x-coordinates (non-decreasing), with <span class="tt">size()</span> </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>container of y-coordinates, with <span class="tt">size()</span></td></tr>
+  </table>
+  </dd>
+</dl>
+<p>The number of points is <span class="tt">min(x.size(), y.size())</span>.</p>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the data are not valid for the spline type </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a25e7486625761b0c59596da2e9f959b2" name="a25e7486625761b0c59596da2e9f959b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25e7486625761b0c59596da2e9f959b2">&#9670;&#160;</a></span>build() <span class="overload">[9/9]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename VectorX, typename VectorY&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_splines_load_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Splines::Spline::build</a> </td>
+          <td>(</td>
+          <td class="paramtype">VectorX const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">VectorY const &amp;</td>          <td class="paramname"><span class="paramname"><em>y</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Build a spline.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>vector of x-coordinates (non-decreasing) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>vector of y-coordinates </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>total number of points </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if the data are not valid for the spline type </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3780a9aecdcc34ba58c7d19fafb495cd" name="a3780a9aecdcc34ba58c7d19fafb495cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3780a9aecdcc34ba58c7d19fafb495cd">&#9670;&#160;</a></span>push_back()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Splines::HermiteSpline::push_back </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Not available: a Hermite spline needs the derivative at each node. Always raises an error (use <span class="tt">build(x,y,yp,n)</span>).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>abscissa (ignored) </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>ordinate (ignored) </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>always </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0bd4ac4d1d99cf403357299792f90bbc" name="a0bd4ac4d1d99cf403357299792f90bbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bd4ac4d1d99cf403357299792f90bbc">&#9670;&#160;</a></span>reserve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Splines::HermiteSpline::reserve </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a></td>          <td class="paramname"><span class="paramname"><em>npts</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Allocate memory for <span class="tt">npts</span> points; <span class="tt">Yp</span> is filled with NaN so that a data-only build is detected by <span class="tt"><a class="el" href="#a0aaee3a1537c84263a399154110b1949">build()</a></span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">npts</td><td>number of points to allocate </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented from <a class="el" href="class_splines_1_1_cubic_spline_base.html#acbb7ec9ddedf54901dfd9c29908611ac">Splines::CubicSplineBase</a>.</p>
 
 </div>
 </div>
@@ -476,16 +1263,28 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Setup a spline using a <code>GenericContainer</code></p>
+<p>Setup a spline using a <span class="tt">GenericContainer</span></p>
 <ul>
-<li>gc("xdata") vector with the <code>x</code> coordinate of the data</li>
-<li>gc("ydata") vector with the <code>y</code> coordinate of the data</li>
-<li>gc("ypdata") vector with the <code>y</code> derivative of the data </li>
+<li>gc("xdata") vector with the <span class="tt">x</span> coordinate of the data</li>
+<li>gc("ydata") vector with the <span class="tt">y</span> coordinate of the data</li>
+<li>gc("ypdata") vector with the <span class="tt">y</span> derivative of the data</li>
 </ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gc</td><td>container with the data </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if a field is missing or the data are invalid </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p>Reimplemented from <a class="el" href="class_splines_1_1_spline.html#a49364931c6136450ed8ae62a09c259ee">Splines::Spline</a>.</p>
 
@@ -501,7 +1300,7 @@ Public Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespace_splines.html#a8804c503e6ef4487638d61b1c1a25f42">SplineType1D</a> Splines::HermiteSpline::type </td>
+          <td class="memname"><a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> Splines::HermiteSpline::type </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td> const</td>
@@ -509,25 +1308,24 @@ Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Return spline type (as number) </p>
+<dl class="section return"><dt>Returns</dt><dd>spline type SplineType1D::HERMITE </dd></dl>
 
 <p>Implements <a class="el" href="class_splines_1_1_spline.html#a542a9733acc8775ab5ca36a440ff7484">Splines::Spline</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/<a class="el" href="_spline_hermite_8hxx_source.html">SplineHermite.hxx</a></li>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/<b>SplineHermite.cc</b></li>
+<li>include/Splines/<a class="el" href="_spline_hermite_8hxx_source.html">SplineHermite.hxx</a></li>
+<li>src/<b>SplineHermite.cc</b></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -536,59 +1334,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen/html/class_splines_1_1_hermite_spline.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

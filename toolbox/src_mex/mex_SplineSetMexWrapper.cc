@@ -57,8 +57,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_1 "SplineSetMexWrapper( 'new' )"
 #define CMD MEX_ERROR_MESSAGE_1
 
-    UTILS_MEX_ASSERT( nrhs == 1, CMD ": expected 1 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 1, CMD ": expected 1 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
     arg_out_0 = Utils::mex_convert_ptr_to_mx<SplineSet>( new SplineSet() );
 
@@ -72,8 +72,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_2 "SplineSetMexWrapper( 'delete', OBJ )"
 #define CMD MEX_ERROR_MESSAGE_2
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     // Destroy the C++ object
     Utils::mex_destroy_object<SplineSet>( arg_in_1 );
@@ -88,8 +88,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_3 "SplineSetMexWrapper( 'build', OBJ, kinds, X, Y )"
 #define CMD MEX_ERROR_MESSAGE_3
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected NO output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 5, CMD ": expected 5 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected NO output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 5, CMD ": expected 5 input, nrhs = {}\n", nrhs );
 
     SplineSet * ptr = Utils::mex_convert_mx_to_ptr<SplineSet>( arg_in_1 );
 
@@ -97,7 +97,7 @@ namespace Splines
     real_type const * x = Utils::mex_vector_pointer( arg_in_3, n, CMD ": error in reading 'x'" );
     real_type const * y = Utils::mex_matrix_pointer( arg_in_4, nn, nspl, CMD ": error in reading 'y'" );
 
-    UTILS_MEX_ASSERT0( n == nn, CMD ": lenght of 'x' must be the number of rows of 'y'" );
+    Utils::mex_assert( n == nn, CMD ": lenght of 'x' must be the number of rows of 'y'" );
 
     std::vector<Splines::SplineType1D> types;
     types.reserve( nspl );
@@ -118,28 +118,28 @@ namespace Splines
         st = SplineType1D::VANLEER;
       else if ( tname == "pchip" )
         st = SplineType1D::PCHIP;
-      else if ( tname == "quintic" )
+      else if ( tname == "quintic_cubic" )
         st = SplineType1D::QUINTIC_CUBIC;
       else if ( tname == "quintic_akima" )
         st = SplineType1D::QUINTIC_AKIMA;
       else if ( tname == "quintic_vanleer" )
         st = SplineType1D::QUINTIC_VANLEER;
-      else if ( tname == "quintic_pchip" )
+      else if ( tname == "quintic" || tname == "quintic_pchip" )  // same default as C++
         st = SplineType1D::QUINTIC_PCHIP;
       else
       {
-        UTILS_MEX_ASSERT0(
+        Utils::mex_assert(
           false,
           CMD
           ": cell array of strings must contains the strings:\n"
-          "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic', 'quintic_akima', 'quintic_vanleer', 'quintic_pchip'" );
+          "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic' (= 'quintic_pchip'), 'quintic_cubic', 'quintic_akima', 'quintic_vanleer', 'quintic_pchip'" );
       }
       for ( mwSize i{ 0 }; i < nspl; ++i ) types.push_back( st );
     }
     else if ( mxIsCell( arg_in_2 ) )
     {
       mwSize const * dims{ mxGetDimensions( arg_in_2 ) };
-      UTILS_MEX_ASSERT(
+      Utils::mex_assert(
         dims[0] == nspl && dims[1] == 1,
         CMD ": third argument expected to be cell array {} x 1, found {} x {}\n",
         nspl,
@@ -149,7 +149,7 @@ namespace Splines
       for ( mwSize i{ 0 }; i < nspl; ++i )
       {
         mxArray const * cell = mxGetCell( arg_in_2, i );
-        UTILS_MEX_ASSERT0( mxIsChar( cell ), CMD ": third argument expected to be cell array of strings" );
+        Utils::mex_assert( mxIsChar( cell ), CMD ": third argument expected to be cell array of strings" );
         string                tname = mxArrayToString( cell );
         Splines::SplineType1D st;
         if ( tname == "constant" )
@@ -164,28 +164,28 @@ namespace Splines
           st = SplineType1D::VANLEER;
         else if ( tname == "pchip" )
           st = SplineType1D::PCHIP;
-        else if ( tname == "quintic" )
+        else if ( tname == "quintic_cubic" )
           st = SplineType1D::QUINTIC_CUBIC;
         else if ( tname == "quintic_akima" )
           st = SplineType1D::QUINTIC_AKIMA;
         else if ( tname == "quintic_vanleer" )
           st = SplineType1D::QUINTIC_VANLEER;
-        else if ( tname == "quintic_pchip" )
+        else if ( tname == "quintic" || tname == "quintic_pchip" )  // same default as C++
           st = SplineType1D::QUINTIC_PCHIP;
         else
         {
-          UTILS_MEX_ASSERT0(
+          Utils::mex_assert(
             false,
             CMD
             ": cell array of strings must contains the strings:\n"
-            "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic', 'quintic_akima', 'quintic_vanleer', 'quintic_pchip'" );
+            "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'pchip', 'quintic' (= 'quintic_pchip'), 'quintic_cubic', 'quintic_akima', 'quintic_vanleer', 'quintic_pchip'" );
         }
         types.push_back( st );
       }
     }
     else
     {
-      UTILS_MEX_ASSERT(
+      Utils::mex_assert(
         false,
         CMD
         ": third argument expected to be a string\n"
@@ -217,8 +217,8 @@ namespace Splines
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 #define EVALUATE_LOOP( CMD, OP )                                                                  \
-  UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );                    \
-  UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );                     \
+  Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );                    \
+  Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );                     \
                                                                                                   \
   SplineSet * ptr{ Utils::mex_convert_mx_to_ptr<SplineSet>( arg_in_1 ) };                         \
                                                                                                   \
@@ -274,8 +274,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_8 "tmin = SplineSetMexWrapper( 'tmin', OBJ )"
 #define CMD MEX_ERROR_MESSAGE_8
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSet * ptr{ Utils::mex_convert_mx_to_ptr<SplineSet>( arg_in_1 ) };
 
@@ -291,8 +291,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_9 "tmax = SplineSetMexWrapper('tmax',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_9
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     SplineSet * ptr{ Utils::mex_convert_mx_to_ptr<SplineSet>( arg_in_1 ) };
 
@@ -346,7 +346,7 @@ namespace Splines
 
     try
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_0 ), "First argument must be a string" );
+      Utils::mex_assert( mxIsChar( arg_in_0 ), "First argument must be a string" );
       mxGetString( arg_in_0, cmd, 256 );
       cmd_to_fun.at( cmd )( nlhs, plhs, nrhs, prhs );
     }

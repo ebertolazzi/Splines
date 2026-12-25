@@ -871,7 +871,7 @@ namespace Splines
      * \brief Evaluate first derivatives into std::vector
      *
      * \param[in]  x    Parameter value
-     * \param[out] vals Output vector (resized and filled with derivatives)
+     * \param[out] vals Output vector (resized to dim and filled with derivatives)
      */
     void eval_D( real_type const x, vector<real_type> & vals ) const
     {
@@ -882,6 +882,9 @@ namespace Splines
     /**
      * \brief Evaluate the second derivative of all the splines at `x` and
      *        store values in `vals`.
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals Output vector (resized to dim and filled with the derivatives)
      */
     void eval_DD( real_type const x, vector<real_type> & vals ) const
     {
@@ -892,6 +895,9 @@ namespace Splines
     /**
      * \brief Evaluate the third derivative of all the splines at `x` and
      *        store values in `vals`.
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals Output vector (resized to dim and filled with the derivatives)
      */
     void eval_DDD( real_type const x, vector<real_type> & vals ) const
     {
@@ -902,6 +908,9 @@ namespace Splines
     /**
      * \brief Evaluate the 4th derivative of all the splines at `x` and
      *        store values in `vals`.
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals Output vector (resized to dim and filled with the derivatives)
      */
     void eval_DDDD( real_type const x, vector<real_type> & vals ) const
     {
@@ -912,6 +921,9 @@ namespace Splines
     /**
      * \brief Evaluate the 5th derivative of all the splines at `x` and
      *        store values in `vals`.
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals Output vector (resized to dim and filled with the derivatives)
      */
     void eval_DDDDD( real_type const x, vector<real_type> & vals ) const
     {
@@ -935,26 +947,41 @@ namespace Splines
 
     /**
      * \brief Evaluate first derivatives at `x` and fill a `GenericContainer`
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals GenericContainer (set as vector of reals with dim elements)
      */
     void eval_D( real_type const x, GenericContainer & vals ) const { eval_D( x, vals.set_vec_real( m_dim ) ); }
 
     /**
      * \brief Evaluate second derivatives at `x` and fill a `GenericContainer`
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals GenericContainer (set as vector of reals with dim elements)
      */
     void eval_DD( real_type const x, GenericContainer & vals ) const { eval_DD( x, vals.set_vec_real( m_dim ) ); }
 
     /**
      * \brief Evaluate third derivatives at `x` and fill a `GenericContainer`
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals GenericContainer (set as vector of reals with dim elements)
      */
     void eval_DDD( real_type const x, GenericContainer & vals ) const { eval_DDD( x, vals.set_vec_real( m_dim ) ); }
 
     /**
      * \brief Evaluate 4th derivatives at `x` and fill a `GenericContainer`
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals GenericContainer (set as vector of reals with dim elements)
      */
     void eval_DDDD( real_type const x, GenericContainer & vals ) const { eval_DDDD( x, vals.set_vec_real( m_dim ) ); }
 
     /**
      * \brief Evaluate 5th derivatives at `x` and fill a `GenericContainer`
+     *
+     * \param[in]  x    Parameter value
+     * \param[out] vals GenericContainer (set as vector of reals with dim elements)
      */
     void eval_DDDDD( real_type const x, GenericContainer & vals ) const { eval_DDDDD( x, vals.set_vec_real( m_dim ) ); }
     ///@}
@@ -999,24 +1026,40 @@ namespace Splines
     /**
      * \brief Evaluate second derivative at `x` (x is a vector with many values)
      *        and fill a GenericContainer
+     *
+     * \param[in]  x    Vector of parameter values
+     * \param[out] vals GenericContainer (dim × x.size() matrix, column j holds the
+     *                  second derivatives of all components at `x[j]`)
      */
     void eval_DD( vec_real_type const & x, GenericContainer & vals ) const;
 
     /**
      * \brief Evaluate third derivative at `x` (x is a vector with many values)
      *        and fill a GenericContainer
+     *
+     * \param[in]  x    Vector of parameter values
+     * \param[out] vals GenericContainer (dim × x.size() matrix, column j holds the
+     *                  third derivatives of all components at `x[j]`)
      */
     void eval_DDD( vec_real_type const & x, GenericContainer & vals ) const;
 
     /**
      * \brief Evaluate 4th derivative at `x` (x is a vector with many values)
      *        and fill a GenericContainer
+     *
+     * \param[in]  x    Vector of parameter values
+     * \param[out] vals GenericContainer (dim × x.size() matrix, column j holds the
+     *                  4th derivatives of all components at `x[j]`)
      */
     void eval_DDDD( vec_real_type const & x, GenericContainer & vals ) const;
 
     /**
      * \brief Evaluate 5th derivative at `x` (x is a vector with many values)
      *        and fill a GenericContainer
+     *
+     * \param[in]  x    Vector of parameter values
+     * \param[out] vals GenericContainer (dim × x.size() matrix, column j holds the
+     *                  5th derivatives of all components at `x[j]`)
      */
     void eval_DDDDD( vec_real_type const & x, GenericContainer & vals ) const;
     ///@}

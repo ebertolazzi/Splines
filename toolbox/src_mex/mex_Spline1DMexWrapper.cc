@@ -57,10 +57,10 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_1 "Spline1DMexWrapper( 'new', kind )"
 #define CMD MEX_ERROR_MESSAGE_1
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
 
-    UTILS_MEX_ASSERT(
+    Utils::mex_assert(
       mxIsChar( arg_in_1 ),
       CMD ": second argument must be a string, found ``{}''\n",
       mxGetClassName( arg_in_1 ) );
@@ -84,21 +84,21 @@ namespace Splines
       ptr = new Splines::PchipSpline();
     else if ( tname == "hermite" )
       ptr = new Splines::HermiteSpline();
-    else if ( tname == "quintic" )
+    else if ( tname == "quintic" || tname == "quintic_pchip" )  // same default as C++
+      ptr = new Splines::QuinticSpline( Spline_sub_type::PCHIP );
+    else if ( tname == "quintic_cubic" )
       ptr = new Splines::QuinticSpline( Spline_sub_type::CUBIC );
     else if ( tname == "quintic_akima" )
       ptr = new Splines::QuinticSpline( Spline_sub_type::AKIMA );
     else if ( tname == "quintic_vanleer" )
       ptr = new Splines::QuinticSpline( Spline_sub_type::VANLEER );
-    else if ( tname == "quintic_pchip" )
-      ptr = new Splines::QuinticSpline( Spline_sub_type::PCHIP );
     else
     {
-      UTILS_MEX_ASSERT0(
+      Utils::mex_assert(
         false,
         CMD
         ": second argument must be one of the strings:\n"
-        "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'hermite', 'pchip', 'quintic', 'quintic_pchip', 'quintic_akima', 'quintic_vanleer'" );
+        "'constant', 'linear', 'cubic', 'akima', 'vanleer', 'hermite', 'pchip', 'quintic' (= 'quintic_pchip'), 'quintic_pchip', 'quintic_cubic', 'quintic_akima', 'quintic_vanleer'" );
     }
 
     arg_out_0 = Utils::mex_convert_ptr_to_mx<Spline>( ptr );
@@ -113,8 +113,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_2 "Spline1DMexWrapper( 'delete', OBJ )"
 #define CMD MEX_ERROR_MESSAGE_2
 
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 inputs, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
 
     // Destroy the C++ object
     Utils::mex_destroy_object<Spline>( arg_in_1 );
@@ -128,8 +128,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_3 "Spline1DMexWrapper('build',OBJ,[ x,y[,yp or subtype] or file])"
 #define CMD MEX_ERROR_MESSAGE_3
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected no output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3 || nrhs == 4 || nrhs == 5, CMD "expected 3, 4 or 5 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected no output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3 || nrhs == 4 || nrhs == 5, CMD "expected 3, 4 or 5 input, nrhs = {}\n", nrhs );
 
     mwSize            nx, ny;
     real_type const * x  = nullptr;
@@ -140,14 +140,14 @@ namespace Splines
     {
       x = Utils::mex_vector_pointer( arg_in_2, nx, CMD ": error in reading 'x'" );
       y = Utils::mex_vector_pointer( arg_in_3, ny, CMD ": error in reading 'y'" );
-      UTILS_MEX_ASSERT0( nx == ny, CMD ": lenght of 'x' must be the lenght of 'y'" );
+      Utils::mex_assert( nx == ny, CMD ": lenght of 'x' must be the lenght of 'y'" );
     }
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
     if ( nrhs == 3 )
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_2 ), CMD ": expected string for filename" );
+      Utils::mex_assert( mxIsChar( arg_in_2 ), CMD ": expected string for filename" );
       string file_name = mxArrayToString( arg_in_2 );
       ptr->build( file_name );
     }
@@ -155,7 +155,7 @@ namespace Splines
     {
       if ( mxIsChar( arg_in_4 ) )
       {
-        UTILS_MEX_ASSERT0( ptr->type() == SplineType1D::CUBIC, "subtype can be specified only for Cubic spline" );
+        Utils::mex_assert( ptr->type() == SplineType1D::CUBIC, "subtype can be specified only for Cubic spline" );
         string subtype = mxArrayToString( arg_in_4 );
         if ( ptr->type() == SplineType1D::CUBIC )
         {
@@ -181,7 +181,7 @@ namespace Splines
           }
           else
           {
-            UTILS_MEX_ASSERT(
+            Utils::mex_assert(
               false,
               CMD
               "subtype: {} must be in:\n"
@@ -192,24 +192,24 @@ namespace Splines
       }
       else
       {
-        UTILS_MEX_ASSERT0(
+        Utils::mex_assert(
           ptr->type() == SplineType1D::HERMITE,
           CMD ": yp can be specified only for Hermite type Spline" );
         mwSize nyp;
         yp = Utils::mex_vector_pointer( arg_in_4, nyp, CMD "error in reading 'yp'" );
-        UTILS_MEX_ASSERT0( ny == nyp, CMD ": lenght of 'yp' must be the lenght of 'y'" );
+        Utils::mex_assert( ny == nyp, CMD ": lenght of 'yp' must be the lenght of 'y'" );
       }
     }
     switch ( ptr->type() )
     {
       case SplineType1D::HERMITE:
-        UTILS_MEX_ASSERT0(
+        Utils::mex_assert(
           x != nullptr && y != nullptr && yp != nullptr,
           CMD ": something go wrong in reading x, y, or yp" );
         static_cast<HermiteSpline *>( ptr )->build( x, y, yp, static_cast<integer>( nx ) );
         break;
       default:
-        UTILS_MEX_ASSERT0( x != nullptr && y != nullptr, CMD ": something go wrong in reading x or y" );
+        Utils::mex_assert( x != nullptr && y != nullptr, CMD ": something go wrong in reading x or y" );
         ptr->build( x, y, static_cast<integer>( nx ) );
         break;
     }
@@ -223,8 +223,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_4 "degree = Spline1DMexWrapper('degree',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_4
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_int32( arg_out_0, ptr->order() - 1 );
 
@@ -238,8 +238,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_5 "order = Spline1DMexWrapper('order',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_5
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_int32( arg_out_0, ptr->order() );
 
@@ -253,8 +253,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_6 "[coeffs,nodes] = Spline1DMexWrapper('coeffs',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_6
 
-    UTILS_MEX_ASSERT( nlhs == 2, CMD ": expected 2 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 2, CMD ": expected 2 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -276,8 +276,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_7 "struct = Spline1DMexWrapper('y_min_max',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_7
 
-    UTILS_MEX_ASSERT( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1 || nlhs == 6, CMD ": expected 1 or 6 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
     if ( nlhs == 1 )
@@ -343,8 +343,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_8 "y = Spline1DMexWrapper('eval',OBJ,x)"
 #define CMD MEX_ERROR_MESSAGE_8
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -364,8 +364,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_9 "y'(x) = Spline1DMexWrapper('eval_D',OBJ,x)"
 #define CMD MEX_ERROR_MESSAGE_9
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -385,8 +385,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_10 "y''(x) = Spline1DMexWrapper('eval_DD',OBJ,x): "
 #define CMD MEX_ERROR_MESSAGE_10
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -406,8 +406,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_11 "y'''(x) = Spline1DMexWrapper('eval_DDD',OBJ,x): "
 #define CMD MEX_ERROR_MESSAGE_11
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -427,8 +427,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_12 "y''''(x) = Spline1DMexWrapper('eval_DDDD',OBJ,x)"
 #define CMD MEX_ERROR_MESSAGE_12
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -448,8 +448,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_13 "y'''''(x) = Spline1DMexWrapper('eval_DDDDD',OBJ,x): "
 #define CMD MEX_ERROR_MESSAGE_13
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 3, CMD ": expected 3 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
 
@@ -469,8 +469,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_14 "Spline1DMexWrapper('make_closed',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_14
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     ptr->make_closed();
@@ -485,8 +485,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_15 "Spline1DMexWrapper('make_opened',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_15
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     ptr->make_opened();
@@ -501,8 +501,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_16 "Spline1DMexWrapper('is_closed',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_16
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_closed() );
@@ -517,8 +517,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_17 "Spline1DMexWrapper('make_bounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_17
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     ptr->make_bounded();
@@ -533,8 +533,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_18 "Spline1DMexWrapper('make_unbounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_18
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     ptr->make_unbounded();
@@ -549,8 +549,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_19 "res = Spline1DMexWrapper('is_bounded',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_19
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_bounded() );
@@ -565,8 +565,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_20 "Spline1DMexWrapper('make_extended_constant',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_20
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     ptr->make_extended_constant();
@@ -581,8 +581,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_21 "Spline1DMexWrapper('make_extended_not_constant',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_21
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 0 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     ptr->make_extended_not_constant();
@@ -597,8 +597,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_22 "res = Spline1DMexWrapper('is_extended_constant',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_22
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_bool( arg_out_0, ptr->is_extended_constant() );
@@ -613,8 +613,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_23 "x = Spline1DMexWrapper('x_begin',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_23
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->x_begin() );
@@ -629,8 +629,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_24 "y = Spline1DMexWrapper('y_begin',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_24
 
-    UTILS_MEX_ASSERT( nlhs == 0, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 0, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->y_begin() );
@@ -645,8 +645,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_25 "x = Spline1DMexWrapper('x_end',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_25
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->x_end() );
@@ -661,8 +661,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_26 "y = Spline1DMexWrapper('y_end',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_26
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->y_end() );
@@ -677,8 +677,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_27 "x = Spline1DMexWrapper('x_min',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_27
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->x_min() );
@@ -693,8 +693,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_28 "y = Spline1DMexWrapper('y_min',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_28
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->y_min() );
@@ -709,8 +709,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_29 "x = Spline1DMexWrapper('x_max',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_29
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->x_max() );
@@ -725,8 +725,8 @@ namespace Splines
 #define MEX_ERROR_MESSAGE_30 "y = Spline1DMexWrapper('y_max',OBJ)"
 #define CMD MEX_ERROR_MESSAGE_30
 
-    UTILS_MEX_ASSERT( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
-    UTILS_MEX_ASSERT( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
+    Utils::mex_assert( nlhs == 1, CMD ": expected 1 output, nlhs = {}\n", nlhs );
+    Utils::mex_assert( nrhs == 2, CMD ": expected 2 input, nrhs = {}\n", nrhs );
 
     Spline * ptr = Utils::mex_convert_mx_to_ptr<Spline>( arg_in_1 );
     Utils::mex_set_scalar_value( arg_out_0, ptr->y_max() );
@@ -810,7 +810,7 @@ namespace Splines
 
     try
     {
-      UTILS_MEX_ASSERT0( mxIsChar( arg_in_0 ), "First argument must be a string" );
+      Utils::mex_assert( mxIsChar( arg_in_0 ), "First argument must be a string" );
       mxGetString( arg_in_0, cmd, 256 );
       cmd_to_fun.at( cmd )( nlhs, plhs, nrhs, prhs );
     }

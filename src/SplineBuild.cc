@@ -85,10 +85,12 @@ namespace Splines
       real_type w2    = std::abs( m_im1 - m_im2 ) + 0.5 * std::abs( m_im1 + m_im2 );
       real_type sum_w = w1 + w2;
 
-      if ( sum_w > 1e-12 )
+      // modified Akima (MATLAB makima): the average is used only when both weights vanish. The weighted formula
+      // is homogeneous in the weights, so no absolute threshold (which would depend on the scale of Y) is needed.
+      if ( sum_w > 0 )
         Yp[i] = ( w1 * m_im1 + w2 * m_i ) / sum_w;
       else
-        Yp[i] = 0.5 * ( m_im1 + m_i );  // stable fallback
+        Yp[i] = 0.5 * ( m_im1 + m_i );
       m_im2 = m_im1;
       m_im1 = m_i;
       m_i   = m_ip1;
@@ -209,61 +211,46 @@ namespace Splines
     }
 
     // ------------------------------------------------------------
-    // 2. Derivatives at interior points (Fritsch–Butland)
+    // 2. Derivatives at interior points (Fritsch–Butland, as MATLAB pchip and SciPy PchipInterpolator)
+    //    d_k = 0 if the adjacent secants have opposite signs (or one vanishes), otherwise
+    //    d_k = (w1 + w2) / ( w1/delta_{k-1} + w2/delta_k ),  w1 = 2 h_k + h_{k-1},  w2 = h_k + 2 h_{k-1}
+    //    where h_{k-1} is the left and h_k the right interval.
     // ------------------------------------------------------------
     for ( integer i = 1; i < n; ++i )
     {
       real_type const delL = delta[i - 1];
       real_type const delR = delta[i];
 
-      if ( delL == 0 || delR == 0 || delL * delR < 0 ) { Yp[i] = 0; }
+      if ( delL == 0 || delR == 0 || ( delL > 0 ) != ( delR > 0 ) ) { Yp[i] = 0; }
       else
       {
-        real_type const wL = h[i - 1];
-        real_type const wR = h[i];
+        real_type const hL = h[i - 1];
+        real_type const hR = h[i];
+        real_type const w1 = 2 * hR + hL;
+        real_type const w2 = hR + 2 * hL;
 
-        // weighted harmonic mean
-        Yp[i] = ( wL + wR ) / ( ( wL / delL ) + ( wR / delR ) );
+        Yp[i] = ( w1 + w2 ) / ( w1 / delL + w2 / delR );
       }
     }
 
     // ------------------------------------------------------------
-    // 3. Left boundary
+    // 3. End points: shape preserving three-point formula (Moler, Numerical Computing with MATLAB, ch. 3)
     // ------------------------------------------------------------
+    auto sgn = []( real_type x ) -> int { return ( x > 0 ) - ( x < 0 ); };
+
+    auto edge_derivative = [&sgn]( real_type h0, real_type h1, real_type d0, real_type d1 ) -> real_type
     {
-      real_type const h0 = h[0];
-      real_type const h1 = h[1];
-      real_type const d0 = delta[0];
-      real_type const d1 = delta[1];
+      real_type const d = ( ( 2 * h0 + h1 ) * d0 - h0 * d1 ) / ( h0 + h1 );
+      if ( sgn( d ) != sgn( d0 ) ) return 0;
+      if ( sgn( d0 ) != sgn( d1 ) && std::abs( d ) > 3 * std::abs( d0 ) ) return 3 * d0;
+      return d;
+    };
 
-      Yp[0] = ( ( 2 * h0 + h1 ) * d0 - h0 * d1 ) / ( h0 + h1 );
+    Yp[0] = edge_derivative( h[0], h[1], delta[0], delta[1] );
+    Yp[n] = edge_derivative( h[n - 1], h[n - 2], delta[n - 1], delta[n - 2] );
 
-      // monotonicity clamp
-      if ( Yp[0] * d0 <= 0 )
-        Yp[0] = 0;
-      else if ( std::abs( Yp[0] ) > 3 * std::abs( d0 ) )
-        Yp[0] = 3 * d0;
-    }
-
-    // ------------------------------------------------------------
-    // 4. Right boundary
-    // ------------------------------------------------------------
-    {
-      real_type const hn1 = h[n - 1];
-      real_type const hn2 = h[n - 2];
-      real_type const dn1 = delta[n - 1];
-      real_type const dn2 = delta[n - 2];
-
-      Yp[n] = ( ( 2 * hn1 + hn2 ) * dn1 - hn1 * dn2 ) / ( hn1 + hn2 );
-
-      // monotonicity clamp
-      if ( Yp[n] * dn1 <= 0 )
-        Yp[n] = 0;
-      else if ( std::abs( Yp[n] ) > 3 * std::abs( dn1 ) )
-        Yp[n] = 3 * dn1;
-    }
-
-    Hyman_filter( X, Y, Yp, npts );
+    // no Hyman_filter here: with the formulas above the result is already the reference one
+    // (the filter would be mathematically redundant; it stays available as public API)
   }
 
   void Quintic_build(
@@ -419,84 +406,115 @@ namespace Splines
   {
     SPLINE_assert( npts >= 2, "WENO_build requires at least 2 points" );
 
-    constexpr real_type eps = 1e-12;
+    // Nonuniform grid WENO derivative at the node x_i. Notation: h_k = X[k+1]-X[k], delta_k = secant of the
+    // interval k, f[.,.,.] = second divided difference.
+    //
+    //  - candidates D_0, D_1, D_2: derivative at x_i of the quadratic interpolants on the nodes {i-2,i-1,i},
+    //    {i-1,i,i+1}, {i,i+1,i+2} (exact for quadratics on any grid)
+    //  - linear weights gamma_k such that sum_k gamma_k D_k is the derivative at x_i of the quartic interpolant on
+    //    the 5 nodes. Both sides are linear functionals of the data, exact on 1, t, t^2 (t = x - x_i), so it is
+    //    enough to match t^3 and t^4. For the quadratic on the nodes {0,u,v} (t-coordinates) D(t^3) = -u v and
+    //    D(t^4) = -u v (u+v). With p_k = u v, S_k = u+v the conditions are
+    //        sum gamma_k = 1,   sum gamma_k p_k = 0,   sum gamma_k p_k S_k = 0
+    //    whose solution is gamma_k proportional to c_k/p_k, c = (S_2-S_1, S_0-S_2, S_1-S_0). With
+    //    a2 = x_i-x_{i-2}, a1 = x_i-x_{i-1}, b1 = x_{i+1}-x_i, b2 = x_{i+2}-x_i
+    //        q_0 = (a1+b2)/(a2 a1),  q_1 = (a2+a1+b1+b2)/(a1 b1),  q_2 = (a2+b1)/(b1 b2),  gamma_k = q_k/sum q.
+    //    All q_k are positive on any strictly increasing grid, hence gamma_k > 0 (no negative weights).
+    //    Uniform grid: gamma = (1/6, 2/3, 1/6).
+    //  - Jiang-Shu smoothness indicators beta_k = (w_k^2 f_k)^2, w_k = width of the stencil k, f_k = second
+    //    divided difference of the quadratic k (w_k^2 f_k = w_k * (difference of the two secants)), nonlinear
+    //    weights alpha_k = gamma_k/(eps+beta_k)^2. Everything is divided by sigma = max|delta| * (x_{i+2}-x_{i-2}),
+    //    which has the units of Y: beta_k/sigma^2 <= 4 is dimensionless, eps is relative, and the result is
+    //    invariant with respect to the scaling of X and Y.
+    //  - near the ends (and npts < 5) 3-point quadratic formulas: one-sided at the ends, central at the second
+    //    and the last but one node. Every node is exact for quadratic data. npts == 2: the secant.
+    //  - at the interior nodes the result is clamped between the two adjacent secants (Hyman-type clamp, exact for
+    //    quadratic data because the derivative of a quadratic at x_i lies between the derivatives at the midpoints
+    //    of the two adjacent intervals); the end nodes are not clamped.
+    // eps is large with respect to the usual WENO-JS 1e-6 on purpose: these beta_k contain only the second
+    // derivative term (no (f' h)^2 term common to the three stencils), so beta_k/sigma^2 ~ (h f''/f')^2 is already
+    // small on resolved smooth data, and with a tiny eps the nonlinear weights would move away from gamma and
+    // degrade the order to about 2. With eps = 1e-2 the weights stay close to gamma on smooth data (observed order
+    // 3-4) while a stencil crossing a jump (beta_k/sigma^2 of order 1) still gets a weight of order 1e-4*gamma.
+    constexpr real_type eps = 1e-2;
 
-    // --- Lambda: WENO5 derivative su 5 nodi non uniformi ---
-    auto weno5_derivative = [&]( real_type x[5], real_type y[5] ) -> real_type
+    std::vector<real_type> h( npts - 1 ), delta( npts - 1 );
+    for ( integer k = 0; k < npts - 1; ++k )
     {
-      real_type d0 = ( -3 * y[2] + 4 * y[3] - y[4] ) / ( x[4] - x[2] );
-      real_type d1 = ( y[3] - y[1] ) / ( x[3] - x[1] );
-      real_type d2 = ( 3 * y[2] - 4 * y[1] + y[0] ) / ( x[2] - x[0] );
+      h[k]     = X[k + 1] - X[k];
+      delta[k] = ( Y[k + 1] - Y[k] ) / h[k];
+    }
 
-      auto beta = [&]( real_type a, real_type b, real_type c, real_type dx ) -> real_type
-      {
-        real_type val = a - 2 * b + c;
-        return val * val / ( dx * dx );
-      };
+    if ( npts == 2 )
+    {
+      Yp[0] = Yp[1] = delta[0];
+      return;
+    }
 
-      real_type beta0 = beta( y[2], y[3], y[4], x[4] - x[2] );
-      real_type beta1 = beta( y[1], y[2], y[3], x[3] - x[1] );
-      real_type beta2 = beta( y[0], y[1], y[2], x[2] - x[0] );
+    // central three-point formula (derivative at x_i of the quadratic on i-1,i,i+1)
+    auto central = [&]( integer i ) -> real_type
+    { return ( delta[i - 1] * h[i] + delta[i] * h[i - 1] ) / ( h[i - 1] + h[i] ); };
 
-      constexpr real_type g0 = 0.1, g1 = 0.6, g2 = 0.3;
-      real_type           a0  = g0 / ( ( eps + beta0 ) * ( eps + beta0 ) );
-      real_type           a1  = g1 / ( ( eps + beta1 ) * ( eps + beta1 ) );
-      real_type           a2  = g2 / ( ( eps + beta2 ) * ( eps + beta2 ) );
-      real_type           sum = a0 + a1 + a2;
-      a0 /= sum;
-      a1 /= sum;
-      a2 /= sum;
+    // full 5-point WENO at the node i, 2 <= i <= npts-3
+    auto weno = [&]( integer i ) -> real_type
+    {
+      real_type const dm2 = delta[i - 2], dm1 = delta[i - 1], dp0 = delta[i], dp1 = delta[i + 1];
+      real_type const hL = h[i - 1], hR = h[i];
 
-      return a0 * d0 + a1 * d1 + a2 * d2;
+      real_type const sigma =
+        std::max( std::max( std::abs( dm2 ), std::abs( dm1 ) ), std::max( std::abs( dp0 ), std::abs( dp1 ) ) );
+      real_type const W = X[i + 2] - X[i - 2];
+      if ( sigma == 0 ) return 0;  // constant data
+
+      // candidates (derivative at x_i of the three quadratics)
+      real_type const w0 = X[i] - X[i - 2], w1 = X[i + 1] - X[i - 1], w2 = X[i + 2] - X[i];
+      real_type const D0 = dm1 + ( dm1 - dm2 ) / w0 * hL;
+      real_type const D1 = central( i );
+      real_type const D2 = dp0 - ( dp1 - dp0 ) / w2 * hR;
+
+      // linear weights from the grid (stencil widths normalized by W)
+      real_type const a2 = w0 / W, a1 = hL / W, b1 = hR / W, b2 = w2 / W;
+      real_type const q0 = ( a1 + b2 ) / ( a2 * a1 );
+      real_type const q1 = ( a2 + a1 + b1 + b2 ) / ( a1 * b1 );
+      real_type const q2 = ( a2 + b1 ) / ( b1 * b2 );
+      real_type const qs = q0 + q1 + q2;
+
+      // smoothness indicators relative to sigma^2
+      real_type const s    = sigma * W;
+      real_type const r0   = w0 * ( dm1 - dm2 ) / s;
+      real_type const r1   = w1 * ( dp0 - dm1 ) / s;
+      real_type const r2   = w2 * ( dp1 - dp0 ) / s;
+      real_type const e0   = eps + r0 * r0;
+      real_type const e1   = eps + r1 * r1;
+      real_type const e2   = eps + r2 * r2;
+      real_type const al0  = q0 / ( qs * e0 * e0 );
+      real_type const al1  = q1 / ( qs * e1 * e1 );
+      real_type const al2  = q2 / ( qs * e2 * e2 );
+      return ( al0 * D0 + al1 * D1 + al2 * D2 ) / ( al0 + al1 + al2 );
     };
 
-    // --- Lambda: fallback PCHIP/lineare ---
-    auto fallback = [&]( integer i ) -> real_type
-    {
-      if ( npts == 2 ) return ( Y[1] - Y[0] ) / ( X[1] - X[0] );
-      if ( npts == 3 )
-      {
-        if ( i == 0 ) return ( Y[1] - Y[0] ) / ( X[1] - X[0] );
-        if ( i == 1 ) return ( Y[2] - Y[0] ) / ( X[2] - X[0] );
-        return ( Y[2] - Y[1] ) / ( X[2] - X[1] );
-      }
-      if ( npts == 4 )
-      {
-        if ( i == 0 ) return ( Y[1] - Y[0] ) / ( X[1] - X[0] );
-        if ( i == 1 ) return ( Y[2] - Y[0] ) / ( X[2] - X[0] );
-        if ( i == 2 ) return ( Y[3] - Y[1] ) / ( X[3] - X[1] );
-        return ( Y[3] - Y[2] ) / ( X[3] - X[2] );
-      }
-      // bordi
-      integer im1 = std::max<integer>( 0, i - 1 );
-      integer ip1 = std::min<integer>( npts - 1, i + 1 );
-      return ( Y[ip1] - Y[im1] ) / ( X[ip1] - X[im1] );
-    };
-
-    // --- Lambda: Hyman clamp per monotonia ---
-    auto hyman_clamp = [&]( integer i, real_type d ) -> real_type
-    {
-      integer   im1  = std::max<integer>( 0, i - 1 );
-      integer   ip1  = std::min<integer>( npts - 1, i + 1 );
-      real_type dL   = ( Y[i] - Y[im1] ) / ( X[i] - X[im1] );
-      real_type dR   = ( Y[ip1] - Y[i] ) / ( X[ip1] - X[i] );
-      real_type dmin = std::min( dL, dR );
-      real_type dmax = std::max( dL, dR );
-      return std::min( std::max( d, dmin ), dmax );
-    };
-
-    // --- main loop ---
     for ( integer i = 0; i < npts; ++i )
     {
       real_type d;
-      if ( npts < 5 || i < 2 || i > npts - 3 ) { d = fallback( i ); }
-      else
-      {
-        real_type x5[5] = { X[i - 2], X[i - 1], X[i], X[i + 1], X[i + 2] };
-        real_type y5[5] = { Y[i - 2], Y[i - 1], Y[i], Y[i + 1], Y[i + 2] };
-        d               = weno5_derivative( x5, y5 );
+      if ( i == 0 )
+      {  // one-sided quadratic: delta_0 - f[0,1,2] h_0
+        d = delta[0] - ( delta[1] - delta[0] ) / ( X[2] - X[0] ) * h[0];
       }
-      Yp[i] = hyman_clamp( i, d );
+      else if ( i == npts - 1 )
+      {  // one-sided quadratic: delta_{n-2} + f[n-3,n-2,n-1] h_{n-2}
+        integer const k = npts - 2;
+        d               = delta[k] + ( delta[k] - delta[k - 1] ) / ( X[k + 1] - X[k - 1] ) * h[k];
+      }
+      else if ( npts < 5 || i < 2 || i > npts - 3 ) { d = central( i ); }
+      else { d = weno( i ); }
+
+      if ( i > 0 && i < npts - 1 )
+      {  // Hyman clamp between the two adjacent secants
+        real_type const dmin = std::min( delta[i - 1], delta[i] );
+        real_type const dmax = std::max( delta[i - 1], delta[i] );
+        d                    = std::min( std::max( d, dmin ), dmax );
+      }
+      Yp[i] = d;
     }
   }
 

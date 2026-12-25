@@ -1,89 +1,499 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Splines: Class Members - Functions &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
     <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
     <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen2/html/functions_func';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Author" href="../../author.html" />
-    <link rel="prev" title="Class Members" href="functions.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="functions.html" title="Class Members"
-             accesskey="P">previous</a> |
-          <a href="../../author.html" title="Author"
-             accesskey="N">next</a> |
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="next" title="Python bindings" href="../../python.html" />
+    <link rel="prev" title="Class Members" href="functions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Overview</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="pages.html">Related Pages</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="annotated_classes.html">Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
+<li class="toctree-l3 current active"><a class="reference internal" href="functions_class_members.html">Class Members</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index_MATLAB.html" class="nav-link">MATLAB toolbox</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Splines</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="annotated_classes.html" class="nav-link">Classes</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="functions_class_members.html" class="nav-link">Class Members</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Class Members - Functions</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="class-members-functions">
-<h1>Class Members - Functions<a class="headerlink" href="#class-members-functions" title="Link to this heading">¶</a></h1>
+<h1>Class Members - Functions<a class="headerlink" href="#class-members-functions" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Splines: Class Members - Functions</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -111,38 +521,44 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="doc-content">
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
 <div class="contents">
-<div class="textblock">Here is a list of all documented functions with links to the class documentation for each member:</div>
+<div class="textblock">Here is a list of all documented functions with links to the class documentation for each member:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="#index_x">X</a><div class="alphasepar"></div><a class="qindex" href="#index_y">Y</a><div class="alphasepar"></div><a class="qindex" href="#index_z">Z</a></div>
 
-<h3><a id="index_a" name="index_a"></a>- a -</h3><ul>
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
 <li>approximate_length()&#160;:&#160;<a class="el" href="class_base_hermite.html#af9e96141ba888728a5a2f96a7ad8b1ab">BaseHermite</a></li>
 </ul>
 
 
-<h3><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
 <li>base()&#160;:&#160;<a class="el" href="class_base_hermite.html#ad2b927475131a83a651ee8ab11b606e0">BaseHermite</a></li>
 <li>base5()&#160;:&#160;<a class="el" href="class_base_hermite.html#a772a6dfde3bfc4de8bb84daa017600e7">BaseHermite</a></li>
 <li>base5_D()&#160;:&#160;<a class="el" href="class_base_hermite.html#a6e4deddf2801aadd5609400d870b5a24">BaseHermite</a></li>
@@ -155,23 +571,22 @@ $(function(){ initResizable(false); });
 <li>base_DDD()&#160;:&#160;<a class="el" href="class_base_hermite.html#ae0c6142365a65285265753e5eac7ad8c">BaseHermite</a></li>
 <li>BaseHermite()&#160;:&#160;<a class="el" href="class_base_hermite.html#ae699eafdcbfc5575546dffe990ce84a7">BaseHermite</a></li>
 <li>bezier_to_hermite()&#160;:&#160;<a class="el" href="class_base_hermite.html#aa2bef69380a625daf55c251accae2fff">BaseHermite</a></li>
-<li>build()&#160;:&#160;<a class="el" href="class_spline1_d.html#a267092b89db97d5a5d16a4b2fc5831aa">Spline1D</a>, <a class="el" href="class_spline2_d.html#a5f3ee72fcf91ff0449c32f2e5732de5d">Spline2D</a>, <a class="el" href="class_spline_set.html#aa21def5286a17e8675cc41622067a78c">SplineSet</a></li>
+<li>build()&#160;:&#160;<a class="el" href="class_spline1_d.html#a267092b89db97d5a5d16a4b2fc5831aa">Spline1D</a>, <a class="el" href="class_spline2_d.html#abcdd4d4336b3ff756e5651e6d97e688e">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#ace1409c8dc5f5a57d3bb275187567fb9">Spline2Dblend</a>, <a class="el" href="class_spline_set.html#aa21def5286a17e8675cc41622067a78c">SplineSet</a></li>
 </ul>
 
 
-<h3><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
 <li>CatmullRom()&#160;:&#160;<a class="el" href="class_spline_vec.html#aa76e8152df0954f78a6fcefe31cc8c82">SplineVec</a></li>
 <li>centripetal()&#160;:&#160;<a class="el" href="class_spline_vec.html#a21f0f1141fe38eda9cd986aadd44a867">SplineVec</a></li>
 <li>chordal()&#160;:&#160;<a class="el" href="class_spline_vec.html#ade888279a13c8acafbe2a5de9a130962">SplineVec</a></li>
-<li>copyElement()&#160;:&#160;<a class="el" href="class_spline1_d.html#a5a213dfbb147f780b550ce13d07254e6">Spline1D</a>, <a class="el" href="class_spline2_d.html#a65ff0e0f5450de522c7edc8f2810c672">Spline2D</a>, <a class="el" href="class_spline_set.html#a7a5d25a63eb9a91f3e900244fc67071c">SplineSet</a>, <a class="el" href="class_spline_vec.html#acf71add147c58c486d7554e0ce36cb39">SplineVec</a></li>
 <li>curvature()&#160;:&#160;<a class="el" href="class_spline_vec.html#a714b8eeff99f13a4fe5a83829efa8f50">SplineVec</a></li>
 <li>curvature_D()&#160;:&#160;<a class="el" href="class_spline_vec.html#ad92bb07abc573bbfcc37d6ea11467cf6">SplineVec</a></li>
 <li>cut()&#160;:&#160;<a class="el" href="class_base_hermite.html#a3595d97bde82bc79434863dd670c1ea5">BaseHermite</a></li>
 </ul>
 
 
-<h3><a id="index_e" name="index_e"></a>- e -</h3><ul>
-<li>eval()&#160;:&#160;<a class="el" href="class_base_hermite.html#affcf7486d68d332f4299605566b4f40f">BaseHermite</a>, <a class="el" href="class_spline1_d.html#a7a533d318a19ad5a5546dd0eb1f2e8b1">Spline1D</a>, <a class="el" href="class_spline2_d.html#ae48bc88e40af5e35e8f0bb97c752bd71">Spline2D</a>, <a class="el" href="class_spline_set.html#a1f85042b6442bb38bfed10df0b760b00">SplineSet</a>, <a class="el" href="class_spline_vec.html#a1d2f8b6a1a7ad12d76936d35277c7419">SplineVec</a></li>
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>eval()&#160;:&#160;<a class="el" href="class_base_hermite.html#affcf7486d68d332f4299605566b4f40f">BaseHermite</a>, <a class="el" href="class_spline1_d.html#a7a533d318a19ad5a5546dd0eb1f2e8b1">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a3d4ec2fc729555825bd0dc8dee8a1e00">Spline1Dblend</a>, <a class="el" href="class_spline2_d.html#ae48bc88e40af5e35e8f0bb97c752bd71">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#a7ce95d1694466a80067d750e1b0f4b2f">Spline2Dblend</a>, <a class="el" href="class_spline_set.html#a1f85042b6442bb38bfed10df0b760b00">SplineSet</a>, <a class="el" href="class_spline_vec.html#a1d2f8b6a1a7ad12d76936d35277c7419">SplineVec</a></li>
 <li>eval5()&#160;:&#160;<a class="el" href="class_base_hermite.html#a2b3256ba606bbf0b556091a055dbe8d3">BaseHermite</a></li>
 <li>eval5_D()&#160;:&#160;<a class="el" href="class_base_hermite.html#a597989af93b472aea0168a20bb1e6e1c">BaseHermite</a></li>
 <li>eval5_DD()&#160;:&#160;<a class="el" href="class_base_hermite.html#af47dc4febad321481a627a973f61641f">BaseHermite</a></li>
@@ -179,31 +594,31 @@ $(function(){ initResizable(false); });
 <li>eval5_DDDD()&#160;:&#160;<a class="el" href="class_base_hermite.html#a55ab0a01f93e1899e2b3bef36fb1564e">BaseHermite</a></li>
 <li>eval5_DDDDD()&#160;:&#160;<a class="el" href="class_base_hermite.html#a56d53be9d488fcfaf92c124bf3cd31bd">BaseHermite</a></li>
 <li>eval_coeffs()&#160;:&#160;<a class="el" href="class_spline1_d.html#a58219a48d2a3f19028baf13893ba5100">Spline1D</a></li>
-<li>eval_D()&#160;:&#160;<a class="el" href="class_base_hermite.html#a890f1373154d1e687503bd793cab99d4">BaseHermite</a>, <a class="el" href="class_spline1_d.html#a2bd582a09893719a12513f7fd0c10d88">Spline1D</a>, <a class="el" href="class_spline_set.html#ada77a3e5d1e5d5e42eb0b2aa32b2b051">SplineSet</a>, <a class="el" href="class_spline_vec.html#a6ac301d500dd62796e66a416ba8f074f">SplineVec</a></li>
-<li>eval_DD()&#160;:&#160;<a class="el" href="class_base_hermite.html#aa9c3e204f2415026ad0513ca3f581d2b">BaseHermite</a>, <a class="el" href="class_spline1_d.html#af4290b63024b00bdad7285295018b28f">Spline1D</a>, <a class="el" href="class_spline_set.html#a85d6dec7f8ee1969b685550484051b61">SplineSet</a>, <a class="el" href="class_spline_vec.html#a0f95503f7aa47cc61f58afcfc17a5a9e">SplineVec</a></li>
-<li>eval_DDD()&#160;:&#160;<a class="el" href="class_base_hermite.html#ab1e4a4538a061b1c9964510cc0bc76af">BaseHermite</a>, <a class="el" href="class_spline1_d.html#a73ec70469bdcf6f23401f68b95d19c68">Spline1D</a>, <a class="el" href="class_spline_set.html#a7120498145483abc2c04d769b1a434e8">SplineSet</a>, <a class="el" href="class_spline_vec.html#a26637f4867a508c51496c0c7db8551c0">SplineVec</a></li>
-<li>eval_DDDD()&#160;:&#160;<a class="el" href="class_spline1_d.html#a806c1e671df6eb7538673bb43b6b086d">Spline1D</a></li>
-<li>eval_DDDDD()&#160;:&#160;<a class="el" href="class_spline1_d.html#a4cf8480933b70257ff2b3ad4e609d088">Spline1D</a></li>
-<li>eval_Dx()&#160;:&#160;<a class="el" href="class_spline2_d.html#a22210d67664341808b2ea91d6b4be23c">Spline2D</a></li>
-<li>eval_Dxx()&#160;:&#160;<a class="el" href="class_spline2_d.html#a985eabf9a06c5295f929c2556df74861">Spline2D</a></li>
-<li>eval_Dxy()&#160;:&#160;<a class="el" href="class_spline2_d.html#a9ba9cabd885ca1967201549c7da65921">Spline2D</a></li>
-<li>eval_Dy()&#160;:&#160;<a class="el" href="class_spline2_d.html#ac67031864576a724abefd3feddef16f9">Spline2D</a></li>
-<li>eval_Dyy()&#160;:&#160;<a class="el" href="class_spline2_d.html#a2fa2f49589756f4c1c00f65ebeb91952">Spline2D</a></li>
+<li>eval_D()&#160;:&#160;<a class="el" href="class_base_hermite.html#a890f1373154d1e687503bd793cab99d4">BaseHermite</a>, <a class="el" href="class_spline1_d.html#a2bd582a09893719a12513f7fd0c10d88">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#ab8c44062c2d0ba7ee3fbbd651eac77a4">Spline1Dblend</a>, <a class="el" href="class_spline_set.html#ada77a3e5d1e5d5e42eb0b2aa32b2b051">SplineSet</a>, <a class="el" href="class_spline_vec.html#a6ac301d500dd62796e66a416ba8f074f">SplineVec</a></li>
+<li>eval_DD()&#160;:&#160;<a class="el" href="class_base_hermite.html#aa9c3e204f2415026ad0513ca3f581d2b">BaseHermite</a>, <a class="el" href="class_spline1_d.html#af4290b63024b00bdad7285295018b28f">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a57b32dd49e11fc82dc049a6cea8bf7d5">Spline1Dblend</a>, <a class="el" href="class_spline_set.html#a85d6dec7f8ee1969b685550484051b61">SplineSet</a>, <a class="el" href="class_spline_vec.html#a0f95503f7aa47cc61f58afcfc17a5a9e">SplineVec</a></li>
+<li>eval_DDD()&#160;:&#160;<a class="el" href="class_base_hermite.html#ab1e4a4538a061b1c9964510cc0bc76af">BaseHermite</a>, <a class="el" href="class_spline1_d.html#a73ec70469bdcf6f23401f68b95d19c68">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a3f5980a6373a0f2dbd3088aa49c219b7">Spline1Dblend</a>, <a class="el" href="class_spline_set.html#a7120498145483abc2c04d769b1a434e8">SplineSet</a>, <a class="el" href="class_spline_vec.html#a26637f4867a508c51496c0c7db8551c0">SplineVec</a></li>
+<li>eval_DDDD()&#160;:&#160;<a class="el" href="class_spline1_d.html#a806c1e671df6eb7538673bb43b6b086d">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a1e96636b4364752d5293aaed18449474">Spline1Dblend</a></li>
+<li>eval_DDDDD()&#160;:&#160;<a class="el" href="class_spline1_d.html#a4cf8480933b70257ff2b3ad4e609d088">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a361617ba11568d7fd8c7d30e4b8b49e4">Spline1Dblend</a></li>
+<li>eval_Dx()&#160;:&#160;<a class="el" href="class_spline2_d.html#a22210d67664341808b2ea91d6b4be23c">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#a1cdf21e01ba2259a0f9027bbdce14826">Spline2Dblend</a></li>
+<li>eval_Dxx()&#160;:&#160;<a class="el" href="class_spline2_d.html#a985eabf9a06c5295f929c2556df74861">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#af1e0b29334810ba7f99824140756fc54">Spline2Dblend</a></li>
+<li>eval_Dxy()&#160;:&#160;<a class="el" href="class_spline2_d.html#a9ba9cabd885ca1967201549c7da65921">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#a03b8424a9e01c17655f82c835b3e2d0a">Spline2Dblend</a></li>
+<li>eval_Dy()&#160;:&#160;<a class="el" href="class_spline2_d.html#ac67031864576a724abefd3feddef16f9">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#af5bd3888cb16d23cc4144249f5bab0df">Spline2Dblend</a></li>
+<li>eval_Dyy()&#160;:&#160;<a class="el" href="class_spline2_d.html#a2fa2f49589756f4c1c00f65ebeb91952">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#a74a1820b1042c801a0e4fa71964e3e79">Spline2Dblend</a></li>
 <li>eval_y_min_max()&#160;:&#160;<a class="el" href="class_spline1_d.html#abc98272afe43e90f4b06cb4cdd1cf7c6">Spline1D</a></li>
 </ul>
 
 
-<h3><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
 <li>get_knots()&#160;:&#160;<a class="el" href="class_spline_vec.html#a1d95a689ca03b3592d89e470031a27b0">SplineVec</a></li>
 </ul>
 
 
-<h3><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
 <li>hermite_to_bezier()&#160;:&#160;<a class="el" href="class_base_hermite.html#a5aa25416babf322cb0ee9546dc462178">BaseHermite</a></li>
 </ul>
 
 
-<h3><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
 <li>is_bounded()&#160;:&#160;<a class="el" href="class_spline1_d.html#a2bb9b346ec5f98aa368ed5c11d76730a">Spline1D</a></li>
 <li>is_closed()&#160;:&#160;<a class="el" href="class_spline1_d.html#a06decdeb03033ed05a9e12c4432332d0">Spline1D</a></li>
 <li>is_extended_constant()&#160;:&#160;<a class="el" href="class_spline1_d.html#a35dcebbc4a793a8a98d5f5f0f905c621">Spline1D</a></li>
@@ -214,12 +629,19 @@ $(function(){ initResizable(false); });
 </ul>
 
 
-<h3><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
 <li>knots()&#160;:&#160;<a class="el" href="class_spline_vec.html#a517d7f506a0ab2dfa096b94c4adb8ab3">SplineVec</a></li>
 </ul>
 
 
-<h3><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>L2_first_derivative()&#160;:&#160;<a class="el" href="class_base_hermite.html#a579045541b98ce185d0ccbdc73120739">BaseHermite</a></li>
+<li>L2_second_derivative()&#160;:&#160;<a class="el" href="class_base_hermite.html#a0263b1f3e4fe89273ba5216c75ce88f0">BaseHermite</a></li>
+<li>L2_third_derivative()&#160;:&#160;<a class="el" href="class_base_hermite.html#a424767af8eb5dd3c0599b5ddc845efdf">BaseHermite</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
 <li>make_bounded()&#160;:&#160;<a class="el" href="class_spline1_d.html#a75c0c2bf336e8a6c15b5158984461990">Spline1D</a></li>
 <li>make_closed()&#160;:&#160;<a class="el" href="class_spline1_d.html#ae5757d3cdde8be29d412334f1439baaf">Spline1D</a></li>
 <li>make_extended_constant()&#160;:&#160;<a class="el" href="class_spline1_d.html#a835bc1b52f06182983629bfb06ad5683">Spline1D</a></li>
@@ -227,55 +649,65 @@ $(function(){ initResizable(false); });
 <li>make_opened()&#160;:&#160;<a class="el" href="class_spline1_d.html#a54a352ffe125c758f515429f3c8f8804">Spline1D</a></li>
 <li>make_unbounded()&#160;:&#160;<a class="el" href="class_spline1_d.html#a733d6d4a9a4f48b86011fb3bd0c359cf">Spline1D</a></li>
 <li>make_x_bounded()&#160;:&#160;<a class="el" href="class_spline2_d.html#a5c860491dbd175cdf570280dec296fa4">Spline2D</a></li>
+<li>make_x_closed()&#160;:&#160;<a class="el" href="class_spline2_d.html#a6a68147a9c7d36f18c5dcf8c69453ae1">Spline2D</a></li>
 <li>make_x_opened()&#160;:&#160;<a class="el" href="class_spline2_d.html#a850597d7f8e663c22d565dc7cde46d40">Spline2D</a></li>
 <li>make_x_unbounded()&#160;:&#160;<a class="el" href="class_spline2_d.html#a8f0525e4025a18ad580035f03d50b0e2">Spline2D</a></li>
 <li>make_y_bounded()&#160;:&#160;<a class="el" href="class_spline2_d.html#abb86704966a3bbf15e9ced9c845beaca">Spline2D</a></li>
+<li>make_y_closed()&#160;:&#160;<a class="el" href="class_spline2_d.html#aa91ddfb001e7165d343964e090144ae4">Spline2D</a></li>
 <li>make_y_opened()&#160;:&#160;<a class="el" href="class_spline2_d.html#a9fb8856a3ffb2ee44b16cad2ac4dff10">Spline2D</a></li>
 <li>make_y_unbounded()&#160;:&#160;<a class="el" href="class_spline2_d.html#a6536a0d2059c4a2e33fba76aa923b06b">Spline2D</a></li>
 </ul>
 
 
-<h3><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
 <li>setup()&#160;:&#160;<a class="el" href="class_spline_vec.html#aab10e22c4247dd055694c2b37085951c">SplineVec</a></li>
 <li>Spline1D()&#160;:&#160;<a class="el" href="class_spline1_d.html#a02fc0af0cdd4b569fe9af91c0148988e">Spline1D</a></li>
+<li>Spline1Dblend()&#160;:&#160;<a class="el" href="class_spline1_dblend.html#a91826736cdea31a61991c1bc69c0617e">Spline1Dblend</a></li>
 <li>Spline2D()&#160;:&#160;<a class="el" href="class_spline2_d.html#a8132db51a5ffe4e6ed59d2f2824dfa2a">Spline2D</a></li>
+<li>Spline2Dblend()&#160;:&#160;<a class="el" href="class_spline2_dblend.html#a92dba5fca6a06f65f533b257020f9f6d">Spline2Dblend</a></li>
 <li>SplineSet()&#160;:&#160;<a class="el" href="class_spline_set.html#afb7adee92f5c67868a185326a389e4d8">SplineSet</a></li>
 <li>SplineVec()&#160;:&#160;<a class="el" href="class_spline_vec.html#ac3772d639c1a4cc2078f0e118857e76f">SplineVec</a></li>
 </ul>
 
 
-<h3><a id="index_t" name="index_t"></a>- t -</h3><ul>
+<h3 class="doxsection"><a id="index_t" name="index_t"></a>- t -</h3><ul>
 <li>tmax()&#160;:&#160;<a class="el" href="class_spline_set.html#a373b76497fca723626282929f037860e">SplineSet</a>, <a class="el" href="class_spline_vec.html#ad507fba6b83aa791fdbf9cfc41a5a953">SplineVec</a></li>
 <li>tmin()&#160;:&#160;<a class="el" href="class_spline_set.html#a5c823cd506e25116e61c2b8c39c884e5">SplineSet</a>, <a class="el" href="class_spline_vec.html#af8d47dc7174da22d833e47c3f8bbf11f">SplineVec</a></li>
 </ul>
 
 
-<h3><a id="index_x" name="index_x"></a>- x -</h3><ul>
-<li>x_begin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a86f9cc9fba8db36c305853ac5d2859c7">Spline1D</a></li>
-<li>x_end()&#160;:&#160;<a class="el" href="class_spline1_d.html#a6fbf1357e1017847ee63636b30d18c13">Spline1D</a></li>
-<li>x_max()&#160;:&#160;<a class="el" href="class_spline1_d.html#ab1e2f8975f58daa5626e15746e01805a">Spline1D</a></li>
-<li>x_min()&#160;:&#160;<a class="el" href="class_spline1_d.html#ab5cae8527fe78b3bd2f406af6d884a9a">Spline1D</a></li>
-<li>xBegin()&#160;:&#160;<a class="el" href="class_spline1_d.html#ae5722de35cdc4b8fef8895eecf5bb169">Spline1D</a></li>
-<li>xEnd()&#160;:&#160;<a class="el" href="class_spline1_d.html#a4412098a1ca6a3e55e9ca9186c7ad0e2">Spline1D</a></li>
+<h3 class="doxsection"><a id="index_x" name="index_x"></a>- x -</h3><ul>
+<li>x_begin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a86f9cc9fba8db36c305853ac5d2859c7">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a4bebc7aed9b110e3dd392238ab9f29b8">Spline1Dblend</a></li>
+<li>x_end()&#160;:&#160;<a class="el" href="class_spline1_d.html#a6fbf1357e1017847ee63636b30d18c13">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a2f11e7f601c621cf66d83246591253dd">Spline1Dblend</a></li>
+<li>x_max()&#160;:&#160;<a class="el" href="class_spline1_d.html#ab1e2f8975f58daa5626e15746e01805a">Spline1D</a>, <a class="el" href="class_spline2_d.html#aa1cadb000d773c373d231970fb357c1b">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#a1b6d45ff2ca314f8adef38255d2ee6e0">Spline2Dblend</a></li>
+<li>x_min()&#160;:&#160;<a class="el" href="class_spline1_d.html#ab5cae8527fe78b3bd2f406af6d884a9a">Spline1D</a>, <a class="el" href="class_spline2_d.html#a405117c96cdb439b28c0ee71ad9eaddc">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#abcfc60a7c8d2e2f0799162682a62c6dd">Spline2Dblend</a></li>
+<li>xBegin()&#160;:&#160;<a class="el" href="class_spline1_d.html#ae5722de35cdc4b8fef8895eecf5bb169">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#af925ad9eb3b7451b6d37c71555cf2f4b">Spline1Dblend</a></li>
+<li>xEnd()&#160;:&#160;<a class="el" href="class_spline1_d.html#a4412098a1ca6a3e55e9ca9186c7ad0e2">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#ab0ad66471aaee33f68370bd671234623">Spline1Dblend</a></li>
 <li>xMax()&#160;:&#160;<a class="el" href="class_spline1_d.html#ab806e9a1efadaa5cb45a9225aa8606ce">Spline1D</a></li>
 <li>xMin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a948bbbaa2d256bf5a4a7fdc167f0e002">Spline1D</a></li>
 </ul>
 
 
-<h3><a id="index_y" name="index_y"></a>- y -</h3><ul>
-<li>y_begin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a67f50de2318f15e3e90ed35492aed996">Spline1D</a></li>
-<li>y_end()&#160;:&#160;<a class="el" href="class_spline1_d.html#a33e5c093d4f8e7704c07102a03316ec5">Spline1D</a></li>
-<li>y_max()&#160;:&#160;<a class="el" href="class_spline1_d.html#aa98bc38457bd5ecfa86fd130f1a75b85">Spline1D</a></li>
-<li>y_min()&#160;:&#160;<a class="el" href="class_spline1_d.html#ae38938f014cebcf42db7544dcb20b8df">Spline1D</a></li>
-<li>yBegin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a239779c3a31e302f5050f9c47da77056">Spline1D</a></li>
-<li>yEnd()&#160;:&#160;<a class="el" href="class_spline1_d.html#aefb77a81914395c2e333a6530239d510">Spline1D</a></li>
+<h3 class="doxsection"><a id="index_y" name="index_y"></a>- y -</h3><ul>
+<li>y_begin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a67f50de2318f15e3e90ed35492aed996">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a0d457082a090d6aa2c0e463878c89d5a">Spline1Dblend</a></li>
+<li>y_end()&#160;:&#160;<a class="el" href="class_spline1_d.html#a33e5c093d4f8e7704c07102a03316ec5">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a751bf6e106883ba728302fc071468311">Spline1Dblend</a></li>
+<li>y_max()&#160;:&#160;<a class="el" href="class_spline1_d.html#aa98bc38457bd5ecfa86fd130f1a75b85">Spline1D</a>, <a class="el" href="class_spline2_d.html#ac11795257be28ac6b7c4332f4d119ec9">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#ada70e685e081745ee1a62c2186eb5618">Spline2Dblend</a></li>
+<li>y_min()&#160;:&#160;<a class="el" href="class_spline1_d.html#ae38938f014cebcf42db7544dcb20b8df">Spline1D</a>, <a class="el" href="class_spline2_d.html#afdb4dd193fb5a7007a22275393f22af9">Spline2D</a>, <a class="el" href="class_spline2_dblend.html#a2ecf6021f8eb7f2a4faa12e4083ee236">Spline2Dblend</a></li>
+<li>yBegin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a239779c3a31e302f5050f9c47da77056">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#ae6f47765f15a1801dc4791e4654c9d49">Spline1Dblend</a></li>
+<li>yEnd()&#160;:&#160;<a class="el" href="class_spline1_d.html#aefb77a81914395c2e333a6530239d510">Spline1D</a>, <a class="el" href="class_spline1_dblend.html#a2920ff3654311f53846f165acd6a2cae">Spline1Dblend</a></li>
 <li>yMax()&#160;:&#160;<a class="el" href="class_spline1_d.html#a5419b6bdd99aace61610d944268e01e5">Spline1D</a></li>
 <li>yMin()&#160;:&#160;<a class="el" href="class_spline1_d.html#a3f8e91c47e383f6eff3666306f65bc37">Spline1D</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_z" name="index_z"></a>- z -</h3><ul>
+<li>z_max()&#160;:&#160;<a class="el" href="class_spline2_d.html#a7217bb6f9bc612209721a2f713a359ee">Spline2D</a></li>
+<li>z_min()&#160;:&#160;<a class="el" href="class_spline2_d.html#a1aed0950dbcc1efb16864f13c1f216c7">Spline2D</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -284,63 +716,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="functions.html" title="Class Members"
-              >previous</a> |
-            <a href="../../author.html" title="Author"
-              >next</a> |
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen2/html/functions_func.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

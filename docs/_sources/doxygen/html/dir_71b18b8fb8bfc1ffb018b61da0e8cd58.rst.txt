@@ -1,0 +1,14 @@
+.. meta::ef719e82789c630fc8834cb20c83b991a153ba52f30a2b8b474f25d151fc389e9225b39938df3d99686075d6cdcf14f3d243a07fce9c95bf418d93187ee4ab5c
+
+:orphan:
+
+.. title:: Splines: include/Splines Directory Reference
+
+include/Splines Directory Reference
+===================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: dir_71b18b8fb8bfc1ffb018b61da0e8cd58.html

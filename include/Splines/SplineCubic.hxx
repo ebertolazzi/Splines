@@ -21,59 +21,58 @@
 
 /**
  * @file SplineCubic.hxx
- * @brief Implementazione di spline cubiche con boundary conditions multiple
+ * @brief Interpolating \f$ C^2 \f$ cubic splines with selectable boundary conditions
  *
- * Questo file contiene l'implementazione di spline cubiche interpolanti
- * utilizzando la libreria Eigen per operazioni vettoriali efficienti.
- * Supporta diverse condizioni al contorno (boundary conditions).
+ * The nodal derivatives are obtained by solving the tridiagonal system of
+ * the cubic spline (unknowns: the second derivatives at the nodes).
  */
 
 namespace Splines
 {
 
   /**
-   * @enum CubicSpline_BC
-   * @brief Tipi di condizioni al contorno per spline cubiche
+   * @brief Boundary conditions for cubic splines
    *
-   * Definisce le possibili condizioni al contorno applicabili
-   * agli estremi della spline cubica.
+   * Condition applied at one end of a cubic spline (see
+   * CubicSpline::set_initial_BC() and CubicSpline::set_final_BC()).
    */
   using CubicSpline_BC = enum class CubicSpline_BC : integer {
-    EXTRAPOLATE      = 0,  ///< Estrapolazione usando derivate di ordine superiore
-    NATURAL          = 1,  ///< Derivata seconda nulla agli estremi
-    PARABOLIC_RUNOUT = 2,  ///< Derivata terza nulla agli estremi (continuità cubica)
-    NOT_A_KNOT       = 3   ///< Condizione "not-a-knot" di De Boor
+    EXTRAPOLATE      = 0,  ///< end second derivative set to a finite difference estimate on the first/last 3--5 points (default)
+    NATURAL          = 1,  ///< zero second derivative at the end
+    PARABOLIC_RUNOUT = 2,  ///< equal second derivatives on the first/last two nodes (zero third derivative on the end interval)
+    NOT_A_KNOT       = 3   ///< de Boor "not-a-knot": continuous third derivative at the second/second-to-last node
   };
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   /**
-   * @brief Costruisce una spline cubica calcolando le derivate prime
+   * @brief Compute the nodal derivatives of an interpolating cubic spline
    *
-   * Questa funzione risolve il sistema tridiagonale per le derivate seconde (Z)
-   * e calcola le derivate prime (Yp) necessarie per l'interpolazione cubica.
-   * Utilizza Eigen per operazioni vettoriali efficienti e gestisce automaticamente
-   * la memoria.
+   * Solves the tridiagonal system for the second derivatives \f$ Z_i \f$
+   * and derives the first derivatives \f$ Y'_i \f$ used by the cubic
+   * Hermite representation. With `NOT_A_KNOT` the end equation is used to
+   * eliminate the end unknown, so the reduced system is still tridiagonal
+   * and exact; cubics are reproduced on any grid. With 2 points the result
+   * is the line; with 3 points and `NOT_A_KNOT` at both ends the
+   * interpolating parabola.
    *
-   * @param[in]  X    Array delle coordinate x (strettamente crescenti)
-   * @param[in]  Y    Array delle coordinate y corrispondenti
-   * @param[out] Yp   Array delle derivate prime calcolate
-   * @param[in]  npts Numero di punti dati
-   * @param[in]  bc0  Condizione al contorno iniziale (x = X[0])
-   * @param[in]  bcn  Condizione al contorno finale (x = X[npts-1])
+   * @param[in]  X    x-coordinates, strictly increasing
+   * @param[in]  Y    corresponding y-coordinates
+   * @param[out] Yp   first derivatives at the nodes (`npts` values)
+   * @param[out] Ypp  second derivatives at the nodes (`npts` values), may be `nullptr`
+   * @param[in]  npts number of points (at least 2)
+   * @param[in]  bc0  boundary condition at x = X[0]
+   * @param[in]  bcn  boundary condition at x = X[npts-1]
    *
-   * @note Il sistema tridiagonale viene risolto usando l'algoritmo di Thomas
-   * @note Per condizioni NOT_A_KNOT viene usata una correzione iterativa (Sherman-Morrison)
+   * @throw std::runtime_error if `npts < 2`
    *
-   * @throw SPLINE_assert Se npts < 2
-   *
-   * @par Dettagli matematici
-   * La spline cubica su [X[i], X[i+1]] è definita come:
+   * @par Mathematical details
+   * On [X[i], X[i+1]] the cubic spline is
    * \f[
    * S_i(x) = Y[i] + Yp[i](x-X[i]) + \frac{Z[i]}{2}(x-X[i])^2 +
    *          \frac{Z[i+1]-Z[i]}{6h_i}(x-X[i])^3
    * \f]
-   * dove h_i = X[i+1] - X[i] e Z[i] è la derivata seconda in X[i].
+   * where \f$ h_i = X[i+1] - X[i] \f$ and Z[i] is the second derivative at X[i].
    */
   void CubicSpline_build(
     real_type const      X[],
@@ -88,21 +87,14 @@ namespace Splines
 
   /**
    * @class CubicSpline
-   * @brief Classe per la gestione di spline cubiche interpolanti
+   * @brief Interpolating cubic spline
    *
-   * Questa classe eredita da CubicSplineBase e implementa spline cubiche
-   * con supporto per diverse condizioni al contorno. La spline risultante
-   * garantisce continuità C² (derivate seconde continue) all'interno del
-   * dominio, mentre le condizioni al contorno determinano il comportamento
-   * agli estremi.
+   * The spline is \f$ C^2 \f$ inside the domain; the boundary conditions
+   * (CubicSpline_BC, default `EXTRAPOLATE` at both ends) select the
+   * behaviour at the ends. Duplicated nodes split the data in independent
+   * pieces, each one built with `NOT_A_KNOT` at the internal break points.
    *
-   * @par Caratteristiche
-   * - Interpolazione cubica a tratti con continuità C²
-   * - 4 tipi di boundary conditions supportate
-   * - Gestione automatica di segmenti monotoni multipli
-   * - Ottimizzazione con Eigen per efficienza computazionale
-   *
-   * @par Uso tipico
+   * @par Typical use
    * @code
    * CubicSpline spline("my_spline");
    * spline.set_initial_BC(CubicSpline_BC::NATURAL);
@@ -114,8 +106,8 @@ namespace Splines
   class CubicSpline final : public CubicSplineBase
   {
   private:
-    CubicSpline_BC m_bc0 = CubicSpline_BC::EXTRAPOLATE;  ///< Boundary condition iniziale
-    CubicSpline_BC m_bcn = CubicSpline_BC::EXTRAPOLATE;  ///< Boundary condition finale
+    CubicSpline_BC m_bc0 = CubicSpline_BC::EXTRAPOLATE;  ///< boundary condition at the initial point
+    CubicSpline_BC m_bcn = CubicSpline_BC::EXTRAPOLATE;  ///< boundary condition at the final point
 
   public:
     //!
@@ -127,14 +119,14 @@ namespace Splines
     using CubicSplineBase::reserve;
 
     /**
-     * @brief Costruisce una spline vuota di tipo CubicSpline
+     * @brief Build an empty spline of `CubicSpline` type
      *
-     * @param[in] name Nome identificativo della spline (opzionale)
+     * @param[in] name name of the spline
      */
     explicit CubicSpline( string_view name = "CubicSpline" ) : CubicSplineBase( name ) {}
 
     /**
-     * @brief Distruttore della spline
+     * @brief Spline destructor
      */
     ~CubicSpline() override = default;
 
@@ -146,73 +138,68 @@ namespace Splines
     ///@{
 
     /**
-     * @brief Imposta la condizione al contorno iniziale
+     * @brief Set the boundary condition at the initial point x = X[0]
      *
-     * Definisce come la spline si comporta all'estremo sinistro (x = X[0]).
-     * La scelta influenza la curvatura e la smoothness della spline.
+     * Takes effect at the next build().
      *
-     * @param[in] bc0 Tipo di boundary condition iniziale
+     * @param[in] bc0 boundary condition
      *
-     * @see CubicSpline_BC per i tipi disponibili
+     * @see CubicSpline_BC for the available conditions
      */
     void set_initial_BC( CubicSpline_BC bc0 ) { m_bc0 = bc0; }
 
     /**
-     * @brief Imposta la condizione al contorno finale
+     * @brief Set the boundary condition at the final point x = X[npts-1]
      *
-     * Definisce come la spline si comporta all'estremo destro (x = X[npts-1]).
+     * Takes effect at the next build().
      *
-     * @param[in] bcn Tipo di boundary condition finale
+     * @param[in] bcn boundary condition
      *
-     * @see CubicSpline_BC per i tipi disponibili
+     * @see CubicSpline_BC for the available conditions
      */
     void set_final_BC( CubicSpline_BC bcn ) { m_bcn = bcn; }
 
     // --------------------------- VIRTUALS -----------------------------------
 
     /**
-     * @brief Costruisce la spline a partire dai dati impostati
+     * @brief Build the spline from the stored data
      *
-     * Questo metodo:
-     * 1. Verifica la validità dei dati (NaN check)
-     * 2. Suddivide i dati in segmenti monotoni crescenti
-     * 3. Costruisce una spline cubica per ogni segmento
-     * 4. Applica le boundary conditions appropriate
+     * The nodes must be non-decreasing. The data are split at duplicated
+     * nodes into strictly increasing pieces; a cubic spline is built on each
+     * piece (the user boundary conditions at the two ends, `NOT_A_KNOT` at
+     * the internal break points). An isolated node between two duplicates
+     * gets `Yp = 0`.
      *
-     * @throw SPLINE_assert Se npts < 2
-     * @throw SPLINE_assert Se i dati contengono NaN
-     *
-     * @note La spline viene costruita anche per dati non monotoni,
-     *       dividendoli automaticamente in segmenti monotoni
+     * @throw std::runtime_error if `npts < 2`, if the data contain NaN or
+     *        if the nodes are decreasing
      */
     void build() override;
 
     /**
-     * @brief Configura la spline usando un GenericContainer
+     * @brief Setup the spline using a GenericContainer
      *
-     * Carica i dati e le impostazioni da un container generico.
+     * @param[in] gc GenericContainer with data and options
      *
-     * @param[in] gc GenericContainer con i dati e le opzioni
+     * @par Required fields
+     * - `"xdata"`: vector of x-coordinates
+     * - `"ydata"`: vector of y-coordinates
      *
-     * @par Campi richiesti nel GenericContainer
-     * - `"xdata"`: vettore con le coordinate x
-     * - `"ydata"`: vettore con le coordinate y
+     * @par Optional fields
+     * - `"bc_begin"`: initial boundary condition (`"extrapolate"`, `"natural"`,
+     *                 `"parabolic"`, `"not_a_knot"`)
+     * - `"bc_end"`: final boundary condition (same values as `bc_begin`)
      *
-     * @par Campi opzionali
-     * - `"bc_begin"`: boundary condition iniziale ("extrapolate", "natural",
-     *                 "parabolic", "not_a_knot")
-     * - `"bc_end"`: boundary condition finale (stessi valori di bc_begin)
-     *
-     * @throw SPLINE_error Se i campi richiesti mancano o hanno formato errato
-     * @warning Emette warning se campi opzionali mancano (usa default)
-     * @warning Emette warning se ci sono campi non riconosciuti
+     * @throw std::runtime_error if a required field is missing or invalid,
+     *        or if a boundary condition name is unknown
+     * @warning a warning is printed when `bc_begin`/`bc_end` is missing
+     *          (`extrapolate` is used) and for unrecognized fields
      *
      * @code
      * GenericContainer gc;
-     * gc["xdata"] << vector<double>{0, 1, 2, 3};
-     * gc["ydata"] << vector<double>{0, 1, 4, 9};
+     * gc["xdata"].set_vec_real( { 0, 1, 2, 3 } );
+     * gc["ydata"].set_vec_real( { 0, 1, 4, 9 } );
      * gc["bc_begin"] = "natural";
-     * gc["bc_end"] = "natural";
+     * gc["bc_end"]   = "natural";
      * spline.setup(gc);
      * @endcode
      */
@@ -221,17 +208,19 @@ namespace Splines
     ///@}
 
     /**
-     * @brief Ritorna il tipo di spline
+     * @brief Return the spline type
      *
      * @return SplineType1D::CUBIC
      */
     [[nodiscard]] SplineType1D type() const override { return SplineType1D::CUBIC; }
 
 #ifdef SPLINES_BACK_COMPATIBILITY
-    /// @deprecated Usa set_initial_BC invece
+    /// @deprecated use set_initial_BC()
+    /// @param[in] bc0 boundary condition
     void setInitialBC( CubicSpline_BC bc0 ) { m_bc0 = bc0; }
 
-    /// @deprecated Usa set_final_BC invece
+    /// @deprecated use set_final_BC()
+    /// @param[in] bcn boundary condition
     void setFinalBC( CubicSpline_BC bcn ) { m_bcn = bcn; }
 #endif
   };

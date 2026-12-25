@@ -24,6 +24,7 @@
 #include <exception>
 #include <limits>
 #include <memory>
+#include <numbers>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -493,6 +494,32 @@ static void test_parametrization()
     bool ok = t[0] == 0 && t[3] == 1;
     for ( int k = 1; k < 4; ++k ) ok = ok && t[k] >= t[k - 1] && std::isfinite( t[k] );
     check( ok, "FoleyNielsen monotone in [0,1]" );
+    {
+      // Foley-Nielson on the path (0,0)-(3,0)-(3,4)-(0,4): chords 3,4,3, turning angles pi/2
+      // at both interior points:
+      //   Delta_0 = Delta_2 = 3 (1 + 3/2 (pi/2) 4/7) = 3 (1 + 3pi/7),
+      //   Delta_1 = 4 (1 + 2 * 3/2 (pi/2) 3/7) = 4 (1 + 9pi/14)
+      double const pi = std::numbers::pi;
+      double const D0 = 3 * ( 1 + 3 * pi / 7 ), D1 = 4 * ( 1 + 9 * pi / 14 ), L = 2 * D0 + D1;
+      check( near( t[1], D0 / L, 1e-14 ) && near( t[2], ( D0 + D1 ) / L, 1e-14 ),
+             "FoleyNielsen: published formula on a path with right angles" );
+      // collinear, unequal chords: all turning angles 0 -> chord length
+      double q[] = { 0, 0, 1, 0, 3, 0, 4, 0 }, tq[4];
+      FoleyNielsen( 2, 4, q, 2, tq );
+      check( near( tq[1], 0.25, 1e-15 ) && near( tq[2], 0.75, 1e-15 ), "FoleyNielsen: collinear points -> chord length" );
+      // same knots as SplineVec::set_knots_foley on a generic curve
+      double r[] = { 0, 0, 1, 0.2, 1.7, 1.4, 1.2, 2.5, 0.1, 2.9, -0.8, 2.1 }, tr[6];
+      FoleyNielsen( 2, 6, r, 2, tr );
+      double const   rx[] = { r[0], r[2], r[4], r[6], r[8], r[10] };
+      double const   ry[] = { r[1], r[3], r[5], r[7], r[9], r[11] };
+      double const * rv[] = { rx, ry };
+      SplineVec      sv( "foley" );
+      sv.setup( 2, 6, rv );
+      sv.set_knots_foley();
+      double e = 0;
+      for ( integer k = 0; k < 6; ++k ) e = std::max( e, std::abs( sv.x_node( k ) - tr[k] ) );
+      check( e < 1e-14, "FoleyNielsen equals SplineVec::set_knots_foley" );
+    }
     FangHung( 2, 4, p, 2, t );
     ok = t[0] == 0 && t[3] == 1;
     for ( int k = 1; k < 4; ++k ) ok = ok && t[k] >= t[k - 1] && std::isfinite( t[k] );
@@ -668,6 +695,48 @@ static void test_monotone_and_duplicates()
     // default argument for `transpose` on the concrete type
     integer ord = L.coeffs( c, nodes );
     check( ord == 2, "LinearSpline::coeffs(cfs,nodes) default transpose compiles and runs" );
+  }
+  {
+    // coeffs() layout is the same for every type: c[i + k*nseg] (or c[i*order + k] when
+    // transposed) multiplies (x - x_i)^k, constant term first. Rebuild each spline from
+    // its coefficients and compare with eval inside every segment.
+    vecd           x = { 0, 0.7, 1.5, 2.6, 3.0, 4.2 };
+    vecd           y = { 1, -0.3, 0.8, 2.5, 1.9, 0.4 };
+    LinearSpline   lin( "lin" );
+    CubicSpline    cub( "cub" );
+    AkimaSpline    aki( "aki" );
+    QuinticSpline  qui( "qui" );
+    Spline *       S[] = { &lin, &cub, &aki, &qui };
+    char const *   nm[] = { "linear", "cubic", "akima", "quintic" };
+    lin.build( x, y );
+    cub.build( x, y );
+    aki.build( x, y );
+    qui.build( x, y );
+    for ( int s = 0; s < 4; ++s )
+    {
+      integer const nseg = integer( x.size() ) - 1;
+      integer const ord  = S[s]->order();
+      vecd          c( size_t( nseg * ord ) ), ct( size_t( nseg * ord ) ), nodes( x.size() );
+      check( S[s]->coeffs( c.data(), nodes.data(), false ) == ord, ( std::string( nm[s] ) + " coeffs returns order" ).c_str() );
+      S[s]->coeffs( ct.data(), nodes.data(), true );
+      double err = 0, errt = 0;
+      for ( integer i = 0; i < nseg; ++i )
+        for ( double t : { 0.0, 0.3, 0.77 } )
+        {
+          double const xx = x[size_t( i )] + t * ( x[size_t( i + 1 )] - x[size_t( i )] );
+          double const dx = xx - x[size_t( i )];
+          double       p = 0, pt = 0;
+          for ( integer k = ord - 1; k >= 0; --k )
+          {
+            p  = p * dx + c[size_t( i + k * nseg )];
+            pt = pt * dx + ct[size_t( i * ord + k )];
+          }
+          err  = std::max( err, std::abs( p - S[s]->eval( xx ) ) );
+          errt = std::max( errt, std::abs( pt - S[s]->eval( xx ) ) );
+        }
+      check( err < 1e-12, ( std::string( nm[s] ) + " coeffs (column layout, constant term first) reproduce eval" ).c_str() );
+      check( errt < 1e-12, ( std::string( nm[s] ) + " coeffs (transposed layout, constant term first) reproduce eval" ).c_str() );
+    }
   }
 }
 

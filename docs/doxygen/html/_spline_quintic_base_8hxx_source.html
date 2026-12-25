@@ -1,92 +1,457 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Splines: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineQuinticBase.hxx Source File &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <title>Splines: include/Splines/SplineQuinticBase.hxx Source File &#8212; Splines</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
-  <section id="users-enrico-ricerca-develop-pins-pins-mechatronix-libsources-submodules-splines-src-splines-splinequinticbase-hxx-source-file">
-<h1>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineQuinticBase.hxx Source File<a class="headerlink" href="#users-enrico-ricerca-develop-pins-pins-mechatronix-libsources-submodules-splines-src-splines-splinequinticbase-hxx-source-file" title="Link to this heading">¶</a></h1>
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_spline_quintic_base_8hxx_source';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: include/Splines/SplineQuinticBase.hxx Source File</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="include-splines-splinequinticbase-hxx-source-file">
+<h1>include/Splines/SplineQuinticBase.hxx Source File<a class="headerlink" href="#include-splines-splinequinticbase-hxx-source-file" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Splines: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineQuinticBase.hxx Source File</title>
+<title>Splines: include/Splines/SplineQuinticBase.hxx Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript">
-window.MathJax = {
-  options: {
-    ignoreHtmlClass: 'tex2jax_ignore',
-    processHtmlClass: 'tex2jax_process'
-  }
-};
-</script>
-<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -105,30 +470,34 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_8d7a7c0060e2b3024ee0627dfec2e3ba.html">Splines</a></li>  </ul>
+<li class="navelem"><b>include</b></li><li class="navelem"><b>Splines</b></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -150,7 +519,7 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="comment"> |                                                                          |</span></div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment"> |      Enrico Bertolazzi                                                   |</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="comment"> |      Dipartimento di Ingegneria Industriale                              |</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> |      Universita` degli Studi di Trento                                   |</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="comment"> |      Università degli Studi di Trento                                    |</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> |      email: enrico.bertolazzi@unitn.it                                   |</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> |                                                                          |</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">\*--------------------------------------------------------------------------*/</span></div>
@@ -164,156 +533,316 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="comment"> |                                       |_|</span></div>
 <div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">\*/</span></div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_splines.html">Splines</a> {</div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
-<div class="foldopen" id="foldopen00034" data-start="{" data-end="};">
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html">   34</a></span>  <span class="keyword">class </span><a class="code hl_class" href="class_splines_1_1_quintic_spline_base.html">QuinticSplineBase</a> : <span class="keyword">public</span> <a class="code hl_class" href="class_splines_1_1_spline.html">Spline</a> {</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>  <span class="keyword">protected</span>:</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span><span class="preprocessor">    #ifndef DOXYGEN_SHOULD_SKIP_THIS</span></div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span> </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    Malloc_real m_base_quintic;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> * m_Yp{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> * m_Ypp{<span class="keyword">nullptr</span>};</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    <span class="keywordtype">bool</span>        m_external_alloc{<span class="keyword">false</span>};</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="preprocessor">    #endif</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span><span class="preprocessor">    #ifndef DOXYGEN_SHOULD_SKIP_THIS</span></div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keyword">using </span><a class="code hl_function" href="class_splines_1_1_spline.html#a211dc8867bf3cbf6ae7eab0f1f93e58b">Spline::build</a>;</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span><span class="preprocessor">    #endif</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span> </div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a1afffa917332c2809a28463316074c97">   62</a></span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a1afffa917332c2809a28463316074c97">QuinticSplineBase</a>( <span class="keywordtype">string</span> <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a98da3b1c417735358065c970cfd1e9f5">name</a> = <span class="stringliteral">&quot;QuinticSplineBase&quot;</span> );</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a20aa6e647a7c12cca700b5d1154a500c">   67</a></span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a20aa6e647a7c12cca700b5d1154a500c">~QuinticSplineBase</a>()<span class="keyword"> override </span>{}</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span> </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a1f611e9f842c82f55cb41a1fc0bf8bcd">copy_spline</a>( <a class="code hl_class" href="class_splines_1_1_quintic_spline_base.html">QuinticSplineBase</a> <span class="keyword">const</span> &amp; S );</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#af6072ac7be9b0bae9c5af75693cf7d43">   84</a></span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#af6072ac7be9b0bae9c5af75693cf7d43">yp_node</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_Yp[size_t(i)]; }</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a66ec518285279b1ae9023c2cddcd6a4d">   89</a></span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a66ec518285279b1ae9023c2cddcd6a4d">ypp_node</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_Ypp[size_t(i)]; }</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac28791e165aeb0dd6744b130c67497a2">y_min_max</a>(</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>   &amp; i_min_pos,</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp; x_min_pos,</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a>,</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>   &amp; i_max_pos,</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp; x_max_pos,</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a></div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac28791e165aeb0dd6744b130c67497a2">y_min_max</a>(</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      vector&lt;integer&gt;   &amp; i_min_pos,</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      vector&lt;real_type&gt; &amp; x_min_pos,</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>      vector&lt;real_type&gt; &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a>,</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      vector&lt;integer&gt;   &amp; i_max_pos,</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>      vector&lt;real_type&gt; &amp; x_max_pos,</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>      vector&lt;real_type&gt; &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a></div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a02133686a605140bddce92f8615fc5e2">write_to_stream</a>( ostream_type &amp; s ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">  113</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a8804c503e6ef4487638d61b1c1a25f42">SplineType1D</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">type</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> SplineType1D::QUINTIC; }</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span> </div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#ae336f9be129c36d25debb604f703ab54">  120</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ae336f9be129c36d25debb604f703ab54">set_range</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmin, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmax );</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span> </div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a660439a56253dc4eafc74d13c1eb87d7">reserve_external</a>(</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>      <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a>       n,</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> * &amp; p_x,</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> * &amp; p_y,</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> * &amp; p_Yp,</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> * &amp; p_Ypp</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    );</div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    <span class="comment">// --------------------------- VIRTUALS -----------------------------------</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ab89bc7b69bb222e01de689cb7b3feec3">eval</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a32babf77a98870e64424dcf8a4f97a0f">D</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac907bc429c2e04f4032e1afd983ffa81">DD</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a440433db66a9e58a7714c574a2f64194">DDD</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac4f70dd977660d1e3ed7262bda493dbc">DDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac29226c3a9bbb707514dfd81114b88c8">DDDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a5d9322f87836f795f5d893fc23bdc41b">id_eval</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ad2003c2d3fce0abc33bee124d24c400d">id_D</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a1ee03539fab005ac5cdbf662e94e70ac">id_DD</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ab2f85d241b4cad8ea1a70d166d5df51a">id_DDD</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a0de91bf7fc8d821651f74f4a6783a58e">id_DDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a6f7a332c81c6eb2e12114af763c41e1d">id_DDDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> ni, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> x ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a589da691b3cdbcc0117884ad4bb21d2e">reserve</a>( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> npts ) <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#adf7c2b55356a5a9e5ce49a571f83448c">clear</a>() <span class="keyword">override</span>;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span> </div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>    <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> <span class="comment">// order</span></div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a6dfc41a53d2ea20741c32b21ef97e50c">coeffs</a>(</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> cfs[],</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>      <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> nodes[],</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      <span class="keywordtype">bool</span>      transpose = <span class="keyword">false</span></div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    ) <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a4e248c3a5938c677efd54085875b1fd9">order</a>() <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span> </div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span><span class="preprocessor">    #ifdef SPLINES_BACK_COMPATIBILITY</span></div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keywordtype">void</span> copySpline( <a class="code hl_class" href="class_splines_1_1_quintic_spline_base.html">QuinticSplineBase</a> <span class="keyword">const</span> &amp; S ) { this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a1f611e9f842c82f55cb41a1fc0bf8bcd">copy_spline</a>(S); }</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> ypNode( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#af6072ac7be9b0bae9c5af75693cf7d43">yp_node</a>(i); }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> yppNode( <a class="code hl_typedef" href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">integer</a> i )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a66ec518285279b1ae9023c2cddcd6a4d">ypp_node</a>(i); }</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keywordtype">void</span> setRange( <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmin, <a class="code hl_typedef" href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">real_type</a> xmax ) { this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ae336f9be129c36d25debb604f703ab54">set_range</a>( xmin, xmax ); }</div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span><span class="preprocessor">    #endif</span></div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>  };</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="preprocessor">#ifndef SPLINE_QUINTIC_BASE_HH</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="preprocessor">#define SPLINE_QUINTIC_BASE_HH</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_splines.html">Splines</a></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>{</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span></div>
+<div class="foldopen" id="foldopen00041" data-start="{" data-end="};">
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html">   41</a></span>  <span class="keyword">class </span><a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ad7693fd1c8630a1afef41565c0722bcb">QuinticSplineBase</a> : <span class="keyword">public</span> <a class="code hl_function" href="class_splines_1_1_spline.html#a86448ec0f2b6eb699944ee7261542bc3">Spline</a></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  {</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">   44</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a7b28b8a45be95fcf1f46686c3ce39c90">Malloc_real</a>     <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>;  </div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">   45</a></span>    <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *     <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">m_Yp</a>             = <span class="keyword">nullptr</span>;  </div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">   46</a></span>    <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *     <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">m_Ypp</a>            = <span class="keyword">nullptr</span>;  </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">   47</a></span>    <span class="keywordtype">bool</span>            <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">m_external_alloc</a> = <span class="keyword">false</span>;    </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#adee9f991db87233fd86d2831a53f6b3e">   48</a></span>    <a class="code hl_typedef" href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Spline_sub_type</a> <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#adee9f991db87233fd86d2831a53f6b3e">m_sub_type</a>;                  </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keyword">using </span><a class="code hl_function" href="class_splines_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Spline::build</a>;</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="foldopen" id="foldopen00064" data-start="{" data-end="}">
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#ad7693fd1c8630a1afef41565c0722bcb">   64</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ad7693fd1c8630a1afef41565c0722bcb">QuinticSplineBase</a>( <a class="code hl_typedef" href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Spline_sub_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">type</a> = Spline_sub_type::PCHIP, string_view <a class="code hl_function" href="class_splines_1_1_spline.html#a23c5a9d471d543f5890bef01a7722bbe">name</a> = <span class="stringliteral">&quot;QuinticSplineBase&quot;</span> )</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      : <a class="code hl_function" href="class_splines_1_1_spline.html#a86448ec0f2b6eb699944ee7261542bc3">Spline</a>( <a class="code hl_function" href="class_splines_1_1_spline.html#a23c5a9d471d543f5890bef01a7722bbe">name</a> ), <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>( std::format( <span class="stringliteral">&quot;QuinticSplineBase[{}]&quot;</span>, <a class="code hl_function" href="class_splines_1_1_spline.html#a23c5a9d471d543f5890bef01a7722bbe">name</a> ) ), <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#adee9f991db87233fd86d2831a53f6b3e">m_sub_type</a>( <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">type</a> )</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    }</div>
 </div>
-<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span> </div>
-<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>}</div>
-<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span> </div>
-<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span><span class="comment">// EOF: SplineQuinticBase.hxx</span></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html">Splines::QuinticSplineBase</a></div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:34</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a02133686a605140bddce92f8615fc5e2"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a02133686a605140bddce92f8615fc5e2">Splines::QuinticSplineBase::write_to_stream</a></div><div class="ttdeci">void write_to_stream(ostream_type &amp;s) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:302</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a0de91bf7fc8d821651f74f4a6783a58e"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a0de91bf7fc8d821651f74f4a6783a58e">Splines::QuinticSplineBase::id_DDDD</a></div><div class="ttdeci">real_type id_DDDD(integer ni, real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:194</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a1afffa917332c2809a28463316074c97"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a1afffa917332c2809a28463316074c97">Splines::QuinticSplineBase::QuinticSplineBase</a></div><div class="ttdeci">QuinticSplineBase(string const &amp;name=&quot;QuinticSplineBase&quot;)</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a1ee03539fab005ac5cdbf662e94e70ac"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a1ee03539fab005ac5cdbf662e94e70ac">Splines::QuinticSplineBase::id_DD</a></div><div class="ttdeci">real_type id_DD(integer ni, real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:144</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a1f611e9f842c82f55cb41a1fc0bf8bcd"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a1f611e9f842c82f55cb41a1fc0bf8bcd">Splines::QuinticSplineBase::copy_spline</a></div><div class="ttdeci">void copy_spline(QuinticSplineBase const &amp;S)</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:289</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a20aa6e647a7c12cca700b5d1154a500c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a20aa6e647a7c12cca700b5d1154a500c">Splines::QuinticSplineBase::~QuinticSplineBase</a></div><div class="ttdeci">~QuinticSplineBase() override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:67</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a317f777873cdd84c011fc989aeaccf79"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">Splines::QuinticSplineBase::type</a></div><div class="ttdeci">SplineType1D type() const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:113</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a32babf77a98870e64424dcf8a4f97a0f"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a32babf77a98870e64424dcf8a4f97a0f">Splines::QuinticSplineBase::D</a></div><div class="ttdeci">real_type D(real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:135</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a440433db66a9e58a7714c574a2f64194"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a440433db66a9e58a7714c574a2f64194">Splines::QuinticSplineBase::DDD</a></div><div class="ttdeci">real_type DDD(real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:185</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a4e248c3a5938c677efd54085875b1fd9"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a4e248c3a5938c677efd54085875b1fd9">Splines::QuinticSplineBase::order</a></div><div class="ttdeci">integer order() const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:283</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a589da691b3cdbcc0117884ad4bb21d2e"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a589da691b3cdbcc0117884ad4bb21d2e">Splines::QuinticSplineBase::reserve</a></div><div class="ttdeci">void reserve(integer npts) override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:64</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a5d9322f87836f795f5d893fc23bdc41b"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a5d9322f87836f795f5d893fc23bdc41b">Splines::QuinticSplineBase::id_eval</a></div><div class="ttdeci">real_type id_eval(integer ni, real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:93</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a660439a56253dc4eafc74d13c1eb87d7"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a660439a56253dc4eafc74d13c1eb87d7">Splines::QuinticSplineBase::reserve_external</a></div><div class="ttdeci">void reserve_external(integer n, real_type *&amp;p_x, real_type *&amp;p_y, real_type *&amp;p_Yp, real_type *&amp;p_Ypp)</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:43</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a66ec518285279b1ae9023c2cddcd6a4d"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a66ec518285279b1ae9023c2cddcd6a4d">Splines::QuinticSplineBase::ypp_node</a></div><div class="ttdeci">real_type ypp_node(integer i) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:89</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a6dfc41a53d2ea20741c32b21ef97e50c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a6dfc41a53d2ea20741c32b21ef97e50c">Splines::QuinticSplineBase::coeffs</a></div><div class="ttdeci">integer coeffs(real_type cfs[], real_type nodes[], bool transpose=false) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:244</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a6f7a332c81c6eb2e12114af763c41e1d"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a6f7a332c81c6eb2e12114af763c41e1d">Splines::QuinticSplineBase::id_DDDDD</a></div><div class="ttdeci">real_type id_DDDDD(integer ni, real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:219</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ab2f85d241b4cad8ea1a70d166d5df51a"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ab2f85d241b4cad8ea1a70d166d5df51a">Splines::QuinticSplineBase::id_DDD</a></div><div class="ttdeci">real_type id_DDD(integer ni, real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:169</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ab89bc7b69bb222e01de689cb7b3feec3"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ab89bc7b69bb222e01de689cb7b3feec3">Splines::QuinticSplineBase::eval</a></div><div class="ttdeci">real_type eval(real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:110</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ac28791e165aeb0dd6744b130c67497a2"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ac28791e165aeb0dd6744b130c67497a2">Splines::QuinticSplineBase::y_min_max</a></div><div class="ttdeci">void y_min_max(integer &amp;i_min_pos, real_type &amp;x_min_pos, real_type &amp;y_min, integer &amp;i_max_pos, real_type &amp;x_max_pos, real_type &amp;y_max) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:319</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ac29226c3a9bbb707514dfd81114b88c8"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ac29226c3a9bbb707514dfd81114b88c8">Splines::QuinticSplineBase::DDDDD</a></div><div class="ttdeci">real_type DDDDD(real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:235</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ac4f70dd977660d1e3ed7262bda493dbc"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ac4f70dd977660d1e3ed7262bda493dbc">Splines::QuinticSplineBase::DDDD</a></div><div class="ttdeci">real_type DDDD(real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:210</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ac907bc429c2e04f4032e1afd983ffa81"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ac907bc429c2e04f4032e1afd983ffa81">Splines::QuinticSplineBase::DD</a></div><div class="ttdeci">real_type DD(real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:160</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ad2003c2d3fce0abc33bee124d24c400d"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ad2003c2d3fce0abc33bee124d24c400d">Splines::QuinticSplineBase::id_D</a></div><div class="ttdeci">real_type id_D(integer ni, real_type x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:119</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_adf7c2b55356a5a9e5ce49a571f83448c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#adf7c2b55356a5a9e5ce49a571f83448c">Splines::QuinticSplineBase::clear</a></div><div class="ttdeci">void clear() override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:83</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ae336f9be129c36d25debb604f703ab54"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ae336f9be129c36d25debb604f703ab54">Splines::QuinticSplineBase::set_range</a></div><div class="ttdeci">void set_range(real_type xmin, real_type xmax)</div></div>
-<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_af6072ac7be9b0bae9c5af75693cf7d43"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#af6072ac7be9b0bae9c5af75693cf7d43">Splines::QuinticSplineBase::yp_node</a></div><div class="ttdeci">real_type yp_node(integer i) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:84</div></div>
-<div class="ttc" id="aclass_splines_1_1_spline_html"><div class="ttname"><a href="class_splines_1_1_spline.html">Splines::Spline</a></div><div class="ttdef"><b>Definition</b> Splines.hh:372</div></div>
-<div class="ttc" id="aclass_splines_1_1_spline_html_a147caa0838528810273af91f09bf46b2"><div class="ttname"><a href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">Splines::Spline::y_max</a></div><div class="ttdeci">real_type y_max() const</div><div class="ttdef"><b>Definition</b> Splines.hh:553</div></div>
-<div class="ttc" id="aclass_splines_1_1_spline_html_a211dc8867bf3cbf6ae7eab0f1f93e58b"><div class="ttname"><a href="class_splines_1_1_spline.html#a211dc8867bf3cbf6ae7eab0f1f93e58b">Splines::Spline::build</a></div><div class="ttdeci">virtual void build()=0</div></div>
-<div class="ttc" id="aclass_splines_1_1_spline_html_a4598ed7723f0ad1584548f8a0c5431af"><div class="ttname"><a href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">Splines::Spline::y_min</a></div><div class="ttdeci">real_type y_min() const</div><div class="ttdef"><b>Definition</b> Splines.hh:543</div></div>
-<div class="ttc" id="aclass_splines_1_1_spline_html_a98da3b1c417735358065c970cfd1e9f5"><div class="ttname"><a href="class_splines_1_1_spline.html#a98da3b1c417735358065c970cfd1e9f5">Splines::Spline::name</a></div><div class="ttdeci">string const &amp; name() const</div><div class="ttdef"><b>Definition</b> Splines.hh:438</div></div>
-<div class="ttc" id="anamespace_splines_html"><div class="ttname"><a href="namespace_splines.html">Splines</a></div><div class="ttdef"><b>Definition</b> SplineAkima.cc:50</div></div>
-<div class="ttc" id="anamespace_splines_html_a0b83d8865bf650fca7ad1d657245a8a1"><div class="ttname"><a href="namespace_splines.html#a0b83d8865bf650fca7ad1d657245a8a1">Splines::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">Signed integer type for splines.</div><div class="ttdef"><b>Definition</b> Splines.hh:58</div></div>
-<div class="ttc" id="anamespace_splines_html_a8804c503e6ef4487638d61b1c1a25f42"><div class="ttname"><a href="namespace_splines.html#a8804c503e6ef4487638d61b1c1a25f42">Splines::SplineType1D</a></div><div class="ttdeci">enum class SplineType1D :integer { CONSTANT=0, LINEAR=1, CUBIC=2, AKIMA=3, BESSEL=4, PCHIP=5, QUINTIC=6, HERMITE=7, SPLINE_SET=8, SPLINE_VEC=9 } SplineType1D</div><div class="ttdoc">Associate a number for each type of splines implemented.</div><div class="ttdef"><b>Definition</b> Splines.hh:71</div></div>
-<div class="ttc" id="anamespace_splines_html_afabb8610fb01952c2fcf1f17337bd44a"><div class="ttname"><a href="namespace_splines.html#afabb8610fb01952c2fcf1f17337bd44a">Splines::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">Floating point type for splines.</div><div class="ttdef"><b>Definition</b> Splines.hh:57</div></div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a20aa6e647a7c12cca700b5d1154a500c">   72</a></span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a20aa6e647a7c12cca700b5d1154a500c">~QuinticSplineBase</a>()<span class="keyword"> override </span>{}</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span></div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a1f611e9f842c82f55cb41a1fc0bf8bcd">copy_spline</a>( <a class="code hl_class" href="class_splines_1_1_quintic_spline_base.html">QuinticSplineBase</a> <span class="keyword">const</span> &amp; S );</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span></div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#ae25c6d3ccea99d80abb62ce0a267e912">   94</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> * <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ae25c6d3ccea99d80abb62ce0a267e912">yp_nodes</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">m_Yp</a>; }</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span></div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#aabf68ca84ef11a59b49fd19970933118">  101</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> * <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#aabf68ca84ef11a59b49fd19970933118">ypp_nodes</a>() const noexcept { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">m_Ypp</a>; }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span></div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a39412c6035eae3833aed4673a3d18847">  109</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a39412c6035eae3833aed4673a3d18847">yp_node</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i ) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">m_Yp</a>[i]; }</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span></div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a863023df79948eb92750b55d44764b3d">  117</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a863023df79948eb92750b55d44764b3d">ypp_node</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> i ) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">m_Ypp</a>[i]; }</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span></div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac28791e165aeb0dd6744b130c67497a2">y_min_max</a>(</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>      <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &amp;   i_min_pos,</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>      <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; x_min_pos,</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>      <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a>,</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>      <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> &amp;   i_max_pos,</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>      <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; x_max_pos,</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>      <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a> ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span></div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac28791e165aeb0dd6744b130c67497a2">y_min_max</a>(</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>      std::vector&lt;integer&gt; &amp;   i_min_pos,</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>      std::vector&lt;real_type&gt; &amp; x_min_pos,</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>      std::vector&lt;real_type&gt; &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">y_min</a>,</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>      std::vector&lt;integer&gt; &amp;   i_max_pos,</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>      std::vector&lt;real_type&gt; &amp; x_max_pos,</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>      std::vector&lt;real_type&gt; &amp; <a class="code hl_function" href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">y_max</a> ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span></div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ae7fa496424a0f919f58b4092ccc0ac80">write_to_stream</a>( std::ostream &amp; s ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span></div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#abab204d0dc1b8b0fc873389084b61ecc">export_csv</a>( <a class="code hl_typedef" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp; s ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span></div>
+<div class="foldopen" id="foldopen00181" data-start="{" data-end="}">
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a4f0ef908f7960ded44bb8f3a04c0ec8d">  181</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a4f0ef908f7960ded44bb8f3a04c0ec8d">export_csv</a>( string_view fname )<span class="keyword"> const</span></div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>      std::ofstream file{ std::string{ fname } };</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>      this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#abab204d0dc1b8b0fc873389084b61ecc">export_csv</a>( file );</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    }</div>
+</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span></div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ab3126ff609bdae11bec52430f85994ec">export_json</a>( <a class="code hl_typedef" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp; s ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span></div>
+<div class="foldopen" id="foldopen00200" data-start="{" data-end="}">
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a851509fb3a21e130a43493a627b28387">  200</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a851509fb3a21e130a43493a627b28387">export_json</a>( string_view fname )<span class="keyword"> const</span></div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>      std::ofstream file{ std::string{ fname } };</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>      this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ab3126ff609bdae11bec52430f85994ec">export_json</a>( file );</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>    }</div>
+</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span></div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a442338865328ca8e994163b79254d440">export_yaml</a>( <a class="code hl_typedef" href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">ostream_type</a> &amp; s ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span></div>
+<div class="foldopen" id="foldopen00218" data-start="{" data-end="}">
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a200d156bfc112218424fd48b8d013582">  218</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a200d156bfc112218424fd48b8d013582">export_yaml</a>( string_view fname )<span class="keyword"> const</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      std::ofstream file{ std::string{ fname } };</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>      this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a442338865328ca8e994163b79254d440">export_yaml</a>( file );</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>    }</div>
+</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span> </div>
+<div class="foldopen" id="foldopen00224" data-start="{" data-end="}">
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">  224</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">SplineType1D</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">type</a>()<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>      <span class="keywordflow">switch</span> ( <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#adee9f991db87233fd86d2831a53f6b3e">m_sub_type</a> )</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      {</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>        <span class="keywordflow">case</span> Spline_sub_type::CUBIC: <span class="keywordflow">return</span> SplineType1D::QUINTIC_CUBIC;</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>        <span class="keywordflow">case</span> Spline_sub_type::AKIMA: <span class="keywordflow">return</span> SplineType1D::QUINTIC_AKIMA;</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <span class="keywordflow">case</span> Spline_sub_type::VANLEER: <span class="keywordflow">return</span> SplineType1D::QUINTIC_VANLEER;</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>        <span class="keywordflow">case</span> Spline_sub_type::PCHIP: <span class="keywordflow">return</span> SplineType1D::QUINTIC_PCHIP;</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>        <span class="comment">// The four cases above cover every enumerator, but the underlying</span></div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <span class="comment">// type can hold other values, so without this branch control can</span></div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>        <span class="comment">// reach the end of a function that must return (MSVC C4715).</span></div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>        <span class="keywordflow">default</span>: <a class="code hl_function" href="namespace_splines.html#aa0a2ef6d4d6210d151b403c52b185a9e">SPLINE_error</a>( <span class="stringliteral">&quot;Unknown Spline_sub_type value\n&quot;</span> );</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>      }</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span>    }</div>
+</div>
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno">  238</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="line"><a id="l00250" name="l00250"></a><span class="lineno">  250</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a53446ad4954781ee53dcd5e525d94b45">set_range</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> xmin, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> xmax ) <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno">  251</span></div>
+<div class="foldopen" id="foldopen00263" data-start="{" data-end="}">
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a5bc00abe47dee3b7487e3170f58c5239">  263</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a5bc00abe47dee3b7487e3170f58c5239">reserve_external</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> n, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp; p_x, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp; p_y, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp; p_Yp, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> *&amp; p_Ypp )</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    {</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span>      <span class="keywordflow">if</span> ( !<a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">m_external_alloc</a> ) <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>.free();</div>
+<div class="line"><a id="l00266" name="l00266"></a><span class="lineno">  266</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a78b7770f3c0acee4680164fa437ec806">m_npts</a>           = 0;</div>
+<div class="line"><a id="l00267" name="l00267"></a><span class="lineno">  267</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#aaa8deabe02f23c6cfa79dcf6a7578f8e">m_npts_reserved</a>  = n;</div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno">  268</span>      <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">m_external_alloc</a> = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#acab8929b9488fc761ec29198e6741008">m_X</a>              = p_x;</div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno">  270</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#ac71d21d1ce24cf2e5744089c509df057">m_Y</a>              = p_y;</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span>      <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">m_Yp</a>             = p_Yp;</div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno">  272</span>      <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">m_Ypp</a>            = p_Ypp;</div>
+<div class="line"><a id="l00273" name="l00273"></a><span class="lineno">  273</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.must_reset();</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span>    }</div>
+</div>
+<div class="line"><a id="l00275" name="l00275"></a><span class="lineno">  275</span> </div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno">  276</span>    <span class="comment">// --------------------------- VIRTUALS -----------------------------------</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="foldopen" id="foldopen00288" data-start="{" data-end="}">
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a23f3bae0baaed8af4916d40cacfc14fa">  288</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a23f3bae0baaed8af4916d40cacfc14fa">eval</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span>      std::pair&lt;integer, real_type&gt; res( 0, x );</div>
+<div class="line"><a id="l00291" name="l00291"></a><span class="lineno">  291</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.find( res );</div>
+<div class="line"><a id="l00292" name="l00292"></a><span class="lineno">  292</span>      <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a41e064090f2385aa28486256b57c3154">id_eval</a>( res.first, res.second );</div>
+<div class="line"><a id="l00293" name="l00293"></a><span class="lineno">  293</span>    }</div>
+</div>
+<div class="line"><a id="l00294" name="l00294"></a><span class="lineno">  294</span></div>
+<div class="foldopen" id="foldopen00301" data-start="{" data-end="}">
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#ad2b75516ba83560da5231fe70c3a27ad">  301</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ad2b75516ba83560da5231fe70c3a27ad">D</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>      std::pair&lt;integer, real_type&gt; res( 0, x );</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.find( res );</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>      <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#abc5633d7a2b8211faef6d23b75e83505">id_D</a>( res.first, res.second );</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>    }</div>
+</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span></div>
+<div class="foldopen" id="foldopen00314" data-start="{" data-end="}">
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a721aa9b78fde63bb237df8db170ac1dd">  314</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a721aa9b78fde63bb237df8db170ac1dd">DD</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span>      std::pair&lt;integer, real_type&gt; res( 0, x );</div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.find( res );</div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span>      <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a91bceb010e7e892dcb982ed59cb747fd">id_DD</a>( res.first, res.second );</div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span>    }</div>
+</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span></div>
+<div class="foldopen" id="foldopen00327" data-start="{" data-end="}">
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#ac222ed5e6ef2c4cdef800aafd8fea913">  327</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ac222ed5e6ef2c4cdef800aafd8fea913">DDD</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>      std::pair&lt;integer, real_type&gt; res( 0, x );</div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.find( res );</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span>      <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a4775ceba230bb0fa7e5ff6675b726b4a">id_DDD</a>( res.first, res.second );</div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    }</div>
+</div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span></div>
+<div class="foldopen" id="foldopen00340" data-start="{" data-end="}">
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a20bd838cc09b7fbfba39eb7d696100ea">  340</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a20bd838cc09b7fbfba39eb7d696100ea">DDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>      std::pair&lt;integer, real_type&gt; res( 0, x );</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.find( res );</div>
+<div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>      <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a8dd65d835ce7e2560d2eb44a05a3b7d6">id_DDDD</a>( res.first, res.second );</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    }</div>
+</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span></div>
+<div class="foldopen" id="foldopen00353" data-start="{" data-end="}">
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#ae385aa4683b4ff6bfd290911711e639c">  353</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#ae385aa4683b4ff6bfd290911711e639c">DDDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>      std::pair&lt;integer, real_type&gt; res( 0, x );</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">m_search</a>.find( res );</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>      <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a9ef05e122aa4447b427556726ff56def">id_DDDDD</a>( res.first, res.second );</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    }</div>
+</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span></div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>    <span class="keywordtype">void</span> D( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, std::span&lt;real_type,2&gt; dd ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span></div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    <span class="keywordtype">void</span> DD( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x, std::span&lt;real_type,3&gt; dd ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span></div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span> </div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span><span class="preprocessor">#ifdef AUTODIFF_SUPPORT</span></div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    [[nodiscard]] autodiff::dual1st eval( autodiff::dual1st <span class="keyword">const</span> &amp; x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    [[nodiscard]] autodiff::dual2nd eval( autodiff::dual2nd <span class="keyword">const</span> &amp; x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span></div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a41e064090f2385aa28486256b57c3154">id_eval</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> ni, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#abc5633d7a2b8211faef6d23b75e83505">id_D</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> ni, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a91bceb010e7e892dcb982ed59cb747fd">id_DD</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> ni, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a4775ceba230bb0fa7e5ff6675b726b4a">id_DDD</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> ni, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a8dd65d835ce7e2560d2eb44a05a3b7d6">id_DDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> ni, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a9ef05e122aa4447b427556726ff56def">id_DDDDD</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <span class="keyword">const</span> ni, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> <span class="keyword">const</span> x ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span></div>
+<div class="foldopen" id="foldopen00447" data-start="{" data-end="}">
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a589da691b3cdbcc0117884ad4bb21d2e">  447</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a589da691b3cdbcc0117884ad4bb21d2e">reserve</a>( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> npts )<span class="keyword"> override</span></div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span>      <span class="keywordflow">if</span> ( <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">m_external_alloc</a> &amp;&amp; npts &lt;= <a class="code hl_variable" href="class_splines_1_1_spline.html#aaa8deabe02f23c6cfa79dcf6a7578f8e">m_npts_reserved</a> )</div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span>      {</div>
+<div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>        <span class="comment">// nothing to do!, already allocated</span></div>
+<div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span>      }</div>
+<div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>      <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>      {</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>.reallocate( 4 * npts );</div>
+<div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span>        <a class="code hl_variable" href="class_splines_1_1_spline.html#aaa8deabe02f23c6cfa79dcf6a7578f8e">m_npts_reserved</a>  = npts;</div>
+<div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>        <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">m_external_alloc</a> = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>        <a class="code hl_variable" href="class_splines_1_1_spline.html#acab8929b9488fc761ec29198e6741008">m_X</a>              = <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>( npts );</div>
+<div class="line"><a id="l00459" name="l00459"></a><span class="lineno">  459</span>        <a class="code hl_variable" href="class_splines_1_1_spline.html#ac71d21d1ce24cf2e5744089c509df057">m_Y</a>              = <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>( npts );</div>
+<div class="line"><a id="l00460" name="l00460"></a><span class="lineno">  460</span>        <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">m_Yp</a>             = <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>( npts );</div>
+<div class="line"><a id="l00461" name="l00461"></a><span class="lineno">  461</span>        <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">m_Ypp</a>            = <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">m_base_quintic</a>( npts );</div>
+<div class="line"><a id="l00462" name="l00462"></a><span class="lineno">  462</span>      }</div>
+<div class="line"><a id="l00463" name="l00463"></a><span class="lineno">  463</span>      <a class="code hl_variable" href="class_splines_1_1_spline.html#a78b7770f3c0acee4680164fa437ec806">m_npts</a> = 0;</div>
+<div class="line"><a id="l00464" name="l00464"></a><span class="lineno">  464</span>    }</div>
+</div>
+<div class="line"><a id="l00465" name="l00465"></a><span class="lineno">  465</span> </div>
+<div class="line"><a id="l00466" name="l00466"></a><span class="lineno">  466</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#adf7c2b55356a5a9e5ce49a571f83448c">clear</a>() <span class="keyword">override</span>;</div>
+<div class="line"><a id="l00467" name="l00467"></a><span class="lineno">  467</span></div>
+<div class="line"><a id="l00483" name="l00483"></a><span class="lineno">  483</span>    <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a>  <span class="comment">// order</span></div>
+<div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>    <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a6dfc41a53d2ea20741c32b21ef97e50c">coeffs</a>( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> cfs[], <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> nodes[], <span class="keywordtype">bool</span> transpose = <span class="keyword">false</span> ) <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span> </div>
+<div class="line"><a id="l00486" name="l00486"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a4e248c3a5938c677efd54085875b1fd9">  486</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a4e248c3a5938c677efd54085875b1fd9">order</a>()<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> 6; }</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span></div>
+<div class="line"><a id="l00494" name="l00494"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#acfbd2ddbd74e3c7ffa1ade95bda59e66">  494</a></span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#acfbd2ddbd74e3c7ffa1ade95bda59e66">monotonicity</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_splines.html#a73487157a0fe201c68f50588430ccd42">check_quintic_spline_monotonicity</a>( <a class="code hl_variable" href="class_splines_1_1_spline.html#acab8929b9488fc761ec29198e6741008">m_X</a>, <a class="code hl_variable" href="class_splines_1_1_spline.html#ac71d21d1ce24cf2e5744089c509df057">m_Y</a>, <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">m_Yp</a>, <a class="code hl_variable" href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">m_Ypp</a>, <a class="code hl_variable" href="class_splines_1_1_spline.html#a78b7770f3c0acee4680164fa437ec806">m_npts</a> ); }</div>
+<div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span></div>
+<div class="line"><a id="l00501" name="l00501"></a><span class="lineno"><a class="line" href="class_splines_1_1_quintic_spline_base.html#a0e2f7566ead39280f12c7e237d2dcee3">  501</a></span>    [[nodiscard]] <span class="keywordtype">bool</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a0e2f7566ead39280f12c7e237d2dcee3">is_monotone</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#acfbd2ddbd74e3c7ffa1ade95bda59e66">monotonicity</a>() &gt; 0; }</div>
+<div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span> </div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span><span class="preprocessor">#ifdef SPLINES_BACK_COMPATIBILITY</span></div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>    <span class="keywordtype">void</span>                    copySpline( <a class="code hl_class" href="class_splines_1_1_quintic_spline_base.html">QuinticSplineBase</a> <span class="keyword">const</span> &amp; S ) { this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a1f611e9f842c82f55cb41a1fc0bf8bcd">copy_spline</a>( S ); }</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> ypNode( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> i ) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a39412c6035eae3833aed4673a3d18847">yp_node</a>( i ); }</div>
+<div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>    [[nodiscard]] <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> yppNode( <a class="code hl_typedef" href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">integer</a> i ) <span class="keyword">const</span> <span class="keyword">noexcept</span> { <span class="keywordflow">return</span> this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a863023df79948eb92750b55d44764b3d">ypp_node</a>( i ); }</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    <span class="keywordtype">void</span>                    setRange( <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> xmin, <a class="code hl_typedef" href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">real_type</a> xmax ) { this-&gt;<a class="code hl_function" href="class_splines_1_1_quintic_spline_base.html#a53446ad4954781ee53dcd5e525d94b45">set_range</a>( xmin, xmax ); }</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>  };</div>
+</div>
+<div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span> </div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>}  <span class="comment">// namespace Splines</span></div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span> </div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span> </div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span><span class="comment">//</span></div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span><span class="comment">// EOF: SplineQuinticBase.hxx</span></div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span><span class="comment">//</span></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html">Splines::QuinticSplineBase</a></div><div class="ttdoc">Base class of the piecewise quintic splines.</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:42</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a0e2f7566ead39280f12c7e237d2dcee3"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a0e2f7566ead39280f12c7e237d2dcee3">Splines::QuinticSplineBase::is_monotone</a></div><div class="ttdeci">bool is_monotone() const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:501</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a1f611e9f842c82f55cb41a1fc0bf8bcd"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a1f611e9f842c82f55cb41a1fc0bf8bcd">Splines::QuinticSplineBase::copy_spline</a></div><div class="ttdeci">void copy_spline(QuinticSplineBase const &amp;S)</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:89</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a200d156bfc112218424fd48b8d013582"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a200d156bfc112218424fd48b8d013582">Splines::QuinticSplineBase::export_yaml</a></div><div class="ttdeci">void export_yaml(string_view fname) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:218</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a20aa6e647a7c12cca700b5d1154a500c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a20aa6e647a7c12cca700b5d1154a500c">Splines::QuinticSplineBase::~QuinticSplineBase</a></div><div class="ttdeci">~QuinticSplineBase() override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:72</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a20bd838cc09b7fbfba39eb7d696100ea"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a20bd838cc09b7fbfba39eb7d696100ea">Splines::QuinticSplineBase::DDDD</a></div><div class="ttdeci">real_type DDDD(real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:340</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a23f3bae0baaed8af4916d40cacfc14fa"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a23f3bae0baaed8af4916d40cacfc14fa">Splines::QuinticSplineBase::eval</a></div><div class="ttdeci">real_type eval(real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:288</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a317f777873cdd84c011fc989aeaccf79"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a317f777873cdd84c011fc989aeaccf79">Splines::QuinticSplineBase::type</a></div><div class="ttdeci">SplineType1D type() const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:224</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a337e320e5ff85d1b8f64276d5d19b109"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a337e320e5ff85d1b8f64276d5d19b109">Splines::QuinticSplineBase::m_Yp</a></div><div class="ttdeci">real_type * m_Yp</div><div class="ttdoc">first derivatives at the nodes</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:45</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a3412fddde0726d27778e422821667600"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a3412fddde0726d27778e422821667600">Splines::QuinticSplineBase::m_external_alloc</a></div><div class="ttdeci">bool m_external_alloc</div><div class="ttdoc">true if the arrays are externally allocated</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:47</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a39412c6035eae3833aed4673a3d18847"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a39412c6035eae3833aed4673a3d18847">Splines::QuinticSplineBase::yp_node</a></div><div class="ttdeci">real_type yp_node(integer const i) const noexcept</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:109</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a41e064090f2385aa28486256b57c3154"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a41e064090f2385aa28486256b57c3154">Splines::QuinticSplineBase::id_eval</a></div><div class="ttdeci">real_type id_eval(integer const ni, real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:380</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a442338865328ca8e994163b79254d440"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a442338865328ca8e994163b79254d440">Splines::QuinticSplineBase::export_yaml</a></div><div class="ttdeci">void export_yaml(ostream_type &amp;s) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:334</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a47606eaf9c5757ffd6cb0737ae611321"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a47606eaf9c5757ffd6cb0737ae611321">Splines::QuinticSplineBase::m_Ypp</a></div><div class="ttdeci">real_type * m_Ypp</div><div class="ttdoc">second derivatives at the nodes</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:46</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a4775ceba230bb0fa7e5ff6675b726b4a"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a4775ceba230bb0fa7e5ff6675b726b4a">Splines::QuinticSplineBase::id_DDD</a></div><div class="ttdeci">real_type id_DDD(integer const ni, real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:423</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a4e248c3a5938c677efd54085875b1fd9"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a4e248c3a5938c677efd54085875b1fd9">Splines::QuinticSplineBase::order</a></div><div class="ttdeci">integer order() const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:486</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a4f0ef908f7960ded44bb8f3a04c0ec8d"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a4f0ef908f7960ded44bb8f3a04c0ec8d">Splines::QuinticSplineBase::export_csv</a></div><div class="ttdeci">void export_csv(string_view fname) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:181</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a53446ad4954781ee53dcd5e525d94b45"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a53446ad4954781ee53dcd5e525d94b45">Splines::QuinticSplineBase::set_range</a></div><div class="ttdeci">void set_range(real_type const xmin, real_type const xmax) override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:341</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a589da691b3cdbcc0117884ad4bb21d2e"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a589da691b3cdbcc0117884ad4bb21d2e">Splines::QuinticSplineBase::reserve</a></div><div class="ttdeci">void reserve(integer npts) override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:447</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a5bc00abe47dee3b7487e3170f58c5239"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a5bc00abe47dee3b7487e3170f58c5239">Splines::QuinticSplineBase::reserve_external</a></div><div class="ttdeci">void reserve_external(integer const n, real_type *&amp;p_x, real_type *&amp;p_y, real_type *&amp;p_Yp, real_type *&amp;p_Ypp)</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:263</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a6dfc41a53d2ea20741c32b21ef97e50c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a6dfc41a53d2ea20741c32b21ef97e50c">Splines::QuinticSplineBase::coeffs</a></div><div class="ttdeci">integer coeffs(real_type cfs[], real_type nodes[], bool transpose=false) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:473</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a721aa9b78fde63bb237df8db170ac1dd"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a721aa9b78fde63bb237df8db170ac1dd">Splines::QuinticSplineBase::DD</a></div><div class="ttdeci">real_type DD(real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:314</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a851509fb3a21e130a43493a627b28387"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a851509fb3a21e130a43493a627b28387">Splines::QuinticSplineBase::export_json</a></div><div class="ttdeci">void export_json(string_view fname) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:200</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a863023df79948eb92750b55d44764b3d"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a863023df79948eb92750b55d44764b3d">Splines::QuinticSplineBase::ypp_node</a></div><div class="ttdeci">real_type ypp_node(integer const i) const noexcept</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:117</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a8d5408f9bb6e79928ca6cd5653ea0616"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a8d5408f9bb6e79928ca6cd5653ea0616">Splines::QuinticSplineBase::m_base_quintic</a></div><div class="ttdeci">Malloc_real m_base_quintic</div><div class="ttdoc">memory block holding X, Y, Yp and Ypp</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:44</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a8dd65d835ce7e2560d2eb44a05a3b7d6"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a8dd65d835ce7e2560d2eb44a05a3b7d6">Splines::QuinticSplineBase::id_DDDD</a></div><div class="ttdeci">real_type id_DDDD(integer const ni, real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:436</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a91bceb010e7e892dcb982ed59cb747fd"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a91bceb010e7e892dcb982ed59cb747fd">Splines::QuinticSplineBase::id_DD</a></div><div class="ttdeci">real_type id_DD(integer const ni, real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:409</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_a9ef05e122aa4447b427556726ff56def"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#a9ef05e122aa4447b427556726ff56def">Splines::QuinticSplineBase::id_DDDDD</a></div><div class="ttdeci">real_type id_DDDDD(integer const ni, real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:450</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_aabf68ca84ef11a59b49fd19970933118"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#aabf68ca84ef11a59b49fd19970933118">Splines::QuinticSplineBase::ypp_nodes</a></div><div class="ttdeci">real_type const * ypp_nodes() const noexcept</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:101</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ab3126ff609bdae11bec52430f85994ec"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ab3126ff609bdae11bec52430f85994ec">Splines::QuinticSplineBase::export_json</a></div><div class="ttdeci">void export_json(ostream_type &amp;s) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:326</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_abab204d0dc1b8b0fc873389084b61ecc"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#abab204d0dc1b8b0fc873389084b61ecc">Splines::QuinticSplineBase::export_csv</a></div><div class="ttdeci">void export_csv(ostream_type &amp;s) const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:288</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_abc5633d7a2b8211faef6d23b75e83505"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#abc5633d7a2b8211faef6d23b75e83505">Splines::QuinticSplineBase::id_D</a></div><div class="ttdeci">real_type id_D(integer const ni, real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:395</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ac222ed5e6ef2c4cdef800aafd8fea913"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ac222ed5e6ef2c4cdef800aafd8fea913">Splines::QuinticSplineBase::DDD</a></div><div class="ttdeci">real_type DDD(real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:327</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ac28791e165aeb0dd6744b130c67497a2"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ac28791e165aeb0dd6744b130c67497a2">Splines::QuinticSplineBase::y_min_max</a></div><div class="ttdeci">void y_min_max(integer &amp;i_min_pos, real_type &amp;x_min_pos, real_type &amp;y_min, integer &amp;i_max_pos, real_type &amp;x_max_pos, real_type &amp;y_max) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:107</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_acfbd2ddbd74e3c7ffa1ade95bda59e66"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#acfbd2ddbd74e3c7ffa1ade95bda59e66">Splines::QuinticSplineBase::monotonicity</a></div><div class="ttdeci">integer monotonicity() const</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:494</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ad2b75516ba83560da5231fe70c3a27ad"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ad2b75516ba83560da5231fe70c3a27ad">Splines::QuinticSplineBase::D</a></div><div class="ttdeci">real_type D(real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:301</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ad7693fd1c8630a1afef41565c0722bcb"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ad7693fd1c8630a1afef41565c0722bcb">Splines::QuinticSplineBase::QuinticSplineBase</a></div><div class="ttdeci">QuinticSplineBase(Spline_sub_type type=Spline_sub_type::PCHIP, string_view name=&quot;QuinticSplineBase&quot;)</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:64</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_adee9f991db87233fd86d2831a53f6b3e"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#adee9f991db87233fd86d2831a53f6b3e">Splines::QuinticSplineBase::m_sub_type</a></div><div class="ttdeci">Spline_sub_type m_sub_type</div><div class="ttdoc">method used to estimate the nodal derivatives</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:48</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_adf7c2b55356a5a9e5ce49a571f83448c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#adf7c2b55356a5a9e5ce49a571f83448c">Splines::QuinticSplineBase::clear</a></div><div class="ttdeci">void clear() override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:464</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ae25c6d3ccea99d80abb62ce0a267e912"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ae25c6d3ccea99d80abb62ce0a267e912">Splines::QuinticSplineBase::yp_nodes</a></div><div class="ttdeci">real_type const * yp_nodes() const noexcept</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:94</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ae385aa4683b4ff6bfd290911711e639c"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ae385aa4683b4ff6bfd290911711e639c">Splines::QuinticSplineBase::DDDDD</a></div><div class="ttdeci">real_type DDDDD(real_type const x) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.hxx:353</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_base_html_ae7fa496424a0f919f58b4092ccc0ac80"><div class="ttname"><a href="class_splines_1_1_quintic_spline_base.html#ae7fa496424a0f919f58b4092ccc0ac80">Splines::QuinticSplineBase::write_to_stream</a></div><div class="ttdeci">void write_to_stream(std::ostream &amp;s) const override</div><div class="ttdef"><b>Definition</b> SplineQuinticBase.cc:269</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_a147caa0838528810273af91f09bf46b2"><div class="ttname"><a href="class_splines_1_1_spline.html#a147caa0838528810273af91f09bf46b2">Splines::Spline::y_max</a></div><div class="ttdeci">real_type y_max() const</div><div class="ttdef"><b>Definition</b> Splines.hh:1221</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_a23c5a9d471d543f5890bef01a7722bbe"><div class="ttname"><a href="class_splines_1_1_spline.html#a23c5a9d471d543f5890bef01a7722bbe">Splines::Spline::name</a></div><div class="ttdeci">string_view name() const noexcept</div><div class="ttdef"><b>Definition</b> Splines.hh:1083</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_a4598ed7723f0ad1584548f8a0c5431af"><div class="ttname"><a href="class_splines_1_1_spline.html#a4598ed7723f0ad1584548f8a0c5431af">Splines::Spline::y_min</a></div><div class="ttdeci">real_type y_min() const</div><div class="ttdef"><b>Definition</b> Splines.hh:1211</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_a78b7770f3c0acee4680164fa437ec806"><div class="ttname"><a href="class_splines_1_1_spline.html#a78b7770f3c0acee4680164fa437ec806">Splines::Spline::m_npts</a></div><div class="ttdeci">integer m_npts</div><div class="ttdoc">number of stored points</div><div class="ttdef"><b>Definition</b> Splines.hh:1031</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_a86448ec0f2b6eb699944ee7261542bc3"><div class="ttname"><a href="class_splines_1_1_spline.html#a86448ec0f2b6eb699944ee7261542bc3">Splines::Spline::Spline</a></div><div class="ttdeci">Spline(Spline const &amp;)=delete</div><div class="ttdoc">Copy construction is disabled.</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_a9ec34c7128b75213a6a3fbb89b6cdf23"><div class="ttname"><a href="class_splines_1_1_spline.html#a9ec34c7128b75213a6a3fbb89b6cdf23">Splines::Spline::m_search</a></div><div class="ttdeci">Utils::SearchInterval&lt; real_type, integer &gt; m_search</div><div class="ttdoc">interval search engine on m_X</div><div class="ttdef"><b>Definition</b> Splines.hh:1036</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_aaa8deabe02f23c6cfa79dcf6a7578f8e"><div class="ttname"><a href="class_splines_1_1_spline.html#aaa8deabe02f23c6cfa79dcf6a7578f8e">Splines::Spline::m_npts_reserved</a></div><div class="ttdeci">integer m_npts_reserved</div><div class="ttdoc">number of points that fit in the allocated memory</div><div class="ttdef"><b>Definition</b> Splines.hh:1032</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_ac71d21d1ce24cf2e5744089c509df057"><div class="ttname"><a href="class_splines_1_1_spline.html#ac71d21d1ce24cf2e5744089c509df057">Splines::Spline::m_Y</a></div><div class="ttdeci">real_type * m_Y</div><div class="ttdoc">y-nodes (allocated in the derived class!)</div><div class="ttdef"><b>Definition</b> Splines.hh:1034</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_acab8929b9488fc761ec29198e6741008"><div class="ttname"><a href="class_splines_1_1_spline.html#acab8929b9488fc761ec29198e6741008">Splines::Spline::m_X</a></div><div class="ttdeci">real_type * m_X</div><div class="ttdoc">x-nodes (allocated in the derived class!)</div><div class="ttdef"><b>Definition</b> Splines.hh:1033</div></div>
+<div class="ttc" id="aclass_splines_1_1_spline_html_af3000785216d55f29dbfd442796d7fea"><div class="ttname"><a href="class_splines_1_1_spline.html#af3000785216d55f29dbfd442796d7fea">Splines::Spline::build</a></div><div class="ttdeci">void build(GenericContainer const &amp;gc)</div><div class="ttdef"><b>Definition</b> Splines.hh:1292</div></div>
+<div class="ttc" id="anamespace_splines_html"><div class="ttname"><a href="namespace_splines.html">Splines</a></div><div class="ttdef"><b>Definition</b> Splines.hh:51</div></div>
+<div class="ttc" id="anamespace_splines_html_a087bf39a2e75f56d2967bf13b921e836"><div class="ttname"><a href="namespace_splines.html#a087bf39a2e75f56d2967bf13b921e836">Splines::ostream_type</a></div><div class="ttdeci">basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">Output stream type used by dump/info methods.</div><div class="ttdef"><b>Definition</b> Splines.hh:71</div></div>
+<div class="ttc" id="anamespace_splines_html_a4087779278b5b0e91563e966496a67b1"><div class="ttname"><a href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Splines::Spline_sub_type</a></div><div class="ttdeci">enum class Spline_sub_type :integer { CUBIC=0, PCHIP=1, AKIMA=2, VANLEER=3 } Spline_sub_type</div><div class="ttdef"><b>Definition</b> Splines.hh:233</div></div>
+<div class="ttc" id="anamespace_splines_html_a73487157a0fe201c68f50588430ccd42"><div class="ttname"><a href="namespace_splines.html#a73487157a0fe201c68f50588430ccd42">Splines::check_quintic_spline_monotonicity</a></div><div class="ttdeci">integer check_quintic_spline_monotonicity(real_type const X[], real_type const Y[], real_type const Yp[], real_type const Ypp[], integer const npts)</div><div class="ttdoc">Check if a quintic spline is monotone.</div><div class="ttdef"><b>Definition</b> SplineUtils.cc:229</div></div>
+<div class="ttc" id="anamespace_splines_html_a7b28b8a45be95fcf1f46686c3ce39c90"><div class="ttname"><a href="namespace_splines.html#a7b28b8a45be95fcf1f46686c3ce39c90">Splines::Malloc_real</a></div><div class="ttdeci">Utils::Malloc&lt; real_type &gt; Malloc_real</div><div class="ttdoc">Memory pool allocator for real_type arrays.</div><div class="ttdef"><b>Definition</b> Splines.hh:70</div></div>
+<div class="ttc" id="anamespace_splines_html_aa0a2ef6d4d6210d151b403c52b185a9e"><div class="ttname"><a href="namespace_splines.html#aa0a2ef6d4d6210d151b403c52b185a9e">Splines::SPLINE_error</a></div><div class="ttdeci">void SPLINE_error(std::format_string&lt; Args... &gt; fmt, Args &amp;&amp;... args)</div><div class="ttdef"><b>Definition</b> Splines.hh:133</div></div>
+<div class="ttc" id="anamespace_splines_html_ac2650502b34812ec537dcd9327f96886"><div class="ttname"><a href="namespace_splines.html#ac2650502b34812ec537dcd9327f96886">Splines::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">Signed integer type for splines.</div><div class="ttdef"><b>Definition</b> Splines.hh:68</div></div>
+<div class="ttc" id="anamespace_splines_html_aefe6dc4b580958be07f2a79aecf288a5"><div class="ttname"><a href="namespace_splines.html#aefe6dc4b580958be07f2a79aecf288a5">Splines::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">Floating point type for splines.</div><div class="ttdef"><b>Definition</b> Splines.hh:67</div></div>
+<div class="ttc" id="anamespace_splines_html_afa0cbfa0d453565be8da72f1c84125de"><div class="ttname"><a href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de">Splines::SplineType1D</a></div><div class="ttdeci">enum class SplineType1D :integer { CONSTANT=0, LINEAR=1, CUBIC=2, AKIMA=3, VANLEER=4, PCHIP=5, QUINTIC_CUBIC=6, QUINTIC_AKIMA=7, QUINTIC_VANLEER=8, QUINTIC_PCHIP=9, HERMITE=10, SPLINE_SET=11, SPLINE_VEC=12 } SplineType1D</div><div class="ttdoc">Associate a number for each type of splines implemented.</div><div class="ttdef"><b>Definition</b> Splines.hh:213</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -322,59 +851,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen/html/_spline_quintic_base_8hxx_source.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

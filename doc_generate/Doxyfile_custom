@@ -1,19 +1,25 @@
 @INCLUDE = Doxyfile
 
 PROJECT_NAME           = "Splines"
-INPUT                  = ../src
+# The public headers (and all Doxygen `//!` comments) live under ../include;
+# ../src holds only the .cc implementation files. Both must be scanned, plus
+# the standalone mainpage/tutorial markdown file below. Previously this only
+# listed ../src, so the entire class/namespace reference was empty.
+INPUT                  = ../include ../src tutorial.md
 FILE_PATTERNS          = *.c *.cc *.h *.hh *.hxx *.cxx
 INCLUDE_FILE_PATTERNS  =
 RECURSIVE              = YES
 IMAGE_PATH             = images
+USE_MDFILE_AS_MAINPAGE = tutorial.md
 USE_MATHJAX            = YES
 MATHJAX_VERSION        = MathJax_3
 SEARCHENGINE           = NO   # deactivate search engine (as sphinx has it's own search)
 SOURCE_BROWSER         = NO
 INLINE_SOURCES         = NO
 REFERENCES_LINK_SOURCE = NO
-NUM_PROC_THREADS       = 0
-
+# doxygen 1.18 crashes randomly (bus error) with parallel threads; one
+# thread is reliable and takes about a second
+NUM_PROC_THREADS       = 1
 OUTPUT_DIRECTORY       = doxygen
 GENERATE_TAGFILE       = doxygen/html/tagfile.xml  # generate a tag file
                               # this could be stored anywhere, however we recommend to put it into the
@@ -23,8 +29,10 @@ GENERATE_TAGFILE       = doxygen/html/tagfile.xml  # generate a tag file
                               # beforehand.
                               # The tagfile is also needed for the doxylink extension
 
-PREDEFINED = DOXYGEN_SHOULD_SKIP_THIS
+# AUTODIFF_SUPPORT is always defined in SplinesConfig.hh: document the autodiff overloads
+PREDEFINED = DOXYGEN_SHOULD_SKIP_THIS AUTODIFF_SUPPORT
 
+# doxysphinx refuses to run unless these two are set (do not comment them out)
 DOT_IMAGE_FORMAT       = svg  # generates nicer svg images
 INTERACTIVE_SVG        = YES  # to be able to scroll and zoom into big images
 
@@ -33,4 +41,21 @@ INTERACTIVE_SVG        = YES  # to be able to scroll and zoom into big images
 #ALIASES               = html_image{2}="\htmlonly<div class='image'><img src='\1' \2/></div>\endhtmlonly"
 ALIASES               = html_image{2}="\image html \1' \2"
 HTML_EXTRA_STYLESHEET = doxygen-awesome.css
+# AUTO_LIGHT keeps the colors in CSS variables; doxysphinx scopes the
+# stylesheet so its own dark block never applies, and the dark palette is bound
+# to the Sphinx theme switch in _static/doxygen-dark.css
+HTML_COLORSTYLE       = AUTO_LIGHT
 HTML_OUTPUT           = html
+
+# Undocumented-symbol warnings are otherwise only printed to stderr during
+# `make doxygen` and easy to miss; keep a log so they can be reviewed/tracked.
+# Also warn about undocumented parameters/return values and enum values.
+WARN_LOGFILE           = doxygen_warnings.log
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_IF_UNDOC_ENUM_VAL = YES
+
+# LaTeX/PDF output is never consumed (Sphinx is the published site); skip it
+# to save real time on every doc build.
+GENERATE_LATEX         = NO

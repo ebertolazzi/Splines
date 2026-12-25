@@ -1,11 +1,11 @@
-.. meta::6eb32197cc6337ed35cda6f17a4bd8ab8d6c6589d47301e8a5e8730bf3d6875ba2e9afc4a20414dcd2b43b0fbb01823d7aee504c6205648b0b73ef9717294bef
+.. meta::958638abd7d7b4b4bb668e9455ea0a09aad96efa8e3905f670deaa7e96f7544260e22c2bff8537520f548eafa87084876798f2023d8cd95fb7af1768a59e178c
 
 :orphan:
 
-.. title:: Splines: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineBiCubic.hxx Source File
+.. title:: Splines: include/Splines/SplineBiCubic.hxx Source File
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/src/Splines/SplineBiCubic.hxx Source File
-===========================================================================================================================
+include/Splines/SplineBiCubic.hxx Source File
+=============================================
 
 .. container:: doxygen-content
 

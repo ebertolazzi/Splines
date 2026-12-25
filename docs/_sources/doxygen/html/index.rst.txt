@@ -1,8 +1,8 @@
-.. meta::a0ab23c14e385bbcbe77214c6fb8cf8c359c77e78e2b39cc2692e68998d3e18d8f4b2ab153ff3c781e572e41028542f849fa2cfd503fdc2c9c9fabe2efa2eaf4
+.. meta::d6ec01f80fa73f1d0bd68bdd7cdae30806efc78c7f02bf39775a1e99d12c2b582668cd89cc85ac5d591dfefdb86140aef2dbc0a5e802cfe86b120bcf5c8393fb
 
 :orphan:
 
-.. title:: Splines: Main Page
+.. title:: Splines: Splines: Getting Started
 
 Splines
 =======
@@ -14,7 +14,7 @@ Splines
 
    Namespaces <namespaces_namespaces>
    Classes <annotated_classes>
-   Files <files>
+   Files <files_files>
 
 .. container:: doxygen-content
 

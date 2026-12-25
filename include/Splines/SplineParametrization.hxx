@@ -43,11 +43,12 @@ namespace Splines
   //! Uniform parameterization: t_k = k/(n-1), k = 0..n-1
   //! Reference: de Boor, C. (1978). A Practical Guide to Splines. Springer-Verlag.
   //!
-  //! \param[in]  dim     dimension of the points
-  //! \param[in]  npts    number of points
-  //! \param[in]  pnts    matrix whose columns are the points
-  //! \param[in]  ld_pnts leading dimension of the matrix (fortran storage)
-  //! \param[out] t       vector of the computed nodes
+  //! The point dimension, the point matrix and its leading dimension are
+  //! unused (kept for a signature common to the other parametrizations).
+  //!
+  //! \param[in]  npts    number of points (at least 2)
+  //! \param[out] t       vector of the `npts` computed nodes
+  //! \throw std::runtime_error if `npts < 2`
   //!
   inline void uniform(
     integer /* dim */,

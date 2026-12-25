@@ -121,7 +121,6 @@ void eval2_DD( integer const spl, real_type const zeta, real_type vals[], intege
  *
  * \param[in] spl Index of independent spline
  * \param[in] zeta Target value of independent spline
- * \param[out] x Computed x-value
  * \param[out] vals Output array for third derivatives
  * \param[in] incy Stride between consecutive values (default: 1)
  *

@@ -1,0 +1,14 @@
+.. meta::f6ed26d830676c46ea690f40092a90e55438c004244fda0f9dbe240e9c03fd25793e7a4c30e76e36228b4d6ad9480deee99a22577b18c3faf0eb70b42e9a0cb1
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::BiQuinticSpline Class Reference
+
+BiQuinticSpline Class Reference
+===============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_bi_quintic_spline.html

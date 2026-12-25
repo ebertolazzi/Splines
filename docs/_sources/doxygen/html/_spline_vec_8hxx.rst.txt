@@ -1,0 +1,14 @@
+.. meta::3bb18e03aef676e3f2d25759667469316c3dccaedd6720018ea8e99bb2bbc85811bd17e79866abb6a26c20f886b96850dc481610cc0410697c4ffb2d1e1b7b7a
+
+:orphan:
+
+.. title:: Splines: include/Splines/SplineVec.hxx File Reference
+
+include/Splines/SplineVec.hxx File Reference
+============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _spline_vec_8hxx.html

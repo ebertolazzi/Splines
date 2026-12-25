@@ -73,7 +73,18 @@ namespace Splines
     //! Build a Monotone quintic spline from previously inserted points
     void build() override;
 
-    //! Build a Monotone quintic spline from data from `gc`
+    //!
+    //! Build a quintic spline from data in `gc`:
+    //!
+    //! - gc("xdata") vector with the `x` coordinate of the data
+    //! - gc("ydata") vector with the `y` coordinate of the data
+    //! - gc("spline_sub_type") optional: `"cubic"`, `"pchip"`, `"akima"` or
+    //!   `"vanleer"` (derivative estimator, see Spline_sub_type)
+    //!
+    //! \param[in] gc container with the data
+    //! \throw std::runtime_error if a field is missing, the sub type is unknown
+    //!        or the data are invalid
+    //!
     void setup( GenericContainer const & gc ) override;
   };
 

@@ -43,11 +43,15 @@ namespace Splines
    * This function computes the first derivatives for Akima spline interpolation
    * using local slope estimates with tension control to reduce overshoot.
    *
-   * Algorithm:
-   * - Compute slopes between consecutive points
-   * - For each point, consider 4 adjacent slopes (2 left, 2 right)
-   * - Apply weighted harmonic mean of adjacent slopes where weights are
-   *   based on the difference between slopes
+   * Algorithm (modified Akima, as MATLAB `makima` and SciPy
+   * `Akima1DInterpolator(method="makima")`):
+   * - Compute slopes m_k between consecutive points, extrapolated at both ends
+   *   by m_{-1} = 2 m_0 - m_1, m_{-2} = 2 m_{-1} - m_0 (mirrored on the right)
+   * - At node i: w1 = |m_{i+1}-m_i| + |m_{i+1}+m_i|/2,
+   *   w2 = |m_{i-1}-m_{i-2}| + |m_{i-1}+m_{i-2}|/2,
+   *   Yp_i = (w1 m_{i-1} + w2 m_i) / (w1 + w2)
+   * - If w1 + w2 == 0 the average (m_{i-1}+m_i)/2 is used. There is no absolute
+   *   threshold, so the result does not depend on the scale of Y
    * - Provides C1 continuity with local control
    *
    * Reference:
@@ -120,13 +124,19 @@ namespace Splines
    * @brief Piecewise Cubic Hermite Interpolating Polynomial (PCHIP) derivative construction.
    *
    * Computes first derivatives that preserve monotonicity of the data.
-   * Uses weighted harmonic mean of adjacent slopes with special boundary treatments.
+   * Same definition as MATLAB `pchip` and SciPy `PchipInterpolator`.
    *
-   * Algorithm:
+   * Algorithm (delta_k secant of the interval k, h_k its length):
    * 1. Compute secant slopes between consecutive points
-   * 2. For interior points: weighted harmonic mean (Fritsch–Butland formula)
-   * 3. For boundaries: quadratic extrapolation with monotonicity clamping
-   * 4. Apply Hyman filter for additional monotonicity enforcement
+   * 2. Interior node k: 0 if delta_{k-1} delta_k <= 0, otherwise the weighted harmonic mean
+   *    (w1 + w2) / (w1/delta_{k-1} + w2/delta_k), w1 = 2h_k + h_{k-1}, w2 = h_k + 2h_{k-1}
+   *    (Fritsch–Butland formula)
+   * 3. End nodes: d_0 = ((2h_0 + h_1) delta_0 - h_0 delta_1)/(h_0 + h_1); it is set to 0 if its sign
+   *    differs from the one of delta_0, to 3 delta_0 if delta_0 and delta_1 have different signs and
+   *    |d_0| > 3|delta_0| (mirrored at the right end)
+   * 4. npts == 2: both derivatives are the secant; npts == 1: 0
+   *
+   * The result already satisfies the monotonicity constraints, Hyman_filter is not applied.
    *
    * Properties:
    * - C1 continuous
@@ -139,6 +149,7 @@ namespace Splines
    *   and Statistical Computing, 1984.
    * - F. N. Fritsch and R. E. Carlson, "Monotone piecewise cubic interpolation",
    *   SIAM Journal on Numerical Analysis, 1980.
+   * - C. Moler, "Numerical Computing with MATLAB", ch. 3.
    *
    * @param[in]  X     Array of strictly increasing x-coordinates
    * @param[in]  Y     Array of y-coordinates
@@ -185,15 +196,21 @@ namespace Splines
   /**
    * @brief Weighted Essentially Non-Oscillatory (WENO5) derivative estimator with Hyman clamp.
    *
-   * Computes first derivatives using a fifth-order WENO scheme tailored for non-uniform grids,
-   * combined with a Hyman-type monotonicity clamping to preserve the shape of monotone data.
+   * Computes first derivatives at the nodes using a fifth-order WENO scheme for non-uniform grids,
+   * combined with a Hyman-type clamping between the adjacent secants.
    *
    * This function:
-   * - Constructs three candidate stencils (left-biased, central, right-biased) of 3 points.
-   * - Uses local smoothness indicators based on second differences to generate nonlinear weights.
-   * - Combines candidate derivatives with nonlinear weights for high-order accuracy in smooth regions.
-   * - Applies a Hyman monotonicity clamp limiting the result to the range implied by local slopes.
-   * - Falls back to simple finite differences for small npts or boundary points.
+   * - Constructs three candidates (left-biased, central, right-biased): derivatives at x_i of the quadratic
+   *   interpolants on {i-2,i-1,i}, {i-1,i,i+1}, {i,i+1,i+2}. They are exact for quadratics on any grid.
+   * - Linear weights gamma_k computed from the grid so that their combination is the derivative at x_i of the
+   *   quartic interpolant on the 5 nodes (1/6, 2/3, 1/6 on a uniform grid); they are always positive.
+   * - Jiang-Shu smoothness indicators (second divided differences times squared stencil width) give nonlinear
+   *   weights alpha_k = gamma_k/(eps+beta_k)^2; eps is relative to the data, the result is invariant with respect
+   *   to the scaling of X and Y.
+   * - For npts < 5 and near the ends: 3-point quadratic formulas (one-sided at the first and last node, central at
+   *   the others), so that every node is exact for quadratic data. npts == 2: the secant.
+   * - Interior nodes are clamped between the two adjacent secants (exact for quadratic data); the end nodes are
+   *   not clamped.
    *
    * The underlying WENO methodology originates from:
    * - Liu, Osher & Chan: Weighted Essentially Non-Oscillatory Schemes (ENO → WENO)

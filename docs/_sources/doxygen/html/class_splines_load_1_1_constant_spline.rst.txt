@@ -1,0 +1,14 @@
+.. meta::bc517876fc54331d45ee51cc2af17d22ac3c2d74441701da57bc9727e2099d1f306c4791eb94165011fe0c666f6b77c349470529701c17c84e63aa883a9a97f2
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::ConstantSpline Class Reference
+
+ConstantSpline Class Reference
+==============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_constant_spline.html

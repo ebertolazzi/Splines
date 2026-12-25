@@ -1,83 +1,457 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Splines: Spline1D Class Reference &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen2/html/class_spline1_d';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Spline1D Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="spline1d-class-reference">
-<h1>Spline1D Class Reference<a class="headerlink" href="#spline1d-class-reference" title="Link to this heading">¶</a></h1>
+<h1>Spline1D Class Reference<a class="headerlink" href="#spline1d-class-reference" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Splines: Spline1D Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -105,33 +479,36 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pro-methods">Protected Member Functions</a> &#124;
 <a href="class_spline1_d-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">Spline1D Class Reference</div></div>
 </div><!--header-->
@@ -143,88 +520,47 @@ Inheritance diagram for Spline1D:</div>
   <img src="class_spline1_d.png" alt=""/>
  </div></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a02fc0af0cdd4b569fe9af91c0148988e" id="r_a02fc0af0cdd4b569fe9af91c0148988e"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a02fc0af0cdd4b569fe9af91c0148988e">Spline1D</a> (in kind, in varargin)</td></tr>
-<tr class="separator:a02fc0af0cdd4b569fe9af91c0148988e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a267092b89db97d5a5d16a4b2fc5831aa" id="r_a267092b89db97d5a5d16a4b2fc5831aa"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a267092b89db97d5a5d16a4b2fc5831aa">build</a> (in self, in varargin)</td></tr>
-<tr class="separator:a267092b89db97d5a5d16a4b2fc5831aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a58219a48d2a3f19028baf13893ba5100" id="r_a58219a48d2a3f19028baf13893ba5100"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58219a48d2a3f19028baf13893ba5100">eval_coeffs</a> (in self)</td></tr>
-<tr class="memdesc:a58219a48d2a3f19028baf13893ba5100"><td class="mdescLeft">&#160;</td><td class="mdescRight">x, y [, yp or subtype]  <br /></td></tr>
-<tr class="separator:a58219a48d2a3f19028baf13893ba5100"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abc98272afe43e90f4b06cb4cdd1cf7c6" id="r_abc98272afe43e90f4b06cb4cdd1cf7c6"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc98272afe43e90f4b06cb4cdd1cf7c6">eval_y_min_max</a> (in self)</td></tr>
-<tr class="separator:abc98272afe43e90f4b06cb4cdd1cf7c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a533d318a19ad5a5546dd0eb1f2e8b1" id="r_a7a533d318a19ad5a5546dd0eb1f2e8b1"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a533d318a19ad5a5546dd0eb1f2e8b1">eval</a> (in self, in x)</td></tr>
-<tr class="separator:a7a533d318a19ad5a5546dd0eb1f2e8b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2bd582a09893719a12513f7fd0c10d88" id="r_a2bd582a09893719a12513f7fd0c10d88"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bd582a09893719a12513f7fd0c10d88">eval_D</a> (in self, in x)</td></tr>
-<tr class="separator:a2bd582a09893719a12513f7fd0c10d88"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af4290b63024b00bdad7285295018b28f" id="r_af4290b63024b00bdad7285295018b28f"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4290b63024b00bdad7285295018b28f">eval_DD</a> (in self, in x)</td></tr>
-<tr class="separator:af4290b63024b00bdad7285295018b28f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a73ec70469bdcf6f23401f68b95d19c68" id="r_a73ec70469bdcf6f23401f68b95d19c68"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73ec70469bdcf6f23401f68b95d19c68">eval_DDD</a> (in self, in x)</td></tr>
-<tr class="separator:a73ec70469bdcf6f23401f68b95d19c68"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a806c1e671df6eb7538673bb43b6b086d" id="r_a806c1e671df6eb7538673bb43b6b086d"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a806c1e671df6eb7538673bb43b6b086d">eval_DDDD</a> (in self, in x)</td></tr>
-<tr class="separator:a806c1e671df6eb7538673bb43b6b086d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4cf8480933b70257ff2b3ad4e609d088" id="r_a4cf8480933b70257ff2b3ad4e609d088"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4cf8480933b70257ff2b3ad4e609d088">eval_DDDDD</a> (in self, in x)</td></tr>
-<tr class="separator:a4cf8480933b70257ff2b3ad4e609d088"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5757d3cdde8be29d412334f1439baaf" id="r_ae5757d3cdde8be29d412334f1439baaf"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5757d3cdde8be29d412334f1439baaf">make_closed</a> (in self)</td></tr>
-<tr class="separator:ae5757d3cdde8be29d412334f1439baaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54a352ffe125c758f515429f3c8f8804" id="r_a54a352ffe125c758f515429f3c8f8804"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54a352ffe125c758f515429f3c8f8804">make_opened</a> (in self)</td></tr>
-<tr class="separator:a54a352ffe125c758f515429f3c8f8804"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a06decdeb03033ed05a9e12c4432332d0" id="r_a06decdeb03033ed05a9e12c4432332d0"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06decdeb03033ed05a9e12c4432332d0">is_closed</a> (in self)</td></tr>
-<tr class="separator:a06decdeb03033ed05a9e12c4432332d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a75c0c2bf336e8a6c15b5158984461990" id="r_a75c0c2bf336e8a6c15b5158984461990"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a75c0c2bf336e8a6c15b5158984461990">make_bounded</a> (in self)</td></tr>
-<tr class="separator:a75c0c2bf336e8a6c15b5158984461990"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a733d6d4a9a4f48b86011fb3bd0c359cf" id="r_a733d6d4a9a4f48b86011fb3bd0c359cf"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a733d6d4a9a4f48b86011fb3bd0c359cf">make_unbounded</a> (in self)</td></tr>
-<tr class="separator:a733d6d4a9a4f48b86011fb3bd0c359cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2bb9b346ec5f98aa368ed5c11d76730a" id="r_a2bb9b346ec5f98aa368ed5c11d76730a"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bb9b346ec5f98aa368ed5c11d76730a">is_bounded</a> (in self)</td></tr>
-<tr class="separator:a2bb9b346ec5f98aa368ed5c11d76730a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a835bc1b52f06182983629bfb06ad5683" id="r_a835bc1b52f06182983629bfb06ad5683"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a835bc1b52f06182983629bfb06ad5683">make_extended_constant</a> (in self)</td></tr>
-<tr class="separator:a835bc1b52f06182983629bfb06ad5683"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a68ccb447bdd220f856ae3d767913a8e0" id="r_a68ccb447bdd220f856ae3d767913a8e0"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68ccb447bdd220f856ae3d767913a8e0">make_extended_not_constant</a> (in self)</td></tr>
-<tr class="separator:a68ccb447bdd220f856ae3d767913a8e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35dcebbc4a793a8a98d5f5f0f905c621" id="r_a35dcebbc4a793a8a98d5f5f0f905c621"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35dcebbc4a793a8a98d5f5f0f905c621">is_extended_constant</a> (in self)</td></tr>
-<tr class="separator:a35dcebbc4a793a8a98d5f5f0f905c621"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a86f9cc9fba8db36c305853ac5d2859c7" id="r_a86f9cc9fba8db36c305853ac5d2859c7"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86f9cc9fba8db36c305853ac5d2859c7">x_begin</a> (in self)</td></tr>
-<tr class="separator:a86f9cc9fba8db36c305853ac5d2859c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5722de35cdc4b8fef8895eecf5bb169" id="r_ae5722de35cdc4b8fef8895eecf5bb169"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5722de35cdc4b8fef8895eecf5bb169">xBegin</a> (in self)</td></tr>
-<tr class="separator:ae5722de35cdc4b8fef8895eecf5bb169"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4412098a1ca6a3e55e9ca9186c7ad0e2" id="r_a4412098a1ca6a3e55e9ca9186c7ad0e2"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4412098a1ca6a3e55e9ca9186c7ad0e2">xEnd</a> (in self)</td></tr>
-<tr class="separator:a4412098a1ca6a3e55e9ca9186c7ad0e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6fbf1357e1017847ee63636b30d18c13" id="r_a6fbf1357e1017847ee63636b30d18c13"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fbf1357e1017847ee63636b30d18c13">x_end</a> (in self)</td></tr>
-<tr class="separator:a6fbf1357e1017847ee63636b30d18c13"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a67f50de2318f15e3e90ed35492aed996" id="r_a67f50de2318f15e3e90ed35492aed996"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67f50de2318f15e3e90ed35492aed996">y_begin</a> (in self)</td></tr>
-<tr class="separator:a67f50de2318f15e3e90ed35492aed996"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a239779c3a31e302f5050f9c47da77056" id="r_a239779c3a31e302f5050f9c47da77056"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a239779c3a31e302f5050f9c47da77056">yBegin</a> (in self)</td></tr>
-<tr class="separator:a239779c3a31e302f5050f9c47da77056"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a33e5c093d4f8e7704c07102a03316ec5" id="r_a33e5c093d4f8e7704c07102a03316ec5"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33e5c093d4f8e7704c07102a03316ec5">y_end</a> (in self)</td></tr>
-<tr class="separator:a33e5c093d4f8e7704c07102a03316ec5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aefb77a81914395c2e333a6530239d510" id="r_aefb77a81914395c2e333a6530239d510"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefb77a81914395c2e333a6530239d510">yEnd</a> (in self)</td></tr>
-<tr class="separator:aefb77a81914395c2e333a6530239d510"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab5cae8527fe78b3bd2f406af6d884a9a" id="r_ab5cae8527fe78b3bd2f406af6d884a9a"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5cae8527fe78b3bd2f406af6d884a9a">x_min</a> (in self)</td></tr>
-<tr class="separator:ab5cae8527fe78b3bd2f406af6d884a9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a948bbbaa2d256bf5a4a7fdc167f0e002" id="r_a948bbbaa2d256bf5a4a7fdc167f0e002"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a948bbbaa2d256bf5a4a7fdc167f0e002">xMin</a> (in self)</td></tr>
-<tr class="separator:a948bbbaa2d256bf5a4a7fdc167f0e002"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab1e2f8975f58daa5626e15746e01805a" id="r_ab1e2f8975f58daa5626e15746e01805a"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1e2f8975f58daa5626e15746e01805a">x_max</a> (in self)</td></tr>
-<tr class="separator:ab1e2f8975f58daa5626e15746e01805a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab806e9a1efadaa5cb45a9225aa8606ce" id="r_ab806e9a1efadaa5cb45a9225aa8606ce"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab806e9a1efadaa5cb45a9225aa8606ce">xMax</a> (in self)</td></tr>
-<tr class="separator:ab806e9a1efadaa5cb45a9225aa8606ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae38938f014cebcf42db7544dcb20b8df" id="r_ae38938f014cebcf42db7544dcb20b8df"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae38938f014cebcf42db7544dcb20b8df">y_min</a> (in self)</td></tr>
-<tr class="separator:ae38938f014cebcf42db7544dcb20b8df"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3f8e91c47e383f6eff3666306f65bc37" id="r_a3f8e91c47e383f6eff3666306f65bc37"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f8e91c47e383f6eff3666306f65bc37">yMin</a> (in self)</td></tr>
-<tr class="separator:a3f8e91c47e383f6eff3666306f65bc37"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa98bc38457bd5ecfa86fd130f1a75b85" id="r_aa98bc38457bd5ecfa86fd130f1a75b85"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa98bc38457bd5ecfa86fd130f1a75b85">y_max</a> (in self)</td></tr>
-<tr class="separator:aa98bc38457bd5ecfa86fd130f1a75b85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5419b6bdd99aace61610d944268e01e5" id="r_a5419b6bdd99aace61610d944268e01e5"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5419b6bdd99aace61610d944268e01e5">yMax</a> (in self)</td></tr>
-<tr class="separator:a5419b6bdd99aace61610d944268e01e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
-Protected Member Functions</h2></td></tr>
-<tr class="memitem:a5a213dfbb147f780b550ce13d07254e6" id="r_a5a213dfbb147f780b550ce13d07254e6"><td class="memItemLeft" align="right" valign="top">function&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a213dfbb147f780b550ce13d07254e6">copyElement</a> (in self)</td></tr>
-<tr class="separator:a5a213dfbb147f780b550ce13d07254e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a02fc0af0cdd4b569fe9af91c0148988e" id="r_a02fc0af0cdd4b569fe9af91c0148988e"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a02fc0af0cdd4b569fe9af91c0148988e">Spline1D</a> (in kind, in varargin)</td></tr>
+<tr class="memitem:a267092b89db97d5a5d16a4b2fc5831aa" id="r_a267092b89db97d5a5d16a4b2fc5831aa"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a267092b89db97d5a5d16a4b2fc5831aa">build</a> (in self, in varargin)</td></tr>
+<tr class="memitem:a58219a48d2a3f19028baf13893ba5100" id="r_a58219a48d2a3f19028baf13893ba5100"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a58219a48d2a3f19028baf13893ba5100">eval_coeffs</a> (in self)</td></tr>
+<tr class="memitem:abc98272afe43e90f4b06cb4cdd1cf7c6" id="r_abc98272afe43e90f4b06cb4cdd1cf7c6"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#abc98272afe43e90f4b06cb4cdd1cf7c6">eval_y_min_max</a> (in self)</td></tr>
+<tr class="memitem:a7a533d318a19ad5a5546dd0eb1f2e8b1" id="r_a7a533d318a19ad5a5546dd0eb1f2e8b1"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a7a533d318a19ad5a5546dd0eb1f2e8b1">eval</a> (in self, in x)</td></tr>
+<tr class="memitem:a2bd582a09893719a12513f7fd0c10d88" id="r_a2bd582a09893719a12513f7fd0c10d88"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a2bd582a09893719a12513f7fd0c10d88">eval_D</a> (in self, in x)</td></tr>
+<tr class="memitem:af4290b63024b00bdad7285295018b28f" id="r_af4290b63024b00bdad7285295018b28f"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#af4290b63024b00bdad7285295018b28f">eval_DD</a> (in self, in x)</td></tr>
+<tr class="memitem:a73ec70469bdcf6f23401f68b95d19c68" id="r_a73ec70469bdcf6f23401f68b95d19c68"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a73ec70469bdcf6f23401f68b95d19c68">eval_DDD</a> (in self, in x)</td></tr>
+<tr class="memitem:a806c1e671df6eb7538673bb43b6b086d" id="r_a806c1e671df6eb7538673bb43b6b086d"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a806c1e671df6eb7538673bb43b6b086d">eval_DDDD</a> (in self, in x)</td></tr>
+<tr class="memitem:a4cf8480933b70257ff2b3ad4e609d088" id="r_a4cf8480933b70257ff2b3ad4e609d088"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a4cf8480933b70257ff2b3ad4e609d088">eval_DDDDD</a> (in self, in x)</td></tr>
+<tr class="memitem:ae5757d3cdde8be29d412334f1439baaf" id="r_ae5757d3cdde8be29d412334f1439baaf"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae5757d3cdde8be29d412334f1439baaf">make_closed</a> (in self)</td></tr>
+<tr class="memitem:a54a352ffe125c758f515429f3c8f8804" id="r_a54a352ffe125c758f515429f3c8f8804"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a54a352ffe125c758f515429f3c8f8804">make_opened</a> (in self)</td></tr>
+<tr class="memitem:a06decdeb03033ed05a9e12c4432332d0" id="r_a06decdeb03033ed05a9e12c4432332d0"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a06decdeb03033ed05a9e12c4432332d0">is_closed</a> (in self)</td></tr>
+<tr class="memitem:a75c0c2bf336e8a6c15b5158984461990" id="r_a75c0c2bf336e8a6c15b5158984461990"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a75c0c2bf336e8a6c15b5158984461990">make_bounded</a> (in self)</td></tr>
+<tr class="memitem:a733d6d4a9a4f48b86011fb3bd0c359cf" id="r_a733d6d4a9a4f48b86011fb3bd0c359cf"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a733d6d4a9a4f48b86011fb3bd0c359cf">make_unbounded</a> (in self)</td></tr>
+<tr class="memitem:a2bb9b346ec5f98aa368ed5c11d76730a" id="r_a2bb9b346ec5f98aa368ed5c11d76730a"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a2bb9b346ec5f98aa368ed5c11d76730a">is_bounded</a> (in self)</td></tr>
+<tr class="memitem:a835bc1b52f06182983629bfb06ad5683" id="r_a835bc1b52f06182983629bfb06ad5683"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a835bc1b52f06182983629bfb06ad5683">make_extended_constant</a> (in self)</td></tr>
+<tr class="memitem:a68ccb447bdd220f856ae3d767913a8e0" id="r_a68ccb447bdd220f856ae3d767913a8e0"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a68ccb447bdd220f856ae3d767913a8e0">make_extended_not_constant</a> (in self)</td></tr>
+<tr class="memitem:a35dcebbc4a793a8a98d5f5f0f905c621" id="r_a35dcebbc4a793a8a98d5f5f0f905c621"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a35dcebbc4a793a8a98d5f5f0f905c621">is_extended_constant</a> (in self)</td></tr>
+<tr class="memitem:a86f9cc9fba8db36c305853ac5d2859c7" id="r_a86f9cc9fba8db36c305853ac5d2859c7"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a86f9cc9fba8db36c305853ac5d2859c7">x_begin</a> (in self)</td></tr>
+<tr class="memitem:ae5722de35cdc4b8fef8895eecf5bb169" id="r_ae5722de35cdc4b8fef8895eecf5bb169"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae5722de35cdc4b8fef8895eecf5bb169">xBegin</a> (in self)</td></tr>
+<tr class="memitem:a4412098a1ca6a3e55e9ca9186c7ad0e2" id="r_a4412098a1ca6a3e55e9ca9186c7ad0e2"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a4412098a1ca6a3e55e9ca9186c7ad0e2">xEnd</a> (in self)</td></tr>
+<tr class="memitem:a6fbf1357e1017847ee63636b30d18c13" id="r_a6fbf1357e1017847ee63636b30d18c13"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a6fbf1357e1017847ee63636b30d18c13">x_end</a> (in self)</td></tr>
+<tr class="memitem:a67f50de2318f15e3e90ed35492aed996" id="r_a67f50de2318f15e3e90ed35492aed996"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a67f50de2318f15e3e90ed35492aed996">y_begin</a> (in self)</td></tr>
+<tr class="memitem:a239779c3a31e302f5050f9c47da77056" id="r_a239779c3a31e302f5050f9c47da77056"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a239779c3a31e302f5050f9c47da77056">yBegin</a> (in self)</td></tr>
+<tr class="memitem:a33e5c093d4f8e7704c07102a03316ec5" id="r_a33e5c093d4f8e7704c07102a03316ec5"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a33e5c093d4f8e7704c07102a03316ec5">y_end</a> (in self)</td></tr>
+<tr class="memitem:aefb77a81914395c2e333a6530239d510" id="r_aefb77a81914395c2e333a6530239d510"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#aefb77a81914395c2e333a6530239d510">yEnd</a> (in self)</td></tr>
+<tr class="memitem:ab5cae8527fe78b3bd2f406af6d884a9a" id="r_ab5cae8527fe78b3bd2f406af6d884a9a"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ab5cae8527fe78b3bd2f406af6d884a9a">x_min</a> (in self)</td></tr>
+<tr class="memitem:a948bbbaa2d256bf5a4a7fdc167f0e002" id="r_a948bbbaa2d256bf5a4a7fdc167f0e002"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a948bbbaa2d256bf5a4a7fdc167f0e002">xMin</a> (in self)</td></tr>
+<tr class="memitem:ab1e2f8975f58daa5626e15746e01805a" id="r_ab1e2f8975f58daa5626e15746e01805a"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ab1e2f8975f58daa5626e15746e01805a">x_max</a> (in self)</td></tr>
+<tr class="memitem:ab806e9a1efadaa5cb45a9225aa8606ce" id="r_ab806e9a1efadaa5cb45a9225aa8606ce"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ab806e9a1efadaa5cb45a9225aa8606ce">xMax</a> (in self)</td></tr>
+<tr class="memitem:ae38938f014cebcf42db7544dcb20b8df" id="r_ae38938f014cebcf42db7544dcb20b8df"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#ae38938f014cebcf42db7544dcb20b8df">y_min</a> (in self)</td></tr>
+<tr class="memitem:a3f8e91c47e383f6eff3666306f65bc37" id="r_a3f8e91c47e383f6eff3666306f65bc37"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a3f8e91c47e383f6eff3666306f65bc37">yMin</a> (in self)</td></tr>
+<tr class="memitem:aa98bc38457bd5ecfa86fd130f1a75b85" id="r_aa98bc38457bd5ecfa86fd130f1a75b85"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#aa98bc38457bd5ecfa86fd130f1a75b85">y_max</a> (in self)</td></tr>
+<tr class="memitem:a5419b6bdd99aace61610d944268e01e5" id="r_a5419b6bdd99aace61610d944268e01e5"><td class="memItemLeft">function&#160;</td><td class="memItemRight"><a class="el" href="#a5419b6bdd99aace61610d944268e01e5">yMax</a> (in self)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>MATLAB class wrapper for the underlying C++ class </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a02fc0af0cdd4b569fe9af91c0148988e" name="a02fc0af0cdd4b569fe9af91c0148988e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a02fc0af0cdd4b569fe9af91c0148988e">&#9670;&#160;</a></span>Spline1D()</h2>
 
@@ -243,34 +579,51 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Build a spline given a table of point and type:</p>
-<div class="fragment"><div class="line">% build a spline given points and spline spline</div>
-<div class="line">obj = Spline1D( x, y, kind );</div>
-<div class="line">% build Hermite type spline (do not use kind)</div>
-<div class="line">obj = Spline1D( x, y, yp );</div>
+<p>Create a spline of type <span class="tt">kind</span> and, optionally, build it:</p>
+<div class="fragment"><div class="line">% empty spline of the given kind (build it later with spl.build)</div>
+<div class="line">spl = Spline1D( kind );</div>
+<div class="line">% build a spline given points and spline type</div>
+<div class="line">spl = Spline1D( kind, x, y );</div>
+<div class="line">% cubic spline with boundary conditions:</div>
+<div class="line">% subtype = &#39;extrapolate&#39;, &#39;natural&#39;, &#39;parabolic&#39; or &#39;not_a_knot&#39;</div>
+<div class="line">spl = Spline1D( &#39;cubic&#39;, x, y, subtype );</div>
+<div class="line">% Hermite spline with given nodal derivatives yp</div>
+<div class="line">spl = Spline1D( &#39;hermite&#39;, x, y, yp );</div>
+<div class="line">% read the data from a file (yaml, json or toml)</div>
+<div class="line">spl = Spline1D( kind, file );</div>
 </div><!-- fragment --><p>Kind is a string and can be any of</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadLeft">kind   </th><th class="markdownTableHeadLeft">meaning    </th></tr>
+<th class="markdownTableHeadLeft">kind  </th><th class="markdownTableHeadLeft">meaning  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">'linear'   </td><td class="markdownTableBodyLeft">linear spline (only continuous)    </td></tr>
+<td class="markdownTableBodyLeft">'constant'  </td><td class="markdownTableBodyLeft">piecewise constant spline (discontinuous)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">'cubic'   </td><td class="markdownTableBodyLeft">cubic spline ( \( C^2 \) function)    </td></tr>
+<td class="markdownTableBodyLeft">'linear'  </td><td class="markdownTableBodyLeft">linear spline (only continuous)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">'akima'   </td><td class="markdownTableBodyLeft">Akima non oscillatory spline ( \( C^1 \) function)    </td></tr>
+<td class="markdownTableBodyLeft">'cubic'  </td><td class="markdownTableBodyLeft">cubic spline ( \( C^2 \) function)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">'bessel'   </td><td class="markdownTableBodyLeft">bessel non oscillatory spline ( \( C^1 \) function)    </td></tr>
+<td class="markdownTableBodyLeft">'akima'  </td><td class="markdownTableBodyLeft">Akima non oscillatory spline ( \( C^1 \) function)  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">'pchip'   </td><td class="markdownTableBodyLeft">Monotone \( C^1 \) function    </td></tr>
+<td class="markdownTableBodyLeft">'vanleer'  </td><td class="markdownTableBodyLeft">Van Leer non oscillatory spline ( \( C^1 \) function)  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyLeft">'hermite'   </td><td class="markdownTableBodyLeft">Hermite spline (set \( p_k \) and \( p&#39;_k \))    </td></tr>
+<td class="markdownTableBodyLeft">'pchip'  </td><td class="markdownTableBodyLeft">Monotone \( C^1 \) function  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyLeft">'quintic'   </td><td class="markdownTableBodyLeft">Quintic spline ( \( C^3 \) function)   </td></tr>
+<td class="markdownTableBodyLeft">'hermite'  </td><td class="markdownTableBodyLeft">Hermite spline (set \( p_k \) and \( p&#39;_k \))  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'quintic'  </td><td class="markdownTableBodyLeft">Quintic spline, same as 'quintic_pchip' ( \( C^2 \))  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'quintic_pchip'  </td><td class="markdownTableBodyLeft">Quintic spline, Yp from pchip ( \( C^2 \) function)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'quintic_cubic'  </td><td class="markdownTableBodyLeft">Quintic spline, Yp from cubic spline ( \( C^2 \))  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyLeft">'quintic_akima'  </td><td class="markdownTableBodyLeft">Quintic spline ( \( C^2 \) function)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyLeft">'quintic_vanleer'  </td><td class="markdownTableBodyLeft">Quintic spline ( \( C^2 \) function)  </td></tr>
 </table>
 
 </div>
 </div>
-<h2 class="groupheader">Member Function Documentation</h2>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a267092b89db97d5a5d16a4b2fc5831aa" name="a267092b89db97d5a5d16a4b2fc5831aa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a267092b89db97d5a5d16a4b2fc5831aa">&#9670;&#160;</a></span>build()</h2>
 
@@ -289,40 +642,15 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Build a spline given a table of point and type:</p>
-<div class="fragment"><div class="line">obj.build( x, y, kind );</div>
+<p>(Re)build the spline, of the kind chosen in the constructor, from a table of points:</p>
+<div class="fragment"><div class="line">spl.build( x, y );</div>
 <div class="line"> </div>
-<div class="line">obj.build( x, y, yp ); % build Hermite type spline</div>
+<div class="line">spl.build( x, y, subtype ); % cubic spline: &#39;extrapolate&#39;, &#39;natural&#39;, &#39;parabolic&#39;, &#39;not_a_knot&#39;</div>
+<div class="line"> </div>
+<div class="line">spl.build( x, y, yp ); % Hermite type spline, yp = nodal derivatives</div>
+<div class="line"> </div>
+<div class="line">spl.build( file ); % reading data from file (yaml, json or toml)</div>
 </div><!-- fragment --> 
-</div>
-</div>
-<a id="a5a213dfbb147f780b550ce13d07254e6" name="a5a213dfbb147f780b550ce13d07254e6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a213dfbb147f780b550ce13d07254e6">&#9670;&#160;</a></span>copyElement()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">function Spline1D::copyElement </td>
-          <td>(</td>
-          <td class="paramtype">in</td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">protected</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Make a deep copy of a curve object</p>
-<p><b>Usage</b></p>
-<div class="fragment"><div class="line">B = A.copy();</div>
-</div><!-- fragment --><p>where <code>A</code> is the curve object to be copied. </p>
-
 </div>
 </div>
 <a id="a7a533d318a19ad5a5546dd0eb1f2e8b1" name="a7a533d318a19ad5a5546dd0eb1f2e8b1"></a>
@@ -343,13 +671,13 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Evaluate spline at <code>x</code> returning vaues and derivatives</p>
-<div class="fragment"><div class="line">p = obj.eval( x );</div>
-<div class="line">[p,p_D] = obj.eval( x );</div>
-<div class="line">[p,p_D,p_DD] = obj.eval( x );</div>
-<div class="line">[p,p_D,p_DD,p_DDD] = obj.eval( x );</div>
-<div class="line">[p,p_D,p_DD,p_DDD,p_DDDD] = obj.eval( x );</div>
-<div class="line">[p,p_D],p_DD,p_DDD,p_DDDD,p_DDDDD] = obj.eval( x );</div>
+<p>Evaluate spline at <span class="tt">x</span> returning values and derivatives</p>
+<div class="fragment"><div class="line">p = spl.eval( x );</div>
+<div class="line">[p,p_D] = spl.eval( x );</div>
+<div class="line">[p,p_D,p_DD] = spl.eval( x );</div>
+<div class="line">[p,p_D,p_DD,p_DDD] = spl.eval( x );</div>
+<div class="line">[p,p_D,p_DD,p_DDD,p_DDDD] = spl.eval( x );</div>
+<div class="line">[p,p_D,p_DD,p_DDD,p_DDDD,p_DDDDD] = spl.eval( x );</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -367,10 +695,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>x, y [, yp or subtype] </p>
 <p>Return the coeffs of the polynomial of the spline</p>
-<div class="fragment"><div class="line">[coeffs,nodes] = obj.eval_coeffs();</div>
+<div class="fragment"><div class="line">[coeffs,nodes] = spl.eval_coeffs();</div>
 </div><!-- fragment --><ul>
 <li>[out] coeffs matrix which rows are the polynomial coeffs</li>
 <li>[out] nodes where the spline is defined </li>
@@ -396,8 +722,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Evaluate spline derivative at <code>x</code></p>
-<div class="fragment"><div class="line">p_D = obj.eval_D( x );</div>
+<p>Evaluate spline derivative at <span class="tt">x</span></p>
+<div class="fragment"><div class="line">p_D = spl.eval_D( x );</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -419,8 +745,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Evaluate spline second derivative at <code>x</code></p>
-<div class="fragment"><div class="line">p_DD = obj.eval_DD( x );</div>
+<p>Evaluate spline second derivative at <span class="tt">x</span></p>
+<div class="fragment"><div class="line">p_DD = spl.eval_DD( x );</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -442,8 +768,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Evaluate spline third derivative at <code>x</code></p>
-<div class="fragment"><div class="line">p_DDD = obj.eval_DDD( x );</div>
+<p>Evaluate spline third derivative at <span class="tt">x</span></p>
+<div class="fragment"><div class="line">p_DDD = spl.eval_DDD( x );</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -465,8 +791,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Evaluate spline 4th derivative at <code>x</code></p>
-<div class="fragment"><div class="line">p_DDDD = obj.eval_DDDD( x );</div>
+<p>Evaluate spline 4th derivative at <span class="tt">x</span></p>
+<div class="fragment"><div class="line">p_DDDD = spl.eval_DDDD( x );</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -488,8 +814,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Evaluate spline 5th derivative at <code>x</code></p>
-<div class="fragment"><div class="line">p_DDDDD = obj.eval_DDDDD( x );</div>
+<p>Evaluate spline 5th derivative at <span class="tt">x</span></p>
+<div class="fragment"><div class="line">p_DDDDD = spl.eval_DDDDD( x );</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -507,11 +833,11 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Search the max and min values of <code>y</code> along the spline with the corresponding <code>x</code> position</p>
+<p>Search the max and min values of <span class="tt">y</span> along the spline with the corresponding <span class="tt">x</span> position</p>
 <div class="fragment"><div class="line">[i_min_pos,x_min_pos,y_min,...</div>
-<div class="line"> i_max_pos,x_max_pos,y_max] = obj.eval_y_min_max();</div>
+<div class="line"> i_max_pos,x_max_pos,y_max] = spl.eval_y_min_max();</div>
 <div class="line"> </div>
-<div class="line">SS = obj.eval_y_min_max();</div>
+<div class="line">SS = spl.eval_y_min_max();</div>
 </div><!-- fragment --><ul>
 <li>[out] i_min_pos where is the minimum (interval)</li>
 <li>[out] x_min_pos where is the minimum</li>
@@ -544,7 +870,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Check if spline is computable only in the range is defined. Return true if can be computed only in the range.</p>
-<div class="fragment"><div class="line">ok = obj.is_bounded();</div>
+<div class="fragment"><div class="line">ok = spl.is_bounded();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -563,7 +889,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return true if spline is of closed type</p>
-<div class="fragment"><div class="line">ok = obj.is_closed();</div>
+<div class="fragment"><div class="line">ok = spl.is_closed();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -582,7 +908,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Check if extrapolation outside the range as a polynomial</p>
-<div class="fragment"><div class="line">ok = obj.is_extended_constant();</div>
+<div class="fragment"><div class="line">ok = spl.is_extended_constant();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -600,8 +926,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Make spline computable only in the range is defined. If <code>x</code> is outside range an error is produced.</p>
-<div class="fragment"><div class="line">obj.make_bounded();</div>
+<p>Make spline computable only in the range is defined. If <span class="tt">x</span> is outside range an error is produced.</p>
+<div class="fragment"><div class="line">spl.make_bounded();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -620,7 +946,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Set spline as closed</p>
-<div class="fragment"><div class="line">obj.make_closed();</div>
+<div class="fragment"><div class="line">spl.make_closed();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -639,7 +965,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Set extrapolation outside the range as a constant spline</p>
-<div class="fragment"><div class="line">obj.make_extended_constant();</div>
+<div class="fragment"><div class="line">spl.make_extended_constant();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -658,7 +984,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Set extrapolation outside the range as a polynomial</p>
-<div class="fragment"><div class="line">obj.make_extended_not_constant();</div>
+<div class="fragment"><div class="line">spl.make_extended_not_constant();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -677,7 +1003,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Set spline as opened</p>
-<div class="fragment"><div class="line">obj.make_opened();</div>
+<div class="fragment"><div class="line">spl.make_opened();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -695,8 +1021,8 @@ Protected Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Make spline computable outside the range is defined. If <code>x</code> is outside range value is extrapolated.</p>
-<div class="fragment"><div class="line">obj.make_unbounded();</div>
+<p>Make spline computable outside the range is defined. If <span class="tt">x</span> is outside range value is extrapolated.</p>
+<div class="fragment"><div class="line">spl.make_unbounded();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -715,7 +1041,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return initial x-coordinate of the spline</p>
-<div class="fragment"><div class="line">x = obj.x_begin();</div>
+<div class="fragment"><div class="line">x = spl.x_begin();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -752,7 +1078,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return maximum x-coordinate of the spline</p>
-<div class="fragment"><div class="line">x = obj.x_max();</div>
+<div class="fragment"><div class="line">x = spl.x_max();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -771,7 +1097,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return minimum x-coordinate of the spline</p>
-<div class="fragment"><div class="line">x = obj.x_min();</div>
+<div class="fragment"><div class="line">x = spl.x_min();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -808,7 +1134,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return final x-coordinate of the spline</p>
-<div class="fragment"><div class="line">x = obj.x_end();</div>
+<div class="fragment"><div class="line">x = spl.x_end();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -863,7 +1189,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return initial y-coordinate of the spline</p>
-<div class="fragment"><div class="line">y = obj.y_begin();</div>
+<div class="fragment"><div class="line">y = spl.y_begin();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -882,7 +1208,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return final y-coordinate of the spline</p>
-<div class="fragment"><div class="line">y = obj.y_end();</div>
+<div class="fragment"><div class="line">y = spl.y_end();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -901,7 +1227,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return maximum y-coordinate of the spline</p>
-<div class="fragment"><div class="line">y = obj.y_max();</div>
+<div class="fragment"><div class="line">y = spl.y_max();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -920,7 +1246,7 @@ Protected Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>Return minimum y-coordinate of the spline</p>
-<div class="fragment"><div class="line">y = obj.y_min();</div>
+<div class="fragment"><div class="line">y = spl.y_min();</div>
 </div><!-- fragment --> 
 </div>
 </div>
@@ -997,12 +1323,12 @@ Protected Member Functions</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Splines/toolbox/lib/<b>Spline1D.m</b></li>
+<li>toolbox/lib/<b>Spline1D.m</b></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -1011,59 +1337,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen2/html/class_spline1_d.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

@@ -35,7 +35,7 @@ classdef SplineSet < handle
     %> | 'vanleer'    | Van Leer non oscillatory spline (\f$ C^1 \f$ function)     |
     %> | 'pchip'      | Monotone \f$ C^1 \f$ function                            |
     %> | 'hermite'    | Hermite spline (set \f$ p_k \f$ and \f$ p'_k \f$)        |
-    %> | 'quintic'    | Quintic spline (\f$ C^2 \f$ function)                    |
+    %> | 'quintic'    | Quintic spline, same as 'quintic_pchip' (\f$ C^2 \f$) |
     %>
     function self = SplineSet( varargin )
       self.objectHandle = SplineSetMexWrapper( 'new' );
@@ -122,7 +122,7 @@ classdef SplineSet < handle
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Return initial t-coordinate of the spline
+    %> Return final t-coordinate of the spline
     %>
     %> ```{matlab}
     %>   t = spl.tmax();

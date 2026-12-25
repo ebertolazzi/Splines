@@ -1,0 +1,14 @@
+.. meta::6557ec28317197340e50d33870006a383327a02643b38223bbbc568d906ec63f03a781529e28a09cc05e31d3b4512f44214a037d27a3d405da2c049056aa42c2
+
+:orphan:
+
+.. title:: Splines: SplinesLoad::Spline2D Class Reference
+
+Spline2D Class Reference
+========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_splines_load_1_1_spline2_d.html

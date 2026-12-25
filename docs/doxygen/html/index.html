@@ -1,68 +1,487 @@
+
 <!DOCTYPE html>
 
-<html lang="en" data-content_root="../../">
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Splines: Main Page &#8212; Splines</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=a746c00c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/agogo.css?v=9f70d9a6" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-    <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
+    <title>Splines: Splines: Getting Started &#8212; Splines</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=9e3b0030" />
-    <script src="../../_static/jquery.js?v=5d32c60e"></script>
-    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-    <script src="../../_static/doctools.js?v=9a2dae69"></script>
-    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-    <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-    <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-    <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-  </head><body>
-    <div class="header-wrapper" role="banner">
-      <div class="header">
-          <p class="logo"><a href="../../index.html">
-            <img class="logo" src="../../_static/logo.png" alt="Logo of Splines"/>
-          </a></p>
-        <div class="headertitle"><a
-          href="../../index.html">Splines</a></div>
-<!--
-        <div class="rel" role="navigation" aria-label="Related">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a>
-        </div>
--->
-       </div>
-    </div>
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <div class="content-wrapper">
-      <div class="content">
-        <div class="document">
-            
-      <div class="documentwrapper">
-        <div class="bodywrapper">
-          <div class="body" role="main">
-            
+    <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Namespaces" href="namespaces_namespaces.html" />
+    <link rel="prev" title="C++ API" href="../../index_CPP.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="annotated_classes.html">Classes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="functions_class_members.html">Class Members</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="files_files.html">Files</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="files.html">File List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="globals_file_members.html">File Members</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index_CPP.html" class="nav-link">C++ API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Splines: Splines: Getting Started</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="splines">
-<h1>Splines<a class="headerlink" href="#splines" title="Link to this heading">¶</a></h1>
+<h1>Splines<a class="headerlink" href="#splines" title="Link to this heading">#</a></h1>
 <div class="toctree-wrapper compound">
 </div>
 <div class="doxygen-content docutils container">
@@ -71,15 +490,12 @@
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Splines: Main Page</title>
+<title>Splines: Splines: Getting Started</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -107,38 +523,269 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="doc-content">
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
-<div class="header">
-  <div class="headertitle"><div class="title">Splines Documentation</div></div>
+<div><div class="header">
+  <div class="headertitle"><div class="title"><a class="el" href="namespace_splines.html">Splines</a>: Getting Started </div></div>
 </div><!--header-->
 <div class="contents">
-<a href="doxygen_crawl.html"></a>
+<div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
+<p><b><a class="el" href="namespace_splines.html">Splines</a></b> is a C++20 library for one- and two-dimensional interpolation: piecewise polynomial curves through given data points, sets of curves that share the same abscissae, parametric curves in any dimension, and spline surfaces on rectangular grids. This is the API reference, generated directly from the header comments; for build instructions, CMake integration and the MATLAB toolbox see the project <a href="https://github.com/ebertolazzi/Splines">README</a>.</p>
+<p>Everything lives in namespace <a class="el" href="namespace_splines.html">Splines</a>. Include the single header <span class="tt"><a class="el" href="_splines_8hh_source.html">Splines.hh</a></span>; <span class="tt">using namespace <a class="el" href="namespace_splines_load.html">SplinesLoad</a>;</span> imports the main classes only.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md0"></a>
+The 1D spline types</h1>
+<p>Every 1D spline derives from <a class="el" href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Splines::Spline</a>, which defines the common interface: building (<span class="tt">build</span>, <span class="tt">push_back</span>, <span class="tt">setup</span>), evaluation (<span class="tt">eval</span>, <span class="tt">D</span>, <span class="tt">DD</span>, <span class="tt">DDD</span>, <span class="tt">DDDD</span>, <span class="tt">DDDDD</span>, <span class="tt">operator()</span>), batch evaluation over <span class="tt">std::span</span>, domain handling (<span class="tt">make_closed</span>, <span class="tt">make_extended_constant</span>, ...), <span class="tt">set_origin</span> / <span class="tt">set_range</span>, and the piecewise-polynomial export <span class="tt">coeffs()</span>.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Class  </th><th class="markdownTableHeadNone">SplineType1D  </th><th class="markdownTableHeadNone">Continuity  </th><th class="markdownTableHeadNone">Notes  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_constant_spline.html" title="Picewise constants spline class.">Splines::ConstantSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">CONSTANT</span>  </td><td class="markdownTableBodyNone">none  </td><td class="markdownTableBodyNone">value <span class="tt">Y[i]</span> on \( [x_i, x_{i+1}) \)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_linear_spline.html" title="Linear spline class.">Splines::LinearSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">LINEAR</span>  </td><td class="markdownTableBodyNone">\(C^0\)  </td><td class="markdownTableBodyNone">piecewise linear  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_cubic_spline.html" title="Interpolating cubic spline.">Splines::CubicSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">CUBIC</span>  </td><td class="markdownTableBodyNone">\(C^2\)  </td><td class="markdownTableBodyNone">boundary conditions, see <a class="el" href="namespace_splines.html#ab2092d2e686fb0cde818848a92efea5a" title="Boundary conditions for cubic splines.">Splines::CubicSpline_BC</a>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_akima_spline.html">Splines::AkimaSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">AKIMA</span>  </td><td class="markdownTableBodyNone">\(C^1\)  </td><td class="markdownTableBodyNone">modified Akima (<span class="tt">makima</span> of MATLAB/SciPy)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_pchip_spline.html" title="Pchip (Piecewise Cubic Hermite Interpolating Polynomial) spline class.">Splines::PchipSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">PCHIP</span>  </td><td class="markdownTableBodyNone">\(C^1\)  </td><td class="markdownTableBodyNone">monotone, Fritsch&ndash;Butland (MATLAB <span class="tt">pchip</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_van_leer_spline.html" title="Shape-preserving  cubic spline with Van Leer limited derivatives.">Splines::VanLeerSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">VANLEER</span>  </td><td class="markdownTableBodyNone">\(C^1\)  </td><td class="markdownTableBodyNone">Van Leer limited derivatives  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_hermite_spline.html" title="Hermite Spline Management Class.">Splines::HermiteSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">HERMITE</span>  </td><td class="markdownTableBodyNone">\(C^1\)  </td><td class="markdownTableBodyNone">the nodal derivatives are given by the user  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><a class="el" href="class_splines_1_1_quintic_spline.html" title="Quintic spline class.">Splines::QuinticSpline</a>  </td><td class="markdownTableBodyNone"><span class="tt">QUINTIC_*</span>  </td><td class="markdownTableBodyNone">\(C^2\)  </td><td class="markdownTableBodyNone">sub-type selects the derivative estimator  </td></tr>
+</table>
+<p>The cubic family (<a class="el" href="class_splines_1_1_cubic_spline_base.html" title="Base class of the piecewise cubic splines.">Splines::CubicSplineBase</a>) stores values and first derivatives at the nodes and evaluates a cubic Hermite polynomial on each interval; the derived classes differ only in how the derivatives are computed. <a class="el" href="class_splines_1_1_quintic_spline.html" title="Quintic spline class.">Splines::QuinticSpline</a> (<a class="el" href="class_splines_1_1_quintic_spline_base.html" title="Base class of the piecewise quintic splines.">Splines::QuinticSplineBase</a>) also stores second derivatives. Its <a class="el" href="namespace_splines.html#a4087779278b5b0e91563e966496a67b1">Splines::Spline_sub_type</a> (<span class="tt">CUBIC</span>, <span class="tt">PCHIP</span> &ndash; the default &ndash;, <span class="tt">AKIMA</span>, <span class="tt">VANLEER</span>) selects the estimator of the first derivatives; the second derivatives come from a WENO estimator valid on nonuniform grids.</p>
+<p>The boundary conditions of <a class="el" href="class_splines_1_1_cubic_spline.html" title="Interpolating cubic spline.">Splines::CubicSpline</a> (default <span class="tt">EXTRAPOLATE</span> at both ends) are <span class="tt">EXTRAPOLATE</span>, <span class="tt">NATURAL</span>, <span class="tt">PARABOLIC_RUNOUT</span> and <span class="tt">NOT_A_KNOT</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+Minimal example: a cubic spline</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> x[] = { 0, 1, 2, 3, 4 };</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> y[] = { 0, 1, 0, 1, 0 };</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_cubic_spline.html">CubicSpline</a> spline( <span class="stringliteral">&quot;my_cubic&quot;</span> );</div>
+<div class="line">  spline.set_initial_BC( Splines::CubicSpline_BC::NATURAL );</div>
+<div class="line">  spline.set_final_BC( Splines::CubicSpline_BC::NATURAL );</div>
+<div class="line">  spline.build( x, y, 5 );                       <span class="comment">// 5 points</span></div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; spline( 1.5 )     &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>          <span class="comment">// value</span></div>
+<div class="line">            &lt;&lt; spline.D( 1.5 )   &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>          <span class="comment">// first derivative</span></div>
+<div class="line">            &lt;&lt; spline.DD( 1.5 )  &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>          <span class="comment">// second derivative</span></div>
+<div class="line">            &lt;&lt; spline.DDD( 1.5 ) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;         <span class="comment">// third derivative</span></div>
+<div class="line">}</div>
+<div class="ttc" id="aclass_splines_1_1_cubic_spline_html"><div class="ttname"><a href="class_splines_1_1_cubic_spline.html">Splines::CubicSpline</a></div><div class="ttdoc">Interpolating cubic spline.</div><div class="ttdef"><b>Definition</b> SplineCubic.hxx:107</div></div>
+<div class="ttc" id="anamespace_splines_load_html"><div class="ttname"><a href="namespace_splines_load.html">SplinesLoad</a></div><div class="ttdef"><b>Definition</b> Splines.hh:2000</div></div>
+</div><!-- fragment --><p><a class="el" href="namespace_splines.html">Splines</a> can also be built incrementally; the abscissae must be non-decreasing:</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_pchip_spline.html">PchipSpline</a> spline( <span class="stringliteral">&quot;incremental&quot;</span> );</div>
+<div class="line">  spline.push_back( 0, 0 );</div>
+<div class="line">  spline.push_back( 1, 1 );</div>
+<div class="line">  spline.push_back( 2, 1 );</div>
+<div class="line">  spline.push_back( 3, 4 );</div>
+<div class="line">  spline.build();</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; spline( 2.5 ) &lt;&lt; <span class="stringliteral">&quot; monotonicity = &quot;</span> &lt;&lt; spline.monotonicity() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclass_splines_1_1_pchip_spline_html"><div class="ttname"><a href="class_splines_1_1_pchip_spline.html">Splines::PchipSpline</a></div><div class="ttdoc">Pchip (Piecewise Cubic Hermite Interpolating Polynomial) spline class.</div><div class="ttdef"><b>Definition</b> SplinePchip.hxx:37</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Hermite and quintic splines</h2>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> x[]  = { 0, 1, 2, 3 };</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> y[]  = { 0, 1, 8, 27 };</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> yp[] = { 0, 3, 12, 27 };          <span class="comment">// derivatives of x^3</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_hermite_spline.html">Splines::HermiteSpline</a> hermite( <span class="stringliteral">&quot;hermite&quot;</span> );</div>
+<div class="line">  hermite.build( x, y, yp, 4 );                  <span class="comment">// the derivatives are required</span></div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_quintic_spline.html">QuinticSpline</a> quintic( Splines::Spline_sub_type::AKIMA, <span class="stringliteral">&quot;quintic&quot;</span> );</div>
+<div class="line">  quintic.build( x, y, 4 );</div>
+<div class="line"> </div>
+<div class="line">  std::cout &lt;&lt; hermite( 1.5 ) &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; quintic( 1.5 ) &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; quintic.DDDD( 1.5 ) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclass_splines_1_1_hermite_spline_html"><div class="ttname"><a href="class_splines_1_1_hermite_spline.html">Splines::HermiteSpline</a></div><div class="ttdoc">Hermite Spline Management Class.</div><div class="ttdef"><b>Definition</b> SplineHermite.hxx:37</div></div>
+<div class="ttc" id="aclass_splines_1_1_quintic_spline_html"><div class="ttname"><a href="class_splines_1_1_quintic_spline.html">Splines::QuinticSpline</a></div><div class="ttdoc">Quintic spline class.</div><div class="ttdef"><b>Definition</b> SplineQuintic.hxx:35</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+Choosing the type at run time: Spline1D</h1>
+<p><a class="el" href="class_splines_1_1_spline1_d.html" title="One-dimensional spline whose type is chosen at run time.">Splines::Spline1D</a> wraps any of the types above, selected by a <a class="el" href="namespace_splines.html#afa0cbfa0d453565be8da72f1c84125de" title="Associate a number for each type of splines implemented.">Splines::SplineType1D</a> value or by name (<span class="tt">"cubic"</span>, <span class="tt">"akima"</span>, <span class="tt">"pchip"</span>, <span class="tt">"quintic"</span>, ...; see <a class="el" href="namespace_splines.html#a8e509cf090459263433409613117dc1c">Splines::string_to_splineType1D</a>). Accessing an unbuilt Spline1D raises an error.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  std::vector&lt;double&gt; x{ 0, 1, 2, 3, 4 }, y{ 1, 2, 0, 2, 1 };</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_spline1_d.html">Spline1D</a> s( <span class="stringliteral">&quot;runtime&quot;</span> );</div>
+<div class="line">  s.build( <a class="code hl_function" href="namespace_splines.html#a8e509cf090459263433409613117dc1c">Splines::string_to_splineType1D</a>( <span class="stringliteral">&quot;akima&quot;</span> ), x, y );</div>
+<div class="line">  std::cout &lt;&lt; s.type_name() &lt;&lt; <span class="stringliteral">&quot;: &quot;</span> &lt;&lt; s.eval( 2.5 ) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclass_splines_1_1_spline1_d_html"><div class="ttname"><a href="class_splines_1_1_spline1_d.html">Splines::Spline1D</a></div><div class="ttdoc">One-dimensional spline whose type is chosen at run time.</div><div class="ttdef"><b>Definition</b> Splines1D.hxx:45</div></div>
+<div class="ttc" id="anamespace_splines_html_a8e509cf090459263433409613117dc1c"><div class="ttname"><a href="namespace_splines.html#a8e509cf090459263433409613117dc1c">Splines::string_to_splineType1D</a></div><div class="ttdeci">SplineType1D string_to_splineType1D(string_view nin)</div><div class="ttdef"><b>Definition</b> Splines.cc:28</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Sets, vectors and blends</h1>
+<ul>
+<li><a class="el" href="class_splines_1_1_spline_set.html" title="A collection of splines sharing the same independent variable (x-nodes).">Splines::SplineSet</a> &ndash; several splines (of possibly different types) sharing the same nodes, each one with a name; it can evaluate all splines at once and also use one monotone spline as the independent variable (<span class="tt">eval2*</span> methods).</li>
+<li><a class="el" href="class_splines_1_1_spline_vec.html" title="Vector spline interpolation class for parametric curves in n-dimensional space.">Splines::SplineVec</a> &ndash; a parametric curve \( t \mapsto (y_0(t), \ldots, y_{d-1}(t)) \) built with Catmull&ndash;Rom derivatives; the knots can be uniform, chord-length, centripetal or Foley&ndash;Nielson. It also computes the curvature of planar curves.</li>
+<li><a class="el" href="class_splines_1_1_spline1_dblend.html" title="Linear blend of two one-dimensional splines.">Splines::Spline1Dblend</a>, <a class="el" href="class_splines_1_1_spline2_dblend.html" title="Linear blend of two spline surfaces.">Splines::Spline2Dblend</a> &ndash; convex blends \( (1-s)\,S_0 + s\,S_1 \) of two curves or two surfaces.</li>
+</ul>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <span class="comment">// a planar curve through 4 points (stored by component)</span></div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> px[] = { 0, 1, 1, 0 };</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> py[] = { 0, 0, 1, 1 };</div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> * <span class="keyword">const</span> P[] = { px, py };</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_spline_vec.html">SplineVec</a> curve( <span class="stringliteral">&quot;curve&quot;</span> );</div>
+<div class="line">  curve.setup( 2, 4, P );            <span class="comment">// dimension 2, 4 points</span></div>
+<div class="line">  curve.set_knots_centripetal();</div>
+<div class="line">  curve.catmull_rom();</div>
+<div class="line"> </div>
+<div class="line">  <span class="keywordtype">double</span> <span class="keyword">const</span> t = 0.5 * ( curve.x_min() + curve.x_max() );</div>
+<div class="line">  std::cout &lt;&lt; curve.eval( t, 0 ) &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; curve.eval( t, 1 )</div>
+<div class="line">            &lt;&lt; <span class="stringliteral">&quot; curvature = &quot;</span> &lt;&lt; curve.curvature( t ) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclass_splines_1_1_spline_vec_html"><div class="ttname"><a href="class_splines_1_1_spline_vec.html">Splines::SplineVec</a></div><div class="ttdoc">Vector spline interpolation class for parametric curves in n-dimensional space.</div><div class="ttdef"><b>Definition</b> SplineVec.hxx:155</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+2D surfaces</h1>
+<p><a class="el" href="class_splines_1_1_spline2_d.html" title="A wrapper class for 2D spline surfaces (bilinear, bicubic, biquintic, etc.).">Splines::Spline2D</a> builds a surface on a rectangular grid, selected by a <a class="el" href="namespace_splines.html#a62f5c3a8bc6658fa649d56699539e3c5" title="Associate a number for each type of splines implemented.">Splines::SplineType2D</a> (<span class="tt">BILINEAR</span>, <span class="tt">BICUBIC_*</span>, <span class="tt">BIQUINTIC_*</span>). The concrete classes are <a class="el" href="class_splines_1_1_bilinear_spline.html" title="Bilinear spline surface on a rectangular grid.">Splines::BilinearSpline</a>, <a class="el" href="class_splines_1_1_bi_cubic_spline.html" title="Bicubic spline surface with estimated nodal derivatives.">Splines::BiCubicSpline</a> and <a class="el" href="class_splines_1_1_bi_quintic_spline.html" title="Biquintic spline surface with estimated nodal derivatives.">Splines::BiQuinticSpline</a>, all derived from <a class="el" href="class_splines_1_1_spline_surf.html" title="Abstract base class of the spline surfaces on rectangular grids.">Splines::SplineSurf</a>. The data matrix is given as a flat array; by default (C storage) <span class="tt">z[i*ny + j]</span> is the value at \( (x_i, y_j) \).</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  std::vector&lt;double&gt; x{ 0, 1, 2 }, y{ 0, 1 };</div>
+<div class="line">  std::vector&lt;double&gt; z;                          <span class="comment">// z(i,j) = x_i + 2 y_j, row-major</span></div>
+<div class="line">  <span class="keywordflow">for</span> ( <span class="keywordtype">double</span> xi : x )</div>
+<div class="line">    <span class="keywordflow">for</span> ( <span class="keywordtype">double</span> yj : y ) z.push_back( xi + 2 * yj );</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_spline2_d.html">Spline2D</a> surf( <span class="stringliteral">&quot;surf&quot;</span> );</div>
+<div class="line">  surf.build( Splines::SplineType2D::BICUBIC_PCHIP, x, y, z );</div>
+<div class="line">  std::cout &lt;&lt; surf( 0.5, 0.5 ) &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; surf.Dx( 0.5, 0.5 ) &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; surf.Dy( 0.5, 0.5 ) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+<div class="ttc" id="aclass_splines_1_1_spline2_d_html"><div class="ttname"><a href="class_splines_1_1_spline2_d.html">Splines::Spline2D</a></div><div class="ttdoc">A wrapper class for 2D spline surfaces (bilinear, bicubic, biquintic, etc.).</div><div class="ttdef"><b>Definition</b> Splines2D.hxx:53</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Building from a GenericContainer</h1>
+<p>Every class can be configured from a <span class="tt">GenericContainer</span> (and therefore from a JSON, YAML or TOML file through <span class="tt">setup( file_name )</span>). The keys are listed in the documentation of each <span class="tt">setup()</span> method, e.g. <a class="el" href="class_splines_1_1_spline1_d.html#adc777d1156e295e28e378217498a2e5a">Splines::Spline1D::setup()</a>, <a class="el" href="class_splines_1_1_cubic_spline.html#af1b9a10288bd98e178fb2267de3ec016" title="Setup the spline using a GenericContainer.">Splines::CubicSpline::setup()</a>, <a class="el" href="class_splines_1_1_spline_set.html#a54372dbcce6c3cfd6f3aa815642df352" title="Build spline set from GenericContainer.">Splines::SplineSet::setup()</a>, <a class="el" href="class_splines_1_1_spline2_d.html#a05776ff454c82d1b1ce2cbaa5c38f261" title="Configures the spline from a GenericContainer.">Splines::Spline2D::setup()</a>.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;iostream&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keyword">using namespace </span><a class="code hl_namespace" href="namespace_splines_load.html">SplinesLoad</a>;</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  GC_namespace::GenericContainer gc;</div>
+<div class="line">  gc[<span class="stringliteral">&quot;spline_type&quot;</span>] = <span class="stringliteral">&quot;cubic&quot;</span>;</div>
+<div class="line">  gc[<span class="stringliteral">&quot;xdata&quot;</span>]       = GC_namespace::vec_real_type{ 0, 1, 2, 3 };</div>
+<div class="line">  gc[<span class="stringliteral">&quot;ydata&quot;</span>]       = GC_namespace::vec_real_type{ 0, 1, 4, 9 };</div>
+<div class="line">  gc[<span class="stringliteral">&quot;bc_begin&quot;</span>]    = <span class="stringliteral">&quot;natural&quot;</span>;</div>
+<div class="line">  gc[<span class="stringliteral">&quot;bc_end&quot;</span>]      = <span class="stringliteral">&quot;natural&quot;</span>;</div>
+<div class="line"> </div>
+<div class="line">  <a class="code hl_class" href="class_splines_1_1_spline1_d.html">Spline1D</a> s( <span class="stringliteral">&quot;from_gc&quot;</span> );</div>
+<div class="line">  s.setup( gc );</div>
+<div class="line">  std::cout &lt;&lt; s.eval( 1.5 ) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line">}</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+The C interface</h1>
+<p><span class="tt"><a class="el" href="_splines_cinterface_8h.html" title="Plain C interface to the one-dimensional splines of the library.">Splines/SplinesCinterface.h</a></span> exposes a small C API: a registry of named 1D splines with a current one (<span class="tt"><a class="el" href="_splines_cinterface_8h.html#a93c302015a1342111d9791f00d2428ff">SPLINE_new</a></span>, <span class="tt"><a class="el" href="_splines_cinterface_8h.html#a5456aac1498f3e3abd660069fef20ba0">SPLINE_select</a></span>, <span class="tt"><a class="el" href="_splines_cinterface_8h.html#a42401ba59200b4447ddf50065bc54e19">SPLINE_push</a></span>, <span class="tt"><a class="el" href="_splines_cinterface_8h.html#a79650470fdb4e3dd94ba870b3d26b6ac">SPLINE_build</a></span>, <span class="tt"><a class="el" href="_splines_cinterface_8h.html#a60354e5e10bea276df88937a859e36a4">SPLINE_eval</a></span>, ...). Errors are reported by return values (<span class="tt">-1</span> or <span class="tt">0</span>), never by exceptions.</p>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;Splines.hh&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &quot;<a class="code" href="_splines_cinterface_8h.html">Splines/SplinesCinterface.h</a>&quot;</span></div>
+<div class="line"><span class="preprocessor">#include &lt;cstdio&gt;</span></div>
+<div class="line"> </div>
+<div class="line"><span class="keywordtype">int</span> main() {</div>
+<div class="line">  <a class="code hl_function" href="_splines_cinterface_8h.html#a93c302015a1342111d9791f00d2428ff">SPLINE_new</a>( <span class="stringliteral">&quot;s&quot;</span>, <span class="stringliteral">&quot;pchip&quot;</span> );</div>
+<div class="line">  <a class="code hl_function" href="_splines_cinterface_8h.html#a42401ba59200b4447ddf50065bc54e19">SPLINE_push</a>( 0, 0 );</div>
+<div class="line">  <a class="code hl_function" href="_splines_cinterface_8h.html#a42401ba59200b4447ddf50065bc54e19">SPLINE_push</a>( 1, 1 );</div>
+<div class="line">  <a class="code hl_function" href="_splines_cinterface_8h.html#a42401ba59200b4447ddf50065bc54e19">SPLINE_push</a>( 2, 0 );</div>
+<div class="line">  <a class="code hl_function" href="_splines_cinterface_8h.html#a79650470fdb4e3dd94ba870b3d26b6ac">SPLINE_build</a>();</div>
+<div class="line">  std::printf( <span class="stringliteral">&quot;%g %g\n&quot;</span>, <a class="code hl_function" href="_splines_cinterface_8h.html#a60354e5e10bea276df88937a859e36a4">SPLINE_eval</a>( 0.5 ), <a class="code hl_function" href="_splines_cinterface_8h.html#a5eb493ea98ed5f24685c240c5bcfb390">SPLINE_eval_D</a>( 0.5 ) );</div>
+<div class="line">  <a class="code hl_function" href="_splines_cinterface_8h.html#a0c7c6ed4c544b47854033f8bd66f11e6">SPLINE_delete</a>( <span class="stringliteral">&quot;s&quot;</span> );</div>
+<div class="line">}</div>
+<div class="ttc" id="a_splines_cinterface_8h_html"><div class="ttname"><a href="_splines_cinterface_8h.html">SplinesCinterface.h</a></div><div class="ttdoc">Plain C interface to the one-dimensional splines of the library.</div></div>
+<div class="ttc" id="a_splines_cinterface_8h_html_a0c7c6ed4c544b47854033f8bd66f11e6"><div class="ttname"><a href="_splines_cinterface_8h.html#a0c7c6ed4c544b47854033f8bd66f11e6">SPLINE_delete</a></div><div class="ttdeci">int SPLINE_delete(char const id[])</div><div class="ttdef"><b>Definition</b> SplinesCinterface.cc:191</div></div>
+<div class="ttc" id="a_splines_cinterface_8h_html_a42401ba59200b4447ddf50065bc54e19"><div class="ttname"><a href="_splines_cinterface_8h.html#a42401ba59200b4447ddf50065bc54e19">SPLINE_push</a></div><div class="ttdeci">int SPLINE_push(double x, double y)</div><div class="ttdef"><b>Definition</b> SplinesCinterface.cc:258</div></div>
+<div class="ttc" id="a_splines_cinterface_8h_html_a5eb493ea98ed5f24685c240c5bcfb390"><div class="ttname"><a href="_splines_cinterface_8h.html#a5eb493ea98ed5f24685c240c5bcfb390">SPLINE_eval_D</a></div><div class="ttdeci">double SPLINE_eval_D(double x)</div><div class="ttdef"><b>Definition</b> SplinesCinterface.cc:310</div></div>
+<div class="ttc" id="a_splines_cinterface_8h_html_a60354e5e10bea276df88937a859e36a4"><div class="ttname"><a href="_splines_cinterface_8h.html#a60354e5e10bea276df88937a859e36a4">SPLINE_eval</a></div><div class="ttdeci">double SPLINE_eval(double x)</div><div class="ttdef"><b>Definition</b> SplinesCinterface.cc:300</div></div>
+<div class="ttc" id="a_splines_cinterface_8h_html_a79650470fdb4e3dd94ba870b3d26b6ac"><div class="ttname"><a href="_splines_cinterface_8h.html#a79650470fdb4e3dd94ba870b3d26b6ac">SPLINE_build</a></div><div class="ttdeci">int SPLINE_build(void)</div><div class="ttdef"><b>Definition</b> SplinesCinterface.cc:272</div></div>
+<div class="ttc" id="a_splines_cinterface_8h_html_a93c302015a1342111d9791f00d2428ff"><div class="ttname"><a href="_splines_cinterface_8h.html#a93c302015a1342111d9791f00d2428ff">SPLINE_new</a></div><div class="ttdeci">int SPLINE_new(char const id[], char const type[])</div><div class="ttdef"><b>Definition</b> SplinesCinterface.cc:152</div></div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Behaviour to be aware of</h1>
+<p>These are the semantics of <a class="el" href="namespace_splines.html">Splines</a> 2.0 (see the README section "Behaviour changes in Splines 2.0" for the differences with 1.x):</p>
+<ul>
+<li>Nodes must be non-decreasing: decreasing <span class="tt">X</span> is rejected by every build method. Duplicate nodes are allowed and split the spline into independent pieces; an isolated node between two duplicates gets <span class="tt">Yp = 0</span>.</li>
+<li>Outside the domain an open spline is extrapolated with the first/last polynomial (or with a constant after <span class="tt">make_extended_constant()</span>); a closed spline (<span class="tt">make_closed()</span>) wraps the abscissa periodically. <span class="tt">make_bounded()</span> only stores a flag: evaluation outside the domain is not an error.</li>
+<li><span class="tt">is_monotone()</span> means <em>strictly</em> monotone; <span class="tt">monotonicity()</span> returns <span class="tt">-2</span> (non-monotone data), <span class="tt">-1</span> (non-monotone spline), <span class="tt">0</span> (monotone but not strictly) or <span class="tt">1</span> (strictly monotone).</li>
+<li>The not-a-knot cubic spline reproduces cubics exactly on any grid; 3 points give the interpolating parabola and 2 points the line.</li>
+<li><span class="tt">set_range</span> is virtual: Cubic and Quintic splines rescale their stored derivatives by <span class="tt">1/S</span> and <span class="tt">1/S²</span>; <span class="tt">set_origin</span> translates the nodes.</li>
+<li><span class="tt">coeffs()</span> uses the same layout for every spline type: the coefficient of \( (x - x_i)^k \) is stored at position <span class="tt">k</span>, constant term first.</li>
+<li><span class="tt">HermiteSpline</span> must be given the nodal derivatives: <span class="tt">build(x, y)</span> and <span class="tt">push_back</span> raise an error.</li>
+<li><span class="tt">PchipSpline</span> uses Fritsch&ndash;Butland weights and the three-point end formula of MATLAB <span class="tt">pchip</span>; <span class="tt">AkimaSpline</span> is <span class="tt">makima</span>, independent of the scale of <span class="tt">Y</span>.</li>
+<li>Accessors of an unbuilt <span class="tt">Spline1D</span> / <span class="tt">Spline2D</span> raise an error.</li>
+<li><span class="tt">SplineSet</span> rejects duplicate column names; its <span class="tt">eval2_D*</span> methods return derivatives with respect to the independent variable and raise an error where the independent spline has zero slope.</li>
+<li>Autodiff (<span class="tt">autodiff::dual1st</span>, <span class="tt">autodiff::dual2nd</span>) evaluation applies the full second-order chain rule, also with mixed seeds.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Where to go next</h1>
+<ul>
+<li><a class="el" href="class_splines_1_1_spline.html" title="Abstract base class of all the one-dimensional splines.">Splines::Spline</a> &ndash; the common 1D interface.</li>
+<li><a class="el" href="class_splines_1_1_cubic_spline_base.html" title="Base class of the piecewise cubic splines.">Splines::CubicSplineBase</a>, <a class="el" href="class_splines_1_1_quintic_spline_base.html" title="Base class of the piecewise quintic splines.">Splines::QuinticSplineBase</a> &ndash; the Hermite families.</li>
+<li><a class="el" href="class_splines_1_1_spline1_d.html" title="One-dimensional spline whose type is chosen at run time.">Splines::Spline1D</a>, <a class="el" href="class_splines_1_1_spline2_d.html" title="A wrapper class for 2D spline surfaces (bilinear, bicubic, biquintic, etc.).">Splines::Spline2D</a> &ndash; run-time selection of the type.</li>
+<li><a class="el" href="class_splines_1_1_spline_set.html" title="A collection of splines sharing the same independent variable (x-nodes).">Splines::SplineSet</a>, <a class="el" href="class_splines_1_1_spline_vec.html" title="Vector spline interpolation class for parametric curves in n-dimensional space.">Splines::SplineVec</a> &ndash; multi-column data and parametric curves.</li>
+<li><a class="el" href="class_splines_1_1_spline_surf.html" title="Abstract base class of the spline surfaces on rectangular grids.">Splines::SplineSurf</a> &ndash; the common surface interface.</li>
+<li>The <a href="namespaces_namespaces.html">namespace Splines</a> index lists every free function (Hermite bases, parametrizations, curvature, type conversion, ...).</li>
+</ul>
+<p><em>This page is generated from <span class="tt">doc_generate/tutorial.md</span> (Doxygen mainpage).</em> </p>
+</div></div><!-- PageDoc -->
+
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -147,59 +794,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-            <div class="clearer"></div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-        </div>
-      </div>
-        </div>
-        <div class="sidebar">
-          
-          <h3>Table of Contents</h3>
-          <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../usage.html">Splines</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../author.html">Author</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-          <search role="search">
-            <h3 style="margin-top: 1.5em;">Search</h3>
-            <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" />
-                <input type="submit" value="Go" />
-            </form>
-          </search>
-
-        </div>
-        <div class="clearer"></div>
-      </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-    <div class="footer-wrapper">
-      <div class="footer">
-<!--
-        <div class="left">
-          <div role="navigation" aria-label="Related">
-            <a href="../../genindex.html" title="General Index"
-              >index</a>
-          </div>
-          <div role="note" aria-label="source link">
-              <br/>
-              <a href="../../_sources/doxygen/html/index.rst.txt"
-                rel="nofollow">Show Source</a>
-          </div>
-        </div>
--->
-        <div class="right">
-          
-    <div class="footer" role="contentinfo">
-      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
-    </div>
-        </div>
-        <div class="clearer"></div>
-      </div>
-    </div>
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
   </body>
 </html>

@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Python bindings &#8212; Splines</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=ea9e71e3" />
+    <link rel="stylesheet" type="text/css" href="_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=60dbed4a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=fc97db16"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'python';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Author" href="author.html" />
+    <link rel="prev" title="Class Members - Functions" href="doxygen2/html/functions_func.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Splines - home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="Splines - home"/>
+  
+  
+    <p class="title logo__title">Splines</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Splines/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Python bindings</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="python-bindings">
+<h1>Python bindings<a class="headerlink" href="#python-bindings" title="Link to this heading">#</a></h1>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">src_python_interface</span></code> contains a <a class="reference external" href="https://pybind11.readthedocs.io">pybind11</a>
+wrapper that exposes the one-dimensional splines of the C++ library as the
+Python module <strong><code class="docutils literal notranslate"><span class="pre">Splines</span></code></strong>. The wrapper follows the C++ API: method names,
+arguments and semantics are those of the classes documented in the
+<a class="reference internal" href="index_CPP.html"><span class="doc">C++ API</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The bindings cover the 1D splines (<code class="docutils literal notranslate"><span class="pre">Splines::Spline</span></code> and its subclasses) and
+the Hermite basis functions. Surfaces (<code class="docutils literal notranslate"><span class="pre">Spline2D</span></code>, …), <code class="docutils literal notranslate"><span class="pre">Spline1D</span></code>,
+<code class="docutils literal notranslate"><span class="pre">SplineSet</span></code> and <code class="docutils literal notranslate"><span class="pre">SplineVec</span></code> are not wrapped. The Python methods have no
+docstrings: <code class="docutils literal notranslate"><span class="pre">help(Splines)</span></code> shows the signatures only, so use this page and
+the C++ reference.</p>
+</div>
+<section id="build">
+<h2>Build<a class="headerlink" href="#build" title="Link to this heading">#</a></h2>
+<p>The wrapper uses Conda for Python, CMake, the compiler toolchain and
+pybind11. From <code class="docutils literal notranslate"><span class="pre">src_python_interface</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>conda<span class="w"> </span>env<span class="w"> </span>create<span class="w"> </span>-f<span class="w"> </span>environment.yml
+conda<span class="w"> </span>activate<span class="w"> </span>splines-py
+
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DPython_EXECUTABLE:FILEPATH<span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">CONDA_PREFIX</span><span class="si">}</span><span class="s2">/bin/python"</span>
+cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel
+cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w">            </span><span class="c1"># installs ../lib/lib/Splines.&lt;ext&gt;</span>
+</pre></div>
+</div>
+<p>The CMake project builds the Splines library from the parent directory
+(<code class="docutils literal notranslate"><span class="pre">add_subdirectory(..)</span></code>), so no prebuilt library is needed. Test it with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+python<span class="w"> </span>test_splines.py<span class="w"> </span>--module-dir<span class="w"> </span>./../lib/lib
+</pre></div>
+</div>
+<p>See <code class="docutils literal notranslate"><span class="pre">src_python_interface/README.md</span></code> for troubleshooting (wrong Python
+picked by CMake, universal binaries on macOS).</p>
+</section>
+<section id="example">
+<h2>Example<a class="headerlink" href="#example" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"../lib/lib"</span><span class="p">)</span>   <span class="c1"># directory containing Splines.&lt;ext&gt;</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">Splines</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">,</span> <span class="mf">4.0</span><span class="p">]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">]</span>
+
+<span class="n">s</span> <span class="o">=</span> <span class="n">Splines</span><span class="o">.</span><span class="n">CubicSpline</span><span class="p">(</span><span class="s2">"my_cubic"</span><span class="p">)</span>
+<span class="n">s</span><span class="o">.</span><span class="n">set_initial_BC</span><span class="p">(</span><span class="n">Splines</span><span class="o">.</span><span class="n">CubicSpline_BC</span><span class="o">.</span><span class="n">NATURAL</span><span class="p">)</span>
+<span class="n">s</span><span class="o">.</span><span class="n">set_final_BC</span><span class="p">(</span><span class="n">Splines</span><span class="o">.</span><span class="n">CubicSpline_BC</span><span class="o">.</span><span class="n">NATURAL</span><span class="p">)</span>
+<span class="n">s</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="p">(</span><span class="mf">1.5</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">D</span><span class="p">(</span><span class="mf">1.5</span><span class="p">),</span> <span class="n">s</span><span class="o">.</span><span class="n">DD</span><span class="p">(</span><span class="mf">1.5</span><span class="p">))</span>   <span class="c1"># value and derivatives</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">type_name</span><span class="p">(),</span> <span class="n">s</span><span class="o">.</span><span class="n">num_points</span><span class="p">(),</span> <span class="n">s</span><span class="o">.</span><span class="n">x_min</span><span class="p">(),</span> <span class="n">s</span><span class="o">.</span><span class="n">x_max</span><span class="p">())</span>
+
+<span class="c1"># incremental construction</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">Splines</span><span class="o">.</span><span class="n">PchipSpline</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">xi</span><span class="p">,</span> <span class="n">yi</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">xi</span><span class="p">,</span> <span class="n">yi</span><span class="p">)</span>
+<span class="n">p</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+
+<span class="c1"># quintic spline with Akima estimate of the first derivatives</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">Splines</span><span class="o">.</span><span class="n">QuinticSpline</span><span class="p">(</span><span class="n">Splines</span><span class="o">.</span><span class="n">Spline_sub_type</span><span class="o">.</span><span class="n">AKIMA</span><span class="p">,</span> <span class="s2">"quintic"</span><span class="p">)</span>
+<span class="n">q</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">DDDD</span><span class="p">(</span><span class="mf">1.5</span><span class="p">))</span>
+
+<span class="c1"># Hermite spline: the nodal derivatives are required</span>
+<span class="n">h</span> <span class="o">=</span> <span class="n">Splines</span><span class="o">.</span><span class="n">HermiteSpline</span><span class="p">()</span>
+<span class="n">h</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="module-contents">
+<h2>Module contents<a class="headerlink" href="#module-contents" title="Link to this heading">#</a></h2>
+<section id="classes">
+<h3>Classes<a class="headerlink" href="#classes" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Python class</p></th>
+<th class="head"><p>C++ class</p></th>
+<th class="head"><p>Constructor</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Spline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::Spline</span></code></p></td>
+<td><p>abstract base, not constructible</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ConstantSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::ConstantSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ConstantSpline(name=&quot;ConstantSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LinearSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::LinearSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LinearSpline(name=&quot;LinearSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CubicSplineBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::CubicSplineBase</span></code></p></td>
+<td><p>base of <code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::CubicSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CubicSpline(name=&quot;CubicSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">AkimaSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::AkimaSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AkimaSpline(name=&quot;AkimaSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PchipSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::PchipSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PchipSpline(name=&quot;PchipSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VanLeerSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::VanLeerSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">VanLeerSpline(name=&quot;VanLeerSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HermiteSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::HermiteSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">HermiteSpline(name=&quot;HermiteSpline&quot;)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QuinticSplineBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::QuinticSplineBase</span></code></p></td>
+<td><p>base of <code class="docutils literal notranslate"><span class="pre">QuinticSpline</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">QuinticSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Splines::QuinticSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">QuinticSpline(name=&quot;QuinticSpline&quot;)</span></code> or <code class="docutils literal notranslate"><span class="pre">QuinticSpline(type,</span> <span class="pre">name=&quot;QuinticSpline&quot;)</span></code> with <code class="docutils literal notranslate"><span class="pre">type</span></code> a <code class="docutils literal notranslate"><span class="pre">Spline_sub_type</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the Python class hierarchy <code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code> derives from <code class="docutils literal notranslate"><span class="pre">CubicSplineBase</span></code>
+and <code class="docutils literal notranslate"><span class="pre">QuinticSpline</span></code> from <code class="docutils literal notranslate"><span class="pre">QuinticSplineBase</span></code>; all the other classes derive
+directly from <code class="docutils literal notranslate"><span class="pre">Spline</span></code>.</p>
+</section>
+<section id="methods-of-spline-inherited-by-every-class">
+<h3>Methods of <code class="docutils literal notranslate"><span class="pre">Spline</span></code> (inherited by every class)<a class="headerlink" href="#methods-of-spline-inherited-by-every-class" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Group</p></th>
+<th class="head"><p>Methods</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>build</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">build()</span></code> (from the points pushed so far), <code class="docutils literal notranslate"><span class="pre">build(x,</span> <span class="pre">y)</span></code> (lists of floats), <code class="docutils literal notranslate"><span class="pre">push_back(x,</span> <span class="pre">y)</span></code>, <code class="docutils literal notranslate"><span class="pre">drop_back()</span></code>, <code class="docutils literal notranslate"><span class="pre">reserve(n)</span></code>, <code class="docutils literal notranslate"><span class="pre">clear()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>evaluation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">s(x)</span></code>, <code class="docutils literal notranslate"><span class="pre">eval(x)</span></code>, <code class="docutils literal notranslate"><span class="pre">D(x)</span></code>, <code class="docutils literal notranslate"><span class="pre">DD(x)</span></code>, <code class="docutils literal notranslate"><span class="pre">DDD(x)</span></code>, <code class="docutils literal notranslate"><span class="pre">DDDD(x)</span></code>, <code class="docutils literal notranslate"><span class="pre">DDDDD(x)</span></code>, and the aliases <code class="docutils literal notranslate"><span class="pre">eval_D(x)</span></code> … <code class="docutils literal notranslate"><span class="pre">eval_DDDDD(x)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>nodes and range</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">num_points()</span></code>, <code class="docutils literal notranslate"><span class="pre">x_node(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">y_node(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">x_begin()</span></code>, <code class="docutils literal notranslate"><span class="pre">x_end()</span></code>, <code class="docutils literal notranslate"><span class="pre">y_begin()</span></code>, <code class="docutils literal notranslate"><span class="pre">y_end()</span></code>, <code class="docutils literal notranslate"><span class="pre">x_min()</span></code>, <code class="docutils literal notranslate"><span class="pre">x_max()</span></code>, <code class="docutils literal notranslate"><span class="pre">y_min()</span></code>, <code class="docutils literal notranslate"><span class="pre">y_max()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>domain</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is_closed()</span></code>, <code class="docutils literal notranslate"><span class="pre">make_closed()</span></code>, <code class="docutils literal notranslate"><span class="pre">make_opened()</span></code>, <code class="docutils literal notranslate"><span class="pre">is_bounded()</span></code>, <code class="docutils literal notranslate"><span class="pre">make_bounded()</span></code>, <code class="docutils literal notranslate"><span class="pre">make_unbounded()</span></code>, <code class="docutils literal notranslate"><span class="pre">set_origin(x0)</span></code>, <code class="docutils literal notranslate"><span class="pre">set_range(xmin,</span> <span class="pre">xmax)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>polynomials</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">order()</span></code>, <code class="docutils literal notranslate"><span class="pre">coeffs(transpose=False)</span></code> → <code class="docutils literal notranslate"><span class="pre">(cfs,</span> <span class="pre">nodes)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>information</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name()</span></code>, <code class="docutils literal notranslate"><span class="pre">type()</span></code> (a <code class="docutils literal notranslate"><span class="pre">SplineType1D</span></code>), <code class="docutils literal notranslate"><span class="pre">type_name()</span></code>, <code class="docutils literal notranslate"><span class="pre">str(s)</span></code>, <code class="docutils literal notranslate"><span class="pre">write_to_stream()</span></code> → <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">dump(nintervals,</span> <span class="pre">header=&quot;x\ty&quot;)</span></code> → <code class="docutils literal notranslate"><span class="pre">str</span></code> (sampled table)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">coeffs</span></code> returns the coefficients of the piecewise polynomial
+<span class="math notranslate nohighlight">\(\sum_k c_{i,k}(x-x_i)^k\)</span> as a flat list, in the layout described in
+<code class="docutils literal notranslate"><span class="pre">Splines::Spline::coeffs</span></code> (<code class="docutils literal notranslate"><span class="pre">transpose=False</span></code>: <code class="docutils literal notranslate"><span class="pre">cfs[i</span> <span class="pre">+</span> <span class="pre">k*nseg]</span></code>;
+<code class="docutils literal notranslate"><span class="pre">transpose=True</span></code>: <code class="docutils literal notranslate"><span class="pre">cfs[i*order</span> <span class="pre">+</span> <span class="pre">k]</span></code>), and the list of breakpoints.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>The current wrapper allocates <code class="docutils literal notranslate"><span class="pre">num_points()-1</span></code> breakpoints for <code class="docutils literal notranslate"><span class="pre">coeffs</span></code>,
+while the C++ method writes <code class="docutils literal notranslate"><span class="pre">num_points()</span></code> of them; the last breakpoint is
+missing from the returned list (and is written past the end of the buffer).</p>
+</div>
+</section>
+<section id="additional-methods">
+<h3>Additional methods<a class="headerlink" href="#additional-methods" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Class</p></th>
+<th class="head"><p>Methods</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CubicSplineBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">copy_spline(other)</span></code>, <code class="docutils literal notranslate"><span class="pre">yp_node(i)</span></code> (nodal derivative)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CubicSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">set_initial_BC(bc)</span></code>, <code class="docutils literal notranslate"><span class="pre">set_final_BC(bc)</span></code> with <code class="docutils literal notranslate"><span class="pre">bc</span></code> a <code class="docutils literal notranslate"><span class="pre">CubicSpline_BC</span></code> (call them before <code class="docutils literal notranslate"><span class="pre">build</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">HermiteSpline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">build(x,</span> <span class="pre">y,</span> <span class="pre">yp)</span></code> (the nodal derivatives are required: <code class="docutils literal notranslate"><span class="pre">build(x,</span> <span class="pre">y)</span></code> is not available)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QuinticSplineBase</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">copy_spline(other)</span></code>, <code class="docutils literal notranslate"><span class="pre">yp_node(i)</span></code>, <code class="docutils literal notranslate"><span class="pre">ypp_node(i)</span></code> (nodal first and second derivatives)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="enumerations">
+<h3>Enumerations<a class="headerlink" href="#enumerations" title="Link to this heading">#</a></h3>
+<p>All the values are also exported at module level.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Enum</p></th>
+<th class="head"><p>Values</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SplineType1D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CONSTANT_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">LINEAR_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">CUBIC_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">AKIMA_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">VANLEER_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">PCHIP_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">QUINTIC_CUBIC_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">QUINTIC_AKIMA_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">QUINTIC_VANLEER_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">QUINTIC_PCHIP_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">HERMITE_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">SPLINE_SET_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">SPLINE_VEC_TYPE</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SplineType2D</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BILINEAR_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BICUBIC_CUBIC_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BICUBIC_AKIMA_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BICUBIC_VANLEER_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BICUBIC_PCHIP_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BIQUINTIC_CUBIC_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BIQUINTIC_AKIMA_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BIQUINTIC_VANLEER_TYPE</span></code>, <code class="docutils literal notranslate"><span class="pre">BIQUINTIC_PCHIP_TYPE</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">CubicSpline_BC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">EXTRAPOLATE</span></code>, <code class="docutils literal notranslate"><span class="pre">NATURAL</span></code>, <code class="docutils literal notranslate"><span class="pre">PARABOLIC_RUNOUT</span></code>, <code class="docutils literal notranslate"><span class="pre">NOT_A_KNOT</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Spline_sub_type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CUBIC</span></code>, <code class="docutils literal notranslate"><span class="pre">PCHIP</span></code>, <code class="docutils literal notranslate"><span class="pre">AKIMA</span></code>, <code class="docutils literal notranslate"><span class="pre">VANLEER</span></code> (estimator of the nodal derivatives of <code class="docutils literal notranslate"><span class="pre">QuinticSpline</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="hermite-basis-functions">
+<h3>Hermite basis functions<a class="headerlink" href="#hermite-basis-functions" title="Link to this heading">#</a></h3>
+<p>Module-level functions returning the values of the Hermite basis on an
+interval of length <code class="docutils literal notranslate"><span class="pre">H</span></code>, at the local abscissa <code class="docutils literal notranslate"><span class="pre">x</span></code> in <span class="math notranslate nohighlight">\([0, H]\)</span>:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Returns</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Hermite3(x,</span> <span class="pre">H)</span></code>, <code class="docutils literal notranslate"><span class="pre">Hermite3_D</span></code>, <code class="docutils literal notranslate"><span class="pre">Hermite3_DD</span></code>, <code class="docutils literal notranslate"><span class="pre">Hermite3_DDD</span></code></p></td>
+<td><p>list of 4 values: the cubic basis and its derivatives</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Hermite5(x,</span> <span class="pre">H)</span></code>, <code class="docutils literal notranslate"><span class="pre">Hermite5_D</span></code>, …, <code class="docutils literal notranslate"><span class="pre">Hermite5_DDDDD</span></code></p></td>
+<td><p>list of 6 values: the quintic basis and its derivatives</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The ordering of the basis functions is the one of <code class="docutils literal notranslate"><span class="pre">Splines::Hermite3</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Splines::Hermite5</span></code> in the C++ reference.</p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build">Build</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#example">Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-contents">Module contents</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#classes">Classes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#methods-of-spline-inherited-by-every-class">Methods of <code class="docutils literal notranslate"><span class="pre">Spline</span></code> (inherited by every class)</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-methods">Additional methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#enumerations">Enumerations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#hermite-basis-functions">Hermite basis functions</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

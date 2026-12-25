@@ -1,8 +1,8 @@
-.. meta::a0ab23c14e385bbcbe77214c6fb8cf8c359c77e78e2b39cc2692e68998d3e18d8f4b2ab153ff3c781e572e41028542f849fa2cfd503fdc2c9c9fabe2efa2eaf4
+.. meta::9699313fa2df4d73e2e5dd6ba0137d3aeaaa2273d5560edd85ac7b2ac8fe769208d54ca1cd216555fcc8405393e37207eab498b285e5d812e8d68f037a819afd
 
 :orphan:
 
-.. title:: Splines: Main Page
+.. title:: Splines: Splines MATLAB toolbox
 
 Splines
 =======

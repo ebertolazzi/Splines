@@ -1,3 +1,9 @@
+%>
+%> MATLAB class wrapper for the Hermite base functions (cubic and quintic)
+%> and the related utilities of the C++ library: evaluation of the bases and
+%> of their derivatives, Hermite/Bezier conversion, cut and length of an
+%> Hermite cubic.
+%>
 classdef BaseHermite < handle
 
   methods
@@ -434,19 +440,61 @@ classdef BaseHermite < handle
     %
     % --------------------------------------------------------------------
     %
+    %>
+    %> Factor of the \f$ L^2(0,1) \f$ Gram matrix of the first derivatives of
+    %> the cubic Hermite base.
+    %>
+    %> ```{matlab}
+    %>   [D1,sqrtD1] = object.L2_first_derivative();
+    %> ```
+    %>
+    %> `sqrtD1` is a 3x4 matrix (coefficients of the derivatives of
+    %> \f$ h_0,\ldots,h_3 \f$ in an orthonormal basis of the polynomials of
+    %> degree 2 on [0,1]) such that `sqrtD1.'*sqrtD1` is the 4x4 matrix
+    %> \f$ \int_0^1 h^{(1)}_i(t)\, h^{(1)}_j(t)\,dt \f$.
+    %> `D1 = sqrtD1.'*sqrtD1` is that 4x4 matrix.
+    %>
     function [D1,sqrtD1] = L2_first_derivative( ~ )
       sqrtD1 = BaseHermiteMexWrapper('L2_first_derivative');
-      D1     = sqrtD1*sqrtD1.';
+      D1     = sqrtD1.'*sqrtD1;  % 4x4 Gram matrix
     end
     % --------------------------------------------------------------------
+    %>
+    %> Factor of the \f$ L^2(0,1) \f$ Gram matrix of the second derivatives of
+    %> the cubic Hermite base.
+    %>
+    %> ```{matlab}
+    %>   [D2,sqrtD2] = object.L2_second_derivative();
+    %> ```
+    %>
+    %> `sqrtD2` is a 2x4 matrix (coefficients of the derivatives of
+    %> \f$ h_0,\ldots,h_3 \f$ in an orthonormal basis of the polynomials of
+    %> degree 1 on [0,1]) such that `sqrtD2.'*sqrtD2` is the 4x4 matrix
+    %> \f$ \int_0^1 h^{(2)}_i(t)\, h^{(2)}_j(t)\,dt \f$.
+    %> `D2 = sqrtD2.'*sqrtD2` is that 4x4 matrix.
+    %>
     function [D2,sqrtD2] = L2_second_derivative( ~ )
       sqrtD2 = BaseHermiteMexWrapper('L2_second_derivative');
-      D2     = sqrtD2*sqrtD2.';
+      D2     = sqrtD2.'*sqrtD2;  % 4x4 Gram matrix
     end
     % --------------------------------------------------------------------
+    %>
+    %> Factor of the \f$ L^2(0,1) \f$ Gram matrix of the third derivatives of
+    %> the cubic Hermite base.
+    %>
+    %> ```{matlab}
+    %>   [D3,sqrtD3] = object.L2_third_derivative();
+    %> ```
+    %>
+    %> `sqrtD3` is a 1x4 matrix (coefficients of the derivatives of
+    %> \f$ h_0,\ldots,h_3 \f$ in an orthonormal basis of the polynomials of
+    %> degree 0 on [0,1]) such that `sqrtD3.'*sqrtD3` is the 4x4 matrix
+    %> \f$ \int_0^1 h^{(3)}_i(t)\, h^{(3)}_j(t)\,dt \f$.
+    %> `D3 = sqrtD3.'*sqrtD3` is that 4x4 matrix.
+    %>
     function [D3,sqrtD3] = L2_third_derivative( ~ )
       sqrtD3 = BaseHermiteMexWrapper('L2_third_derivative');
-      D3     = sqrtD3*sqrtD3.';
+      D3     = sqrtD3.'*sqrtD3;  % 4x4 Gram matrix
     end
     % --------------------------------------------------------------------
     %>

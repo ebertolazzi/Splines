@@ -12,14 +12,21 @@
   methods
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Build a spline given a table of point and type:
+    %> Create a spline of type `kind` and, optionally, build it:
     %>
     %>
     %> ```{matlab}
-    %>   % build a spline given points and spline spline
-    %>   obj = Spline1D( x, y, kind );
-    %>   % build Hermite type spline (do not use kind)
-    %>   obj = Spline1D( x, y, yp );
+    %>   % empty spline of the given kind (build it later with spl.build)
+    %>   spl = Spline1D( kind );
+    %>   % build a spline given points and spline type
+    %>   spl = Spline1D( kind, x, y );
+    %>   % cubic spline with boundary conditions:
+    %>   % subtype = 'extrapolate', 'natural', 'parabolic' or 'not_a_knot'
+    %>   spl = Spline1D( 'cubic', x, y, subtype );
+    %>   % Hermite spline with given nodal derivatives yp
+    %>   spl = Spline1D( 'hermite', x, y, yp );
+    %>   % read the data from a file (yaml, json or toml)
+    %>   spl = Spline1D( kind, file );
     %> ```
     %>
     %> Kind is a string and can be any of
@@ -33,8 +40,9 @@
     %> | 'vanleer'        | Van Leer non oscillatory spline (\f$ C^1 \f$ function)     |
     %> | 'pchip'          | Monotone \f$ C^1 \f$ function                            |
     %> | 'hermite'        | Hermite spline (set \f$ p_k \f$ and \f$ p'_k \f$)        |
-    %> | 'quintic'        | Quintic spline (\f$ C^2 \f$ function)                    |
-    %> | 'quintic_pchip'  | Quintic spline (\f$ C^2 \f$ function)                    |
+    %> | 'quintic'        | Quintic spline, same as 'quintic_pchip' (\f$ C^2 \f$)     |
+    %> | 'quintic_pchip'  | Quintic spline, Yp from pchip (\f$ C^2 \f$ function)     |
+    %> | 'quintic_cubic'  | Quintic spline, Yp from cubic spline (\f$ C^2 \f$)       |
     %> | 'quintic_akima'  | Quintic spline (\f$ C^2 \f$ function)                    |
     %> | 'quintic_vanleer'| Quintic spline (\f$ C^2 \f$ function)                    |
     %>
@@ -55,19 +63,22 @@
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Build a spline given a table of point and type:
+    %> (Re)build the spline, of the kind chosen in the constructor,
+    %> from a table of points:
     %>
     %>
     %> ```{matlab}
-    %>   spl = Spline1D( x, y, kind );
+    %>   spl.build( x, y );
     %>
-    %>   spl = Spline1D( x, y, yp ); % build Hermite type spline
+    %>   spl.build( x, y, subtype ); % cubic spline: 'extrapolate', 'natural', 'parabolic', 'not_a_knot'
     %>
-    %>   spl = Spline1D( file ); % reading data from file (yaml,json or toml)
+    %>   spl.build( x, y, yp ); % Hermite type spline, yp = nodal derivatives
+    %>
+    %>   spl.build( file ); % reading data from file (yaml, json or toml)
     %> ```
     %>
     function build( self, varargin )
-      %> x, y [, yp or subtype]
+      % x, y [, yp or subtype]
       Spline1DMexWrapper( 'build', self.objectHandle, varargin{:} );
     end
 
@@ -118,7 +129,7 @@
     end
     % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     %>
-    %> Evaluate spline at `x` returning vaues and derivatives
+    %> Evaluate spline at `x` returning values and derivatives
     %>
     %> ```{matlab}
     %>   p = spl.eval( x );
@@ -126,7 +137,7 @@
     %>   [p,p_D,p_DD] = spl.eval( x );
     %>   [p,p_D,p_DD,p_DDD] = spl.eval( x );
     %>   [p,p_D,p_DD,p_DDD,p_DDDD] = spl.eval( x );
-    %>   [p,p_D],p_DD,p_DDD,p_DDDD,p_DDDDD] = spl.eval( x );
+    %>   [p,p_D,p_DD,p_DDD,p_DDDD,p_DDDDD] = spl.eval( x );
     %> ```
     %>
     function varargout = eval( self, x )

@@ -67,37 +67,37 @@ namespace Splines
   using real_type = double;  //!< Floating point type for splines
   using integer   = int;     //!< Signed integer type for splines
 
-  using Malloc_real  = Utils::Malloc<real_type>;
-  using ostream_type = basic_ostream<char>;
-  using istream_type = basic_istream<char>;
+  using Malloc_real  = Utils::Malloc<real_type>;  //!< Memory pool allocator for `real_type` arrays
+  using ostream_type = basic_ostream<char>;       //!< Output stream type used by dump/info methods
+  using istream_type = basic_istream<char>;       //!< Input stream type
 
-  using EigenVector = Eigen::Array<real_type, Eigen::Dynamic, 1>;
-  using EigenMatrix = Eigen::Array<real_type, Eigen::Dynamic, Eigen::Dynamic>;
+  using EigenVector = Eigen::Array<real_type, Eigen::Dynamic, 1>;               //!< Dynamic column array of `real_type`
+  using EigenMatrix = Eigen::Array<real_type, Eigen::Dynamic, Eigen::Dynamic>;  //!< Dynamic 2D array of `real_type` (column-major)
 
-  using Vec2   = Eigen::Matrix<real_type, 2, 1>;
-  using Vec4   = Eigen::Matrix<real_type, 4, 1>;
-  using Vec6   = Eigen::Matrix<real_type, 6, 1>;
-  using Mat2x2 = Eigen::Matrix<real_type, 2, 2>;
-  using Mat4x4 = Eigen::Matrix<real_type, 4, 4>;
-  using Mat6x6 = Eigen::Matrix<real_type, 6, 6>;
+  using Vec2   = Eigen::Matrix<real_type, 2, 1>;  //!< Fixed size 2-vector
+  using Vec4   = Eigen::Matrix<real_type, 4, 1>;  //!< Fixed size 4-vector
+  using Vec6   = Eigen::Matrix<real_type, 6, 1>;  //!< Fixed size 6-vector
+  using Mat2x2 = Eigen::Matrix<real_type, 2, 2>;  //!< Fixed size 2x2 matrix
+  using Mat4x4 = Eigen::Matrix<real_type, 4, 4>;  //!< Fixed size 4x4 matrix (bicubic patch data)
+  using Mat6x6 = Eigen::Matrix<real_type, 6, 6>;  //!< Fixed size 6x6 matrix (biquintic patch data)
 
-  using VectorStride = Eigen::InnerStride<Eigen::Dynamic>;
-  using MatrixStride = Eigen::Stride<Eigen::Dynamic, Eigen::Dynamic>;
+  using VectorStride = Eigen::InnerStride<Eigen::Dynamic>;              //!< Run-time inner stride for vector maps
+  using MatrixStride = Eigen::Stride<Eigen::Dynamic, Eigen::Dynamic>;  //!< Run-time outer/inner strides for matrix maps
 
-  using MapVector        = Eigen::Map<EigenVector>;
-  using MapVectorC       = Eigen::Map<EigenVector const>;
-  using StridedMapVector = Eigen::Map<EigenVector, 0, VectorStride>;
-  using StridedMapVectorC = Eigen::Map<EigenVector const, 0, VectorStride>;
+  using MapVector        = Eigen::Map<EigenVector>;                          //!< Contiguous mutable vector view on raw memory
+  using MapVectorC       = Eigen::Map<EigenVector const>;                    //!< Contiguous read-only vector view on raw memory
+  using StridedMapVector = Eigen::Map<EigenVector, 0, VectorStride>;         //!< Strided mutable vector view on raw memory
+  using StridedMapVectorC = Eigen::Map<EigenVector const, 0, VectorStride>;  //!< Strided read-only vector view on raw memory
 
-  using MapMatrix        = Eigen::Map<EigenMatrix>;
-  using MapMatrixC       = Eigen::Map<EigenMatrix const>;
-  using StridedMapMatrix = Eigen::Map<EigenMatrix, 0, MatrixStride>;
-  using StridedMapMatrixC = Eigen::Map<EigenMatrix const, 0, MatrixStride>;
+  using MapMatrix        = Eigen::Map<EigenMatrix>;                          //!< Contiguous mutable matrix view (column-major)
+  using MapMatrixC       = Eigen::Map<EigenMatrix const>;                    //!< Contiguous read-only matrix view (column-major)
+  using StridedMapMatrix = Eigen::Map<EigenMatrix, 0, MatrixStride>;         //!< Strided mutable matrix view
+  using StridedMapMatrixC = Eigen::Map<EigenMatrix const, 0, MatrixStride>;  //!< Strided read-only matrix view
 
-  using RefVector  = Eigen::Ref<EigenVector, 0, VectorStride>;
-  using RefVectorC = Eigen::Ref<EigenVector const, 0, VectorStride>;
-  using RefMatrix  = Eigen::Ref<EigenMatrix, 0, MatrixStride>;
-  using RefMatrixC = Eigen::Ref<EigenMatrix const, 0, MatrixStride>;
+  using RefVector  = Eigen::Ref<EigenVector, 0, VectorStride>;        //!< Mutable reference to any (strided) vector expression
+  using RefVectorC = Eigen::Ref<EigenVector const, 0, VectorStride>;  //!< Read-only reference to any (strided) vector expression
+  using RefMatrix  = Eigen::Ref<EigenMatrix, 0, MatrixStride>;        //!< Mutable reference to any (strided) matrix expression
+  using RefMatrixC = Eigen::Ref<EigenMatrix const, 0, MatrixStride>;  //!< Read-only reference to any (strided) matrix expression
 
   using GC_namespace::GC_type;
   using GC_namespace::map_type;
@@ -107,82 +107,190 @@ namespace Splines
   using GC_namespace::vec_string_type;
   using GC_namespace::vector_type;
 
+  //!
+  //! Print a `std::format` formatted message on `std::cout`.
+  //!
+  //! \param[in] fmt  format string
+  //! \param[in] args arguments to be formatted
+  //!
   template <typename... Args> inline void print( std::format_string<Args...> fmt, Args &&... args ) { std::cout << std::format( fmt, std::forward<Args>( args )... ); }
 
+  //!
+  //! Print a `std::format` formatted message on `std::cerr`.
+  //!
+  //! \param[in] fmt  format string
+  //! \param[in] args arguments to be formatted
+  //!
   template <typename... Args> inline void eprint( std::format_string<Args...> fmt, Args &&... args ) { std::cerr << std::format( fmt, std::forward<Args>( args )... ); }
 
+  //!
+  //! Throw a `std::runtime_error` with a `std::format` formatted message.
+  //!
+  //! \param[in] fmt  format string
+  //! \param[in] args arguments to be formatted
+  //! \throw std::runtime_error always
+  //!
   template <typename... Args> [[noreturn]] inline void SPLINE_error( std::format_string<Args...> fmt, Args &&... args )
   { throw std::runtime_error( std::format( fmt, std::forward<Args>( args )... ) ); }
 
+  //!
+  //! Throw a `std::runtime_error` with message `last_error`.
+  //!
+  //! \param[in] last_error error message
+  //! \throw std::runtime_error always
+  //!
   [[noreturn]] inline void SPLINE_error( std::string const & last_error ) { throw std::runtime_error( last_error ); }
 
+  //!
+  //! Throw a `std::runtime_error` with message `last_error` if `cond` is `false`.
+  //!
+  //! \param[in] cond       condition that must hold
+  //! \param[in] last_error error message
+  //! \throw std::runtime_error if `cond` is `false`
+  //!
   template <typename... Args> inline void SPLINE_assert( bool cond, char const last_error[] )
   {
     if ( !cond ) SPLINE_error( std::string(last_error) );
   }
 
+  //!
+  //! Throw a `std::runtime_error` with message `last_error` if `cond` is `false`.
+  //!
+  //! \param[in] cond       condition that must hold
+  //! \param[in] last_error error message
+  //! \throw std::runtime_error if `cond` is `false`
+  //!
   template <typename... Args> inline void SPLINE_assert( bool cond, std::string const & last_error )
   {
     if ( !cond ) SPLINE_error( last_error );
   }
 
+  //!
+  //! Throw a `std::runtime_error` with a formatted message if `cond` is `false`.
+  //!
+  //! \param[in] cond condition that must hold
+  //! \param[in] fmt  format string of the error message
+  //! \param[in] args arguments to be formatted
+  //! \throw std::runtime_error if `cond` is `false`
+  //!
   template <typename... Args> inline void SPLINE_assert( bool cond, std::format_string<Args...> fmt, Args &&... args )
   {
     if ( !cond ) SPLINE_error( fmt, std::forward<Args>( args )... );
   }
 
+  //!
+  //! Print the warning `warn` on `std::cout` if `cond` is `false`.
+  //!
+  //! \param[in] cond condition that should hold
+  //! \param[in] warn warning message
+  //!
   template <typename... Args> inline void SPLINE_warning( bool cond, std::string const & warn )
   {
     if ( !cond ) std::cout << warn;
   }
 
+  //!
+  //! Print a formatted warning on `std::cout` if `cond` is `false`.
+  //!
+  //! \param[in] cond condition that should hold
+  //! \param[in] fmt  format string of the warning
+  //! \param[in] args arguments to be formatted
+  //!
   template <typename... Args> inline void SPLINE_warning( bool cond, std::format_string<Args...> fmt, Args &&... args )
   {
     if ( !cond ) print( fmt, std::forward<Args>( args )... );
   }
 
+  //!
+  //! Print the current call stack on a stream (declared for back
+  //! compatibility; it is not defined by the Splines library itself).
+  //!
   void backtrace( ostream_type & );
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   //! Associate a number for each type of splines implemented
   using SplineType1D = enum class SplineType1D : integer {
-    CONSTANT        = 0,
-    LINEAR          = 1,
-    CUBIC           = 2,
-    AKIMA           = 3,
-    VANLEER         = 4,
-    PCHIP           = 5,
-    QUINTIC_CUBIC   = 6,
-    QUINTIC_AKIMA   = 7,
-    QUINTIC_VANLEER = 8,
-    QUINTIC_PCHIP   = 9,
-    HERMITE         = 10,
-    SPLINE_SET      = 11,
-    SPLINE_VEC      = 12
+    CONSTANT        = 0,   //!< piecewise constant (ConstantSpline)
+    LINEAR          = 1,   //!< piecewise linear (LinearSpline)
+    CUBIC           = 2,   //!< \f$ C^2 \f$ cubic spline (CubicSpline)
+    AKIMA           = 3,   //!< modified Akima (`makima`) cubic (AkimaSpline)
+    VANLEER         = 4,   //!< Van Leer limited cubic (VanLeerSpline)
+    PCHIP           = 5,   //!< monotone piecewise cubic Hermite (PchipSpline)
+    QUINTIC_CUBIC   = 6,   //!< quintic spline, derivatives from a cubic spline
+    QUINTIC_AKIMA   = 7,   //!< quintic spline, derivatives from Akima
+    QUINTIC_VANLEER = 8,   //!< quintic spline, derivatives from Van Leer
+    QUINTIC_PCHIP   = 9,   //!< quintic spline, derivatives from Pchip
+    HERMITE         = 10,  //!< cubic Hermite spline with given derivatives (HermiteSpline)
+    SPLINE_SET      = 11,  //!< set of splines sharing the abscissae (SplineSet)
+    SPLINE_VEC      = 12   //!< vector valued spline (SplineVec)
   };
 
-  using Spline_sub_type = enum class Spline_sub_type : integer { CUBIC = 0, PCHIP = 1, AKIMA = 2, VANLEER = 3 };
+  //!
+  //! Method used to estimate the nodal derivatives of a quintic, bicubic
+  //! or biquintic spline (the same estimators of the 1D cubic splines).
+  //!
+  using Spline_sub_type = enum class Spline_sub_type : integer {
+    CUBIC   = 0,  //!< derivatives of the \f$ C^2 \f$ cubic spline
+    PCHIP   = 1,  //!< Fritsch--Butland (Pchip) derivatives
+    AKIMA   = 2,  //!< modified Akima (`makima`) derivatives
+    VANLEER = 3   //!< Van Leer limited derivatives
+  };
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   //! Associate a number for each type of splines implemented
   using SplineType2D = enum class SplineType2D : integer {
-    BILINEAR          = 0,
-    BICUBIC_CUBIC     = 1,
-    BICUBIC_AKIMA     = 2,
-    BICUBIC_VANLEER   = 3,
-    BICUBIC_PCHIP     = 4,
-    BIQUINTIC_CUBIC   = 5,
-    BIQUINTIC_AKIMA   = 6,
-    BIQUINTIC_VANLEER = 7,
-    BIQUINTIC_PCHIP   = 8,
+    BILINEAR          = 0,  //!< bilinear surface (BilinearSpline)
+    BICUBIC_CUBIC     = 1,  //!< bicubic, derivatives from cubic splines
+    BICUBIC_AKIMA     = 2,  //!< bicubic, derivatives from Akima
+    BICUBIC_VANLEER   = 3,  //!< bicubic, derivatives from Van Leer
+    BICUBIC_PCHIP     = 4,  //!< bicubic, derivatives from Pchip
+    BIQUINTIC_CUBIC   = 5,  //!< biquintic, derivatives from cubic splines
+    BIQUINTIC_AKIMA   = 6,  //!< biquintic, derivatives from Akima
+    BIQUINTIC_VANLEER = 7,  //!< biquintic, derivatives from Van Leer
+    BIQUINTIC_PCHIP   = 8,  //!< biquintic, derivatives from Pchip
   };
 
+  //!
+  //! Convert a (case insensitive) name to a 1D spline type.
+  //!
+  //! Accepted names: `constant`, `linear`, `cubic`, `akima`, `vanleer`,
+  //! `pchip`, `quintic_cubic`, `quintic_akima`, `quintic_vanleer`,
+  //! `quintic_pchip` (alias `quintic`), `hermite`, `spline_set`, `spline_vec`.
+  //!
+  //! \param[in] nin name of the spline type
+  //! \return the corresponding SplineType1D
+  //! \throw std::runtime_error if the name is unknown
+  //!
   SplineType1D string_to_splineType1D( string_view nin );
+  //!
+  //! Convert a (case insensitive) name to a 2D spline type.
+  //!
+  //! Accepted names: `bilinear`, `bicubic` (alias of `bicubic_cubic`),
+  //! `bicubic_akima`, `bicubic_vanleer`, `bicubic_pchip`, `biquintic`
+  //! (alias of `biquintic_cubic`), `biquintic_akima`, `biquintic_vanleer`,
+  //! `biquintic_pchip`.
+  //!
+  //! \param[in] nin name of the spline type
+  //! \return the corresponding SplineType2D
+  //! \throw std::runtime_error if the name is unknown
+  //!
   SplineType2D string_to_splineType2D( string_view nin );
+  //!
+  //! \param[in] t derivative estimator
+  //! \return its name: `"CUBIC"`, `"PCHIP"`, `"AKIMA"` or `"VANLEER"`
+  //!
   string       to_string( Spline_sub_type t );
+  //!
+  //! \param[in] t 1D spline type
+  //! \return its name, e.g. `"SPLINE_CUBIC"` (note: QUINTIC_CUBIC gives `"SPLINE_QUINTIC"`)
+  //!
   char const * to_string( SplineType1D const t );
+  //!
+  //! \param[in] t 2D spline type
+  //! \return its name, e.g. `"SPLINE2D_BICUBIC_CUBIC"`
+  //!
   char const * to_string( SplineType2D const t );
 
   using GC_namespace::GC_type;
@@ -201,6 +309,14 @@ namespace Splines
   */
 
 #ifdef AUTODIFF_SUPPORT
+  //!
+  //! Cubic Hermite basis functions for a generic (e.g. autodiff dual) abscissa,
+  //! see Hermite3( real_type, real_type, real_type[] ).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length (must be nonzero)
+  //! \param[out] base \f$ h_0, h_1, h_2, h_3 \f$ at `x`
+  //!
   template <typename T> inline void Hermite3( T const & x, real_type const H, T base[4] )
   {
     auto X  = x / H;
@@ -210,6 +326,14 @@ namespace Splines
     base[3] = x * X * ( X - 1 );
   }
 
+  //!
+  //! Quintic Hermite basis functions for a generic (e.g. autodiff dual) abscissa,
+  //! see Hermite5( real_type, real_type, real_type[] ).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length (must be nonzero)
+  //! \param[out] base \f$ h_0, \ldots, h_5 \f$ at `x`
+  //!
   template <typename T> inline void Hermite5( T const & x, real_type const H, T base[6] )
   {
     // 1. Normalizzazione: t va da 0 a 1
@@ -258,6 +382,19 @@ namespace Splines
 
 #endif
 
+  //!
+  //! Cubic Hermite basis functions.
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the cubic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 \f$.
+  //! The basis is expressed in physical units (no rescaling by \f$ H \f$
+  //! is needed by the caller).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base \f$ h_0, h_1, h_2, h_3 \f$ at `x`
+  //!
   inline constexpr void Hermite3( real_type const x, real_type const H, real_type base[4] )
   {
     auto X  = x / H;
@@ -269,6 +406,19 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! First derivative of the cubic Hermite basis (see Hermite3()).
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the cubic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 \f$.
+  //! The basis is expressed in physical units (no rescaling by \f$ H \f$
+  //! is needed by the caller).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base_D first derivatives of \f$ h_0, \ldots, h_3 \f$
+  //!
   inline constexpr void Hermite3_D( real_type const x, real_type const H, real_type base_D[4] )
   {
     auto X    = x / H;
@@ -280,6 +430,19 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Second derivative of the cubic Hermite basis (see Hermite3()).
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the cubic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 \f$.
+  //! The basis is expressed in physical units (no rescaling by \f$ H \f$
+  //! is needed by the caller).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base_DD second derivatives of \f$ h_0, \ldots, h_3 \f$
+  //!
   inline constexpr void Hermite3_DD( real_type const x, real_type const H, real_type base_DD[4] )
   {
     auto X     = x / H;
@@ -291,6 +454,13 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Third derivative of the cubic Hermite basis (see Hermite3());
+  //! it is constant on the interval, so the abscissa is unused.
+  //!
+  //! \param[in]  H        interval length (must be nonzero)
+  //! \param[out] base_DDD third derivatives of \f$ h_0, \ldots, h_3 \f$
+  //!
   inline constexpr void Hermite3_DDD( real_type, real_type const H, real_type base_DDD[4] )
   {
     base_DDD[0] = 12 / ( H * H * H );
@@ -301,6 +471,18 @@ namespace Splines
 
   // --------------------------------------------------------------------------
 
+  //!
+  //! Quintic Hermite basis functions.
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the quintic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 + y''_0 h_4 + y''_1 h_5 \f$
+  //! (basis in physical units).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base \f$ h_0, \ldots, h_5 \f$ at `x`
+  //!
   inline constexpr void Hermite5( real_type x, real_type H, real_type base[6] )
   {
     // 1. Normalizzazione: t va da 0 a 1
@@ -349,6 +531,18 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! First derivative of the quintic Hermite basis (see Hermite5()).
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the quintic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 + y''_0 h_4 + y''_1 h_5 \f$
+  //! (basis in physical units).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base_D first derivatives of \f$ h_0, \ldots, h_5 \f$
+  //!
   inline constexpr void Hermite5_D( real_type x, real_type H, real_type base_D[6] )
   {
     // 1. Normalizzazione
@@ -396,6 +590,18 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Second derivative of the quintic Hermite basis (see Hermite5()).
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the quintic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 + y''_0 h_4 + y''_1 h_5 \f$
+  //! (basis in physical units).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base_DD second derivatives of \f$ h_0, \ldots, h_5 \f$
+  //!
   inline constexpr void Hermite5_DD( real_type x, real_type H, real_type base_DD[6] )
   {
     // 1. Normalizzazione
@@ -449,6 +655,18 @@ namespace Splines
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+  //!
+  //! Third derivative of the quintic Hermite basis (see Hermite5()).
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the quintic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 + y''_0 h_4 + y''_1 h_5 \f$
+  //! (basis in physical units).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base_DDD third derivatives of \f$ h_0, \ldots, h_5 \f$
+  //!
   inline constexpr void Hermite5_DDD( real_type x, real_type H, real_type base_DDD[6] )
   {
     // 1. Normalizzazione
@@ -496,6 +714,18 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Fourth derivative of the quintic Hermite basis (see Hermite5()).
+  //!
+  //! On an interval of length \f$ H \f$ with local abscissa \f$ x\in[0,H] \f$
+  //! the quintic Hermite interpolant is
+  //! \f$ p(x) = y_0 h_0 + y_1 h_1 + y'_0 h_2 + y'_1 h_3 + y''_0 h_4 + y''_1 h_5 \f$
+  //! (basis in physical units).
+  //!
+  //! \param[in]  x    local abscissa \f$ x - x_i \f$
+  //! \param[in]  H    interval length \f$ x_{i+1} - x_i \f$ (must be nonzero)
+  //! \param[out] base_DDDD fourth derivatives of \f$ h_0, \ldots, h_5 \f$
+  //!
   inline constexpr void Hermite5_DDDD( real_type x, real_type H, real_type base_DDDD[6] )
   {
     // 1. Normalizzazione
@@ -543,6 +773,13 @@ namespace Splines
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! Fifth derivative of the quintic Hermite basis (see Hermite5());
+  //! it is constant on the interval, so the abscissa is unused.
+  //!
+  //! \param[in]  H          interval length (must be nonzero)
+  //! \param[out] base_DDDDD fifth derivatives of \f$ h_0, \ldots, h_5 \f$
+  //!
   inline constexpr void Hermite5_DDDDD( real_type /*x*/, real_type H, real_type base_DDDDD[6] )
   {
     // 1. Unica divisione necessaria
@@ -585,13 +822,21 @@ namespace Splines
   //!
   //! Convert polynomial defined using Hermite base
   //!
-  //! \f[ p(x) = p_0 h_0(t) + p_1 h_1(t) +  p'_0 h_2(t) + p'_1 h_3(t) \f]
+  //! \f[ p(x) = p_0 h_0(x) + p_1 h_1(x) +  p'_0 h_2(x) + p'_1 h_3(x) \f]
   //!
-  //! to standard form
+  //! to standard form in the local abscissa \f$ x \in [0,H] \f$
   //!
-  //! \f[ p(x) = A t^3 + B t^2 + C t + D \f]
+  //! \f[ p(x) = A x^3 + B x^2 + C x + D \f]
   //!
-  //!
+  //! \param[in]  H   interval length (must be nonzero)
+  //! \param[in]  P0  value at \f$ x=0 \f$
+  //! \param[in]  P1  value at \f$ x=H \f$
+  //! \param[in]  DP0 first derivative at \f$ x=0 \f$
+  //! \param[in]  DP1 first derivative at \f$ x=H \f$
+  //! \param[out] A   coefficient of \f$ x^3 \f$
+  //! \param[out] B   coefficient of \f$ x^2 \f$
+  //! \param[out] C   coefficient of \f$ x \f$
+  //! \param[out] D   constant term
   //!
   static inline constexpr void Hermite3_to_poly(
     real_type   H,
@@ -634,10 +879,23 @@ namespace Splines
   //! p''_0 h_4(t) + p''_1 h_5(t)
   //! \f]
   //!
-  //! to standard form
+  //! to standard form in the local abscissa \f$ x \in [0,h] \f$
   //!
-  //! \f[ p(x) = A t^5 + B t^4 + C t^3 + D t^2 + E t + F \f]
+  //! \f[ p(x) = A x^5 + B x^4 + C x^3 + D x^2 + E x + F \f]
   //!
+  //! \param[in]  h    interval length (must be nonzero)
+  //! \param[in]  P0   value at \f$ x=0 \f$
+  //! \param[in]  P1   value at \f$ x=h \f$
+  //! \param[in]  DP0  first derivative at \f$ x=0 \f$
+  //! \param[in]  DP1  first derivative at \f$ x=h \f$
+  //! \param[in]  DDP0 second derivative at \f$ x=0 \f$
+  //! \param[in]  DDP1 second derivative at \f$ x=h \f$
+  //! \param[out] A    coefficient of \f$ x^5 \f$
+  //! \param[out] B    coefficient of \f$ x^4 \f$
+  //! \param[out] C    coefficient of \f$ x^3 \f$
+  //! \param[out] D    coefficient of \f$ x^2 \f$
+  //! \param[out] E    coefficient of \f$ x \f$
+  //! \param[out] F    constant term
   //!
   static inline constexpr void Hermite5_to_poly(
     real_type   h,
@@ -709,6 +967,11 @@ namespace Splines
   //! Chain rule for a scalar function f evaluated at a first order dual number.
   //! `f0`, `f1` are f(a) and f'(a) at a = x.val.
   //!
+  //! \param[in] x  first order dual argument
+  //! \param[in] f0 \f$ f(a) \f$
+  //! \param[in] f1 \f$ f'(a) \f$
+  //! \return the dual number \f$ (f(a), f'(a)\,\dot{x}) \f$
+  //!
   [[nodiscard]] inline autodiff::dual1st chain_dual( autodiff::dual1st const & x, real_type const f0, real_type const f1 )
   {
     autodiff::dual1st r;
@@ -723,6 +986,12 @@ namespace Splines
   //! With x = ( (a, b), (c, d) ) the result is
   //! ( ( f, f' b ), ( f' c, f'' b c + f' d ) ): the two seeds b and c are kept
   //! distinct, so mixed second derivatives (Hessians) are correct.
+  //!
+  //! \param[in] x  second order dual argument
+  //! \param[in] f0 \f$ f(a) \f$
+  //! \param[in] f1 \f$ f'(a) \f$
+  //! \param[in] f2 \f$ f''(a) \f$
+  //! \return \f$ f \f$ applied to `x` with the full second order chain rule
   //!
   [[nodiscard]] inline autodiff::dual2nd
   chain_dual( autodiff::dual2nd const & x, real_type const f0, real_type const f1, real_type const f2 )
@@ -744,26 +1013,34 @@ namespace Splines
    |        |_|
   \*/
   //!
-  //! Spline Management Class
+  //! \brief Abstract base class of all the one-dimensional splines.
+  //!
+  //! Spline Management Class: it stores the nodes, handles the search of the
+  //! interval containing `x` and defines the common evaluation interface.
   //!
   class Spline
   {
     friend class SplineSet;
 
   protected:
-    string const m_name;
-    bool         m_curve_is_closed         = false;
-    bool         m_curve_can_extend        = true;
-    bool         m_curve_extended_constant = false;
+    string const m_name;                             //!< name of the spline
+    bool         m_curve_is_closed         = false;  //!< `true` if the abscissa is wrapped periodically
+    bool         m_curve_can_extend        = true;   //!< `false` if the spline is marked as bounded
+    bool         m_curve_extended_constant = false;  //!< `true` if extrapolation is constant
 
-    integer     m_npts          = 0;
-    integer     m_npts_reserved = 0;
-    real_type * m_X             = nullptr;  // allocated in the derived class!
-    real_type * m_Y             = nullptr;  // allocated in the derived class!
+    integer     m_npts          = 0;        //!< number of stored points
+    integer     m_npts_reserved = 0;        //!< number of points that fit in the allocated memory
+    real_type * m_X             = nullptr;  //!< x-nodes (allocated in the derived class!)
+    real_type * m_Y             = nullptr;  //!< y-nodes (allocated in the derived class!)
 
-    Utils::SearchInterval<real_type, integer> m_search;
+    Utils::SearchInterval<real_type, integer> m_search;  //!< interval search engine on `m_X`
 
   protected:
+    //!
+    //! Copy the closed/bounded/extended-constant flags from another spline.
+    //!
+    //! \param[in] S spline whose flags are copied
+    //!
     void copy_flags( Spline const & S )
     {
       m_curve_is_closed         = S.m_curve_is_closed;
@@ -772,7 +1049,9 @@ namespace Splines
     }
 
   public:
+    //! Copy construction is disabled.
     Spline( Spline const & )                   = delete;
+    //! Copy assignment is disabled.
     Spline const & operator=( Spline const & ) = delete;
 
     //! \name Constructors
@@ -780,6 +1059,8 @@ namespace Splines
 
     //!
     //! spline constructor
+    //!
+    //! \param[in] name name of the spline (used in messages)
     //!
     explicit Spline( string_view const name = "Spline" ) : m_name( name )
     { m_search.setup( &m_name, &m_npts, &m_X, &m_curve_is_closed, &m_curve_can_extend ); }
@@ -805,31 +1086,35 @@ namespace Splines
     [[nodiscard]] bool is_closed() const noexcept { return m_curve_is_closed; }
     //!
     //! Set spline as a closed spline.
-    //! When evaluated if parameter is outside the domain
-    //! is wrapped cyclically before evalation.
+    //! When evaluated, a parameter outside the domain
+    //! is wrapped cyclically into \f$ [x_{\min}, x_{\max}] \f$ before evaluation.
     //!
     void make_closed() { m_curve_is_closed = true; }
     //!
-    //! Set spline as an opened spline.
-    //! When evaluated if parameter is outside the domain
-    //! an error is produced.
+    //! Set spline as an opened spline (the default).
+    //! When evaluated, a parameter outside the domain is not wrapped:
+    //! the spline is extrapolated with the polynomial of the first/last
+    //! non-degenerate interval (or with a constant, see make_extended_constant()).
     //!
     void make_opened() { m_curve_is_closed = false; }
 
     //!
-    //! \return `true` if spline cannot extend outside interval of definition
+    //! \return `true` if the spline is marked as bounded (see make_bounded())
     //!
     [[nodiscard]] bool is_bounded() const noexcept { return !m_curve_can_extend; }
     //!
-    //! Set spline as unbounded.
-    //! When evaluated if parameter is outside the domain
-    //! an extrapolated value is used.
+    //! Set spline as unbounded (the default).
+    //! When evaluated, a parameter outside the domain gives an
+    //! extrapolated value (constant if make_extended_constant() was called).
     //!
     void make_unbounded() { m_curve_can_extend = true; }
     //!
     //! Set spline as bounded.
-    //! When evaluated if parameter is outside the domain
-    //! an error is issued.
+    //!
+    //! \note The flag is stored (and saved/restored with the spline) but the
+    //! interval search does not enforce it yet: evaluation outside the domain
+    //! is still extrapolated with the first/last polynomial and does not raise
+    //! an error. A bounded spline ignores make_extended_constant().
     //!
     void make_bounded() { m_curve_can_extend = false; }
 
@@ -839,14 +1124,15 @@ namespace Splines
     [[nodiscard]] bool is_extended_constant() const noexcept { return m_curve_extended_constant; }
     //!
     //! Set spline to extend constant.
-    //! When evaluated if parameter is outside the domain
-    //! the value returned is the value of the closed border.
+    //! When evaluated, a parameter outside the domain gives the value
+    //! at the nearest end node and zero derivatives (only when the spline
+    //! is unbounded; supported by the linear, cubic and quintic families).
     //!
     void make_extended_constant() { m_curve_extended_constant = true; }
     //!
-    //! Set spline to extend NOT constant.
-    //! When evaluated if parameter is outside the domain
-    //! teh value returned is extrapolated using the last spline polynomial.
+    //! Set spline to extend NOT constant (the default).
+    //! When evaluated, a parameter outside the domain gives the value
+    //! extrapolated with the first/last spline polynomial.
     //!
     void make_extended_not_constant() { m_curve_extended_constant = false; }
 
@@ -856,67 +1142,71 @@ namespace Splines
     ///@{
 
     //!
-    //! return true if spline is empty (no points)
+    //! \return `true` if the spline is empty (no points)
     //!
     [[nodiscard]] bool empty() const noexcept { return m_npts == 0; }
 
     //!
-    //! the number of support points of the spline.
+    //! \return the number of support points of the spline.
     //!
     [[nodiscard]] integer num_points() const noexcept { return m_npts; }
 
     //!
-    //! Return the pointer of values of x-nodes.
+    //! \return pointer to the `num_points()` x-nodes.
     //!
     [[nodiscard]] real_type const * x_nodes() const noexcept { return m_X; }
 
     //!
-    //! Return the pointer of values of y-nodes.
+    //! \return pointer to the `num_points()` y-nodes.
     //!
     [[nodiscard]] real_type const * y_nodes() const noexcept { return m_Y; }
 
     //!
-    //! the i-th node of the spline (x component).
+    //! \param[in] i node index, `0 <= i < num_points()` (not checked)
+    //! \return the i-th node of the spline (x component).
     //!
     [[nodiscard]] real_type x_node( integer const i ) const noexcept { return m_X[i]; }
 
     //!
-    //! the i-th node of the spline (y component).
+    //! \param[in] i node index, `0 <= i < num_points()` (not checked)
+    //! \return the i-th node of the spline (y component).
     //!
     [[nodiscard]] real_type y_node( integer const i ) const noexcept { return m_Y[i]; }
 
     //!
-    //! first node of the spline (x component).
+    //! \return first node of the spline (x component); the spline must not be empty.
     //!
     [[nodiscard]] real_type x_begin() const noexcept { return m_X[0]; }
 
     //!
-    //! first node of the spline (y component).
+    //! \return first node of the spline (y component); the spline must not be empty.
     //!
     [[nodiscard]] real_type y_begin() const noexcept { return m_Y[0]; }
 
     //!
-    //! last node of the spline (x component).
+    //! \return last node of the spline (x component); the spline must not be empty.
     //!
     [[nodiscard]] real_type x_end() const noexcept { return m_X[m_npts - 1]; }
 
     //!
-    //! last node of the spline (y component).
+    //! \return last node of the spline (y component); the spline must not be empty.
     //!
     [[nodiscard]] real_type y_end() const noexcept { return m_Y[m_npts - 1]; }
 
     //!
-    //! x-minumum spline value
+    //! \return the first x-node, i.e. the left end of the domain
     //!
     [[nodiscard]] real_type x_min() const noexcept { return m_X[0]; }
 
     //!
-    //! x-maximum spline value
+    //! \return the last x-node, i.e. the right end of the domain
     //!
     [[nodiscard]] real_type x_max() const noexcept { return m_X[m_npts - 1]; }
 
     //!
-    //! y-minumum spline value
+    //! \return the minimum of the y-nodes (for a ConstantSpline the last
+    //!         node, which carries no value, is skipped). It is the minimum of
+    //!         the data, not of the spline: see y_min_max() for that.
     //!
     [[nodiscard]] real_type y_min() const
     {
@@ -925,7 +1215,8 @@ namespace Splines
     }
 
     //!
-    //! return y-maximum spline value
+    //! \return the maximum of the y-nodes (for a ConstantSpline the last
+    //!         node is skipped). See y_min_max() for the maximum of the spline.
     //!
     [[nodiscard]] real_type y_max() const
     {
@@ -943,6 +1234,8 @@ namespace Splines
     //! \param[out] i_max_pos interval where is the maximum
     //! \param[out] x_max_pos where is the maximum
     //! \param[out] y_max     the maximum value
+    //! \throw std::runtime_error in this base implementation (types that
+    //!        support it override the method)
     //!
     virtual void y_min_max(
       integer &   i_min_pos,
@@ -958,15 +1251,17 @@ namespace Splines
     }
 
     //!
-    //! Search the max and min values of `y` along the spline
-    //! with the corresponding `x` position
+    //! Search all the local max and min values of `y` along the spline
+    //! with the corresponding `x` positions
     //!
-    //! \param[out] i_min_pos interval where is the minimum
-    //! \param[out] x_min_pos where is the minimum
-    //! \param[out] y_min     the minimum value
-    //! \param[out] i_max_pos interval where is the maximum
-    //! \param[out] x_max_pos where is the maximum
-    //! \param[out] y_max     the maximum value
+    //! \param[out] i_min_pos intervals of the minima
+    //! \param[out] x_min_pos positions of the minima
+    //! \param[out] y_min     the minimum values
+    //! \param[out] i_max_pos intervals of the maxima
+    //! \param[out] x_max_pos positions of the maxima
+    //! \param[out] y_max     the maximum values
+    //! \throw std::runtime_error in this base implementation (types that
+    //!        support it override the method)
     //!
     virtual void y_min_max(
       vector<integer> &   i_min_pos,
@@ -990,23 +1285,29 @@ namespace Splines
     ///@{
 
     //!
-    //! Build a spline using data in `GenericContainer`
+    //! Build a spline using data in `GenericContainer` (same as setup()).
+    //!
+    //! \param[in] gc data, see setup( GenericContainer const & )
     //!
     void build( GenericContainer const & gc ) { setup( gc ); }
 
     //!
-    //! Build a spline using data in a file `file_name`
+    //! Build a spline using data in a file `file_name` (same as setup()).
+    //!
+    //! \param[in] file_name JSON, YAML or TOML file, see setup( string const & )
     //!
     void build( string const & file_name ) { setup( file_name ); }
 
     //!
     //! Build a spline.
     //!
-    //! \param x    vector of x-coordinates
-    //! \param incx access elements as `x[0]`, `x[incx]`, `x[2*incx]`,...
-    //! \param y    vector of y-coordinates
-    //! \param incy access elements as `y[0]`, `y[incx]`, `y[2*incx]`,...
-    //! \param n    total number of points
+    //! \param[in] x    vector of x-coordinates (non-decreasing)
+    //! \param[in] incx access elements as `x[0]`, `x[incx]`, `x[2*incx]`,...
+    //! \param[in] y    vector of y-coordinates
+    //! \param[in] incy access elements as `y[0]`, `y[incy]`, `y[2*incy]`,...
+    //! \param[in] n    total number of points
+    //! \throw std::runtime_error if the data are not valid for the spline
+    //!        type (e.g. decreasing `x`)
     //!
     template <typename VectorX, typename VectorY>
     void build( VectorX const & x, integer const incx, VectorY const & y, integer const incy, integer n )
@@ -1024,9 +1325,10 @@ namespace Splines
     //!
     //! Build a spline.
     //!
-    //! \param x vector of x-coordinates
-    //! \param y vector of y-coordinates
-    //! \param n total number of points
+    //! \param[in] x vector of x-coordinates (non-decreasing)
+    //! \param[in] y vector of y-coordinates
+    //! \param[in] n total number of points
+    //! \throw std::runtime_error if the data are not valid for the spline type
     //!
     template <typename VectorX, typename VectorY> void build( VectorX const & x, VectorY const & y, integer n )
     {
@@ -1043,9 +1345,12 @@ namespace Splines
     //!
     //! Build a spline.
     //!
-    //! \param x vector of x-coordinates
-    //! \param y vector of y-coordinates
-    //! \param n total number of points
+    //! \param[in] x container of x-coordinates (non-decreasing), with `size()`
+    //! \param[in] y container of y-coordinates, with `size()`
+    //!
+    //! The number of points is `min(x.size(), y.size())`.
+    //!
+    //! \throw std::runtime_error if the data are not valid for the spline type
     //!
     template <typename VectorX, typename VectorY> void build( VectorX const & x, VectorY const & y )
     {
@@ -1063,7 +1368,9 @@ namespace Splines
     }
 
     //!
-    //! Build a spline using internal stored data
+    //! Build a spline using internal stored data (e.g. after push_back()).
+    //!
+    //! \throw std::runtime_error if the data are not valid for the spline type
     //!
     virtual void build() = 0;
 
@@ -1073,16 +1380,25 @@ namespace Splines
     //! - gc("xdata") vector with the `x` coordinate of the data
     //! - gc("ydata") vector with the `y` coordinate of the data
     //!
+    //! Derived classes accept further keys (e.g. `yp` for Hermite, boundary
+    //! conditions for cubic splines). Unused keys produce a warning.
+    //!
+    //! \param[in] gc container with the data
+    //! \throw std::runtime_error if a required key is missing or the data are invalid
+    //!
     virtual void setup( GenericContainer const & gc );
 
     //!
     //! Setup a spline using a `GenericContainer` readed from file
     //!
-    //! - file_name file name of the file with data
+    //! The format is chosen from the extension:
     //!
     //! - `.json`
     //! - `.yaml` or `.yml`
     //! - `.toml`
+    //!
+    //! \param[in] file_name file name of the file with data
+    //! \throw std::runtime_error if the file cannot be read or the data are invalid
     //!
     void setup( string const & file_name )
     {
@@ -1097,12 +1413,19 @@ namespace Splines
     ///@{
 
     //!
-    //! Allocate memory for `npts` points
+    //! Allocate memory for `npts` points. Previously stored points are
+    //! discarded (the spline is emptied).
+    //!
+    //! \param[in] npts number of points to allocate
     //!
     virtual void reserve( integer const npts ) = 0;
 
     //!
-    //! Add a support point (x,y) to the spline.
+    //! Add a support point (x,y) to the spline. Call build() afterwards.
+    //!
+    //! \param[in] x abscissa, must be `>=` the last inserted one (duplicates allowed)
+    //! \param[in] y ordinate
+    //! \throw std::runtime_error if `x` is smaller than the last abscissa
     //!
     void push_back( real_type const x, real_type const y );
 
@@ -1126,7 +1449,10 @@ namespace Splines
     ///@{
 
     //!
-    //! change X-origin of the spline
+    //! Translate the spline so that its first node is at `x0`.
+    //!
+    //! \param[in] x0 new first x-node
+    //! \throw std::runtime_error if the spline is empty
     //!
     void set_origin( real_type const x0 )
     {
@@ -1141,7 +1467,13 @@ namespace Splines
     //! Change X-range of the spline: with `S = (xmax-xmin)/(x_max()-x_min())`
     //! the new nodes are `xmin + S*(X-X[0])`, the spline satisfies
     //! `s_new(xmin+S*(x-X[0])) = s_old(x)` (stored derivatives are rescaled
-    //! by the derived classes).
+    //! by the derived classes: by `1/S` for the first and `1/S^2` for the
+    //! second derivatives).
+    //!
+    //! \param[in] xmin new left end of the domain
+    //! \param[in] xmax new right end of the domain
+    //! \throw std::runtime_error if `xmax <= xmin`, if the spline has less than
+    //!        2 points or if its current range is degenerate
     //!
     virtual void set_range( real_type xmin, real_type xmax );
 
@@ -1151,12 +1483,22 @@ namespace Splines
     ///@{
 
     //!
-    //! dump a sample of the spline
+    //! Write `nintervals+1` equally spaced samples `x  s(x)` of the spline
+    //! on \f$ [x_{\min}, x_{\max}] \f$, one per line, tab separated.
+    //!
+    //! \param[out] s          output stream
+    //! \param[in]  nintervals number of sampling intervals (must be > 0)
+    //! \param[in]  header     first line written to the stream
+    //! \throw std::runtime_error if `nintervals <= 0` or the spline is empty
     //!
     void dump( ostream_type & s, integer const nintervals, string_view header = "x\ty" ) const;
 
     //!
-    //! dump a sample of the spline
+    //! Write a sample of the spline to file `fname` (see dump( ostream_type &, integer, string_view ) const).
+    //!
+    //! \param[in] fname      file name
+    //! \param[in] nintervals number of sampling intervals (must be > 0)
+    //! \param[in] header     first line written to the file
     //!
     void dump( string_view fname, integer const nintervals, string_view header = "x\ty" ) const
     {
@@ -1168,6 +1510,8 @@ namespace Splines
     //!
     //! Print spline coefficients
     //!
+    //! \param[out] s output stream
+    //!
     virtual void write_to_stream( ostream_type & s ) const = 0;
 
     ///@}
@@ -1175,16 +1519,43 @@ namespace Splines
     //! \name Evaluation
     ///@{
 
+    //!
+    //! Evaluate spline value.
+    //!
+    //! Outside \f$ [x_{\min}, x_{\max}] \f$ the abscissa is wrapped if the spline
+    //! is closed, otherwise the spline is extrapolated (see make_opened(),
+    //! make_extended_constant()).
+    //!
+    //! \param[in] x abscissa (must be finite)
+    //! \return \f$ s(x) \f$
+    //! \throw std::runtime_error if the spline has less than 2 points or `x` is not finite
+    //!
     [[nodiscard]] virtual real_type eval( real_type const x ) const = 0;
 
 #ifdef AUTODIFF_SUPPORT
     //!
-    //! Evaluate spline value
+    //! Evaluate spline value at a first order dual number (forward mode autodiff).
+    //!
+    //! \param[in] x dual argument
+    //! \return \f$ s(x) \f$ as a dual number (chain rule applied)
     //!
     [[nodiscard]] virtual autodiff::dual1st eval( autodiff::dual1st const & x ) const = 0;
+    //!
+    //! Evaluate spline value at a second order dual number (full second
+    //! order chain rule, mixed seeds allowed).
+    //!
+    //! \param[in] x dual argument
+    //! \return \f$ s(x) \f$ as a second order dual number
+    //!
     [[nodiscard]] virtual autodiff::dual2nd eval( autodiff::dual2nd const & x ) const = 0;
 
-    // Template unificato per tutti i tipi
+    //!
+    //! Evaluate the spline at an arithmetic value (promoted to `real_type`)
+    //! or at an autodiff expression (converted to the matching dual type).
+    //!
+    //! \param[in] x argument
+    //! \return \f$ s(x) \f$, of type `real_type` or a dual number
+    //!
     template <typename T> [[nodiscard]] auto eval( T const & x ) const
     {
       if constexpr ( std::is_arithmetic<T>::value )
@@ -1199,35 +1570,66 @@ namespace Splines
       }
     }
 
+    //!
+    //! Alias for eval( T const & ) const.
+    //!
+    //! \param[in] x argument
+    //! \return \f$ s(x) \f$
+    //!
     template <typename T> [[nodiscard]] auto operator()( T const & x ) const -> decltype( eval( x ) ) { return eval( x ); }
 #endif
 
     //!
-    //! First derivative
+    //! First derivative (same domain handling as eval()).
+    //!
+    //! \param[in] x abscissa
+    //! \return \f$ s'(x) \f$
     //!
     [[nodiscard]] virtual real_type D( real_type const x ) const = 0;
 
     //!
-    //! Second derivative
+    //! Second derivative (same domain handling as eval()).
+    //!
+    //! \param[in] x abscissa
+    //! \return \f$ s''(x) \f$
     //!
     [[nodiscard]] virtual real_type DD( real_type const x ) const = 0;
 
     //!
-    //! Third derivative
+    //! Third derivative (same domain handling as eval()).
+    //!
+    //! \param[in] x abscissa
+    //! \return \f$ s'''(x) \f$
     //!
     [[nodiscard]] virtual real_type DDD( real_type const x ) const = 0;
 
     //!
-    //! 4th derivative
+    //! 4th derivative (zero unless overridden, e.g. by quintic splines).
+    //!
+    //! \return \f$ s^{(4)}(x) \f$
     //!
     [[nodiscard]] virtual real_type DDDD( real_type const ) const { return real_type( 0 ); }
 
     //!
-    //! 5th derivative
+    //! 5th derivative (zero unless overridden, e.g. by quintic splines).
+    //!
+    //! \return \f$ s^{(5)}(x) \f$
     //!
     [[nodiscard]] virtual real_type DDDDD( real_type const ) const { return real_type( 0 ); }
 
+    //!
+    //! Value and first derivative with a single interval search.
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[out] dd `dd[0]` = \f$ s(x) \f$, `dd[1]` = \f$ s'(x) \f$
+    //!
     virtual void D( real_type const x, std::span<real_type,2> dd ) const  = 0;
+    //!
+    //! Value, first and second derivative with a single interval search.
+    //!
+    //! \param[in]  x  abscissa
+    //! \param[out] dd `dd[0]` = \f$ s(x) \f$, `dd[1]` = \f$ s'(x) \f$, `dd[2]` = \f$ s''(x) \f$
+    //!
     virtual void DD( real_type const x, std::span<real_type,3> dd ) const = 0;
 
     //!
@@ -1241,12 +1643,33 @@ namespace Splines
     //! search, same per-segment evaluator). Handy for resampling/plotting.
     //!
     ///@{
+    //!
+    //! Batch evaluation of the spline value.
+    //!
+    //! \param[in]  x abscissae
+    //! \param[out] y values, `y.size() >= x.size()`
+    //! \throw std::runtime_error if `y` is smaller than `x`
+    //!
     void eval( std::span<real_type const> x, std::span<real_type> y ) const
     { eval_batch( x, y, [this]( integer const ni, real_type const xx ) { return this->id_eval( ni, xx ); } ); }
 
+    //!
+    //! Batch evaluation of the first derivative.
+    //!
+    //! \param[in]  x abscissae
+    //! \param[out] y first derivatives, `y.size() >= x.size()`
+    //! \throw std::runtime_error if `y` is smaller than `x`
+    //!
     void D( std::span<real_type const> x, std::span<real_type> y ) const
     { eval_batch( x, y, [this]( integer const ni, real_type const xx ) { return this->id_D( ni, xx ); } ); }
 
+    //!
+    //! Batch evaluation of the second derivative.
+    //!
+    //! \param[in]  x abscissae
+    //! \param[out] y second derivatives, `y.size() >= x.size()`
+    //! \throw std::runtime_error if `y` is smaller than `x`
+    //!
     void DD( std::span<real_type const> x, std::span<real_type> y ) const
     { eval_batch( x, y, [this]( integer const ni, real_type const xx ) { return this->id_DD( ni, xx ); } ); }
     ///@}
@@ -1260,25 +1683,43 @@ namespace Splines
     //!
     //! Alias for `real_type eval( real_type x )`
     //!
+    //! \param[in] x abscissa
+    //! \return \f$ s(x) \f$
+    //!
     [[nodiscard]] real_type operator()( real_type const x ) const { return this->eval( x ); }
     //!
     //! Alias for `real_type D( real_type x )`
+    //!
+    //! \param[in] x abscissa
+    //! \return \f$ s'(x) \f$
     //!
     [[nodiscard]] real_type eval_D( real_type const x ) const { return this->D( x ); }
     //!
     //! Alias for `real_type DD( real_type x )`
     //!
+    //! \param[in] x abscissa
+    //! \return \f$ s''(x) \f$
+    //!
     [[nodiscard]] real_type eval_DD( real_type const x ) const { return this->DD( x ); }
     //!
     //! Alias for `real_type DDD( real_type x )`
+    //!
+    //! \param[in] x abscissa
+    //! \return \f$ s'''(x) \f$
     //!
     [[nodiscard]] real_type eval_DDD( real_type const x ) const { return this->DDD( x ); }
     //!
     //! Alias for `real_type DDDD( real_type x )`
     //!
+    //! \param[in] x abscissa
+    //! \return \f$ s^{(4)}(x) \f$
+    //!
     [[nodiscard]] real_type eval_DDDD( real_type const x ) const { return this->DDDD( x ); }
     //!
-    //! Alias for `real_type DDDD( real_type x )`
+    //! Alias for `real_type DDDDD( real_type x )`
+    //!
+    //! \param[in] x abscissa
+    //! \return \f$ s^{(5)}(x) \f$
     //!
     [[nodiscard]] real_type eval_DDDDD( real_type const x ) const { return this->DDDDD( x ); }
     ///@}
@@ -1286,35 +1727,60 @@ namespace Splines
     //!
     //! \name Evaluation when segment is known
     //!
+    //! `ni` is the index of the interval \f$ [x_{ni}, x_{ni+1}] \f$ and must be
+    //! in `[0, num_points()-2]` (not checked); `x` is the (already wrapped)
+    //! abscissa, the polynomial of interval `ni` is evaluated at `x` even if
+    //! `x` lies outside the interval.
+    //!
     ///@{
 
     //!
     //! Evaluate spline value
+    //!
+    //! \param[in] ni interval index
+    //! \param[in] x  abscissa
+    //! \return \f$ s(x) \f$ computed with the polynomial of interval `ni`
     //!
     [[nodiscard]] virtual real_type id_eval( integer const ni, real_type const x ) const = 0;
 
     //!
     //! First derivative
     //!
+    //! \param[in] ni interval index
+    //! \param[in] x  abscissa
+    //! \return \f$ s'(x) \f$ computed with the polynomial of interval `ni`
+    //!
     [[nodiscard]] virtual real_type id_D( integer const ni, real_type const x ) const = 0;
 
     //!
     //! Second derivative
+    //!
+    //! \param[in] ni interval index
+    //! \param[in] x  abscissa
+    //! \return \f$ s''(x) \f$ computed with the polynomial of interval `ni`
     //!
     [[nodiscard]] virtual real_type id_DD( integer const ni, real_type const x ) const = 0;
 
     //!
     //! Third derivative
     //!
+    //! \param[in] ni interval index
+    //! \param[in] x  abscissa
+    //! \return \f$ s'''(x) \f$ computed with the polynomial of interval `ni`
+    //!
     [[nodiscard]] virtual real_type id_DDD( integer const ni, real_type const x ) const = 0;
 
     //!
-    //! 4th derivative
+    //! 4th derivative (zero unless overridden)
+    //!
+    //! \return \f$ s^{(4)}(x) \f$ on the given interval
     //!
     [[nodiscard]] virtual real_type id_DDDD( integer const, real_type const ) const { return real_type( 0 ); }
 
     //!
-    //! 5th derivative
+    //! 5th derivative (zero unless overridden)
+    //!
+    //! \return \f$ s^{(5)}(x) \f$ on the given interval
     //!
     [[nodiscard]] virtual real_type id_DDDDD( integer const, real_type const ) const { return real_type( 0 ); }
 
@@ -1324,28 +1790,42 @@ namespace Splines
     ///@{
 
     //!
-    //! get the piecewise polinomials of the spline
+    //! Get the piecewise polynomials of the spline.
+    //!
+    //! On segment \f$ [x_i, x_{i+1}] \f$ the spline is
+    //! \f$ \sum_{k=0}^{\mathrm{order}-1} c_{i,k} (x - x_i)^k \f$.
+    //! With `transpose == false` the coefficient \f$ c_{i,k} \f$ is stored in
+    //! `cfs[i + k*nseg]` (one column per power, as a column-major
+    //! `nseg x order` matrix); with `transpose == true` in `cfs[i*order + k]`.
+    //! The constant term comes first in both layouts. `nodes` receives the
+    //! `nseg + 1` breakpoints. Returns the order (degree + 1).
+    //!
+    //! \param[out] cfs       coefficients, at least `nseg*order()` elements
+    //!                       (`nseg` is the number of polynomial pieces, normally `num_points()-1`)
+    //! \param[out] nodes     breakpoints, at least `nseg+1` elements
+    //! \param[in]  transpose select the storage layout described above
+    //! \return the order of the piecewise polynomial
     //!
     virtual integer  // order
     coeffs( real_type cfs[], real_type nodes[], bool transpose = false ) const = 0;
 
     //!
-    //! Spline order of the piecewise polynomial
+    //! \return the order (degree + 1) of the piecewise polynomial
     //!
     [[nodiscard]] virtual integer order() const = 0;
 
     //!
-    //! spline type returned as a string
+    //! \return spline type returned as a string (see to_string( SplineType1D ))
     //!
     [[nodiscard]] char const * type_name() const { return to_string( type() ); }
 
     //!
-    //! spline type returned as integer
+    //! \return spline type as a SplineType1D value
     //!
     [[nodiscard]] virtual SplineType1D type() const = 0;
 
     //!
-    //! String information of the kind and order of the spline
+    //! \return string with name, type, order and (if not empty) the ranges of the spline
     //!
     [[nodiscard]] string info() const
     {
@@ -1357,6 +1837,8 @@ namespace Splines
 
     //!
     //! Print information of the kind and order of the spline
+    //!
+    //! \param[out] stream output stream
     //!
     void info( ostream_type & stream ) const { stream << this->info() << '\n'; }
 
@@ -1442,21 +1924,37 @@ namespace Splines
   };
 
   //!
-  //! Compute curvature of a planar curve
-  //! Formula: k = (v x a) / |v|^3
+  //! Compute the signed curvature of the planar curve \f$ (X(s), Y(s)) \f$.
+  //!
+  //! \f[ \kappa = \frac{v \times a}{|v|^3},\quad v = (X', Y'),\; a = (X'', Y'') \f]
+  //!
+  //! \param[in] s parameter
+  //! \param[in] X spline of the x component
+  //! \param[in] Y spline of the y component
+  //! \return the curvature; 0 if \f$ |v|^2 \le 100\,\varepsilon \f$
   //!
   [[nodiscard]] real_type curvature( real_type const s, Spline const & X, Spline const & Y );
 
   //!
-  //! Compute curvature derivative
-  //! Formula vettoriale compatta: k' = ( |v|^2 (v x j) - 3 (v x a) (v . a) ) / |v|^5
+  //! Compute the derivative of the curvature with respect to the parameter `s`.
+  //!
+  //! \f[ \kappa' = \frac{|v|^2 (v\times j) - 3 (v \times a)(v\cdot a)}{|v|^5},\quad j = (X^{(3)}, Y^{(3)}) \f]
+  //!
+  //! \param[in] s parameter
+  //! \param[in] X spline of the x component
+  //! \param[in] Y spline of the y component
+  //! \return \f$ \kappa'(s) \f$; 0 if \f$ |v|^2 \le 10^{-12} \f$
   //!
   [[nodiscard]] real_type curvature_D( real_type const s, Spline const & X, Spline const & Y );
 
   //!
-  //! Compute curvature second derivative
-  //! Sostituisce l'espansione polinomiale manuale con algebra vettoriale esatta
-  //! Riduce drasticamente il numero di moltiplicazioni e migliora la precisione.
+  //! Compute the second derivative of the curvature with respect to the
+  //! parameter `s` (closed vector form, uses up to the 4th derivatives of `X`, `Y`).
+  //!
+  //! \param[in] s parameter
+  //! \param[in] X spline of the x component
+  //! \param[in] Y spline of the y component
+  //! \return \f$ \kappa''(s) \f$; 0 if \f$ |v|^2 \le 10^{-12} \f$
   //!
   [[nodiscard]] real_type curvature_DD( real_type const s, Spline const & X, Spline const & Y );
 
@@ -1494,6 +1992,10 @@ namespace Splines
 #include "Splines/Splines1Dblend.hxx"
 #include "Splines/Splines2Dblend.hxx"
 
+//!
+//! Convenience namespace: `using namespace SplinesLoad;` imports the main
+//! spline classes and enums of namespace Splines without the other helpers.
+//!
 namespace SplinesLoad
 {
 

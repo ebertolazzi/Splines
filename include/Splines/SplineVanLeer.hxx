@@ -35,7 +35,12 @@ namespace Splines
 {
 
   //!
-  //! Van Leer spline class
+  //! \brief Shape-preserving \f$ C^1 \f$ cubic spline with Van Leer limited derivatives.
+  //!
+  //! Van Leer spline class. At an interior node the derivative is the harmonic
+  //! mean \f$ 3/(1/L+1/C+1/R) \f$ of the left secant slope \f$ L \f$, of the
+  //! three-point estimate \f$ C \f$ and of the right secant slope \f$ R \f$
+  //! when the three have the same sign, and zero otherwise.
   //!
   class VanLeerSpline final : public CubicSplineBase
   {
@@ -56,7 +61,7 @@ namespace Splines
     ~VanLeerSpline() override {}
 
     //!
-    //! Return spline type (as number)
+    //! \return spline type SplineType1D::VANLEER
     //!
     [[nodiscard]] SplineType1D type() const override { return SplineType1D::VANLEER; }
 
