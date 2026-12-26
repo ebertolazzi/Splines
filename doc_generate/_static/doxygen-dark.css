@@ -200,3 +200,17 @@ html[data-theme="dark"] {
   --fragment-linenumber-background: #35393c;
   --fragment-linenumber-border: #1f1f1f;
 }
+
+/*
+  doxygen.css hard-codes `color: black !important` on the section labels of a
+  member description ("Parameters", "Returns", ...): follow the theme instead.
+*/
+html .doxygen-content div.memitem div.memdoc dl dt,
+html .doxygen-content div.contents dl.section dt {
+  color: var(--pst-color-text-base) !important;
+}
+/* MathJax formulas inherit the text colour on the dark theme */
+html[data-theme="dark"] .doxygen-content mjx-container,
+html[data-theme="dark"] .doxygen-content .MathJax {
+  color: var(--pst-color-text-base);
+}

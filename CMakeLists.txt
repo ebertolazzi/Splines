@@ -33,8 +33,11 @@ include("${CMAKE_CURRENT_LIST_DIR}/CMakeLists_compiler.txt")
 #   -DUTILS_BUILD_FAT=OFF
 #   -DUTILS_FAT_ARCHITECTURES=arm64
 #   -DCMAKE_OSX_ARCHITECTURES=arm64\;x86_64
+# When Splines is embedded (FetchContent / add_subdirectory) it must not change
+# the parent's architectures: the universal build is a top-level default only.
 set(UTILS_BUILD_FAT_DEFAULT OFF)
-if(CMAKE_HOST_APPLE OR CMAKE_SYSTEM_NAME MATCHES "Darwin|iOS|tvOS|watchOS|visionOS")
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR AND
+   (CMAKE_HOST_APPLE OR CMAKE_SYSTEM_NAME MATCHES "Darwin|iOS|tvOS|watchOS|visionOS"))
   set(UTILS_BUILD_FAT_DEFAULT ON)
 endif()
 option(UTILS_BUILD_FAT "Build Apple universal/fat binaries when supported" ${UTILS_BUILD_FAT_DEFAULT})
@@ -170,7 +173,18 @@ option(
 )
 option( SPLINES_UPDATE_3RDPARTY "Refresh lib3rd/include from resolved dependencies at configure time" OFF )
 option( SPLINES_POPULATE_TOOLBOX "Populate toolbox/src from resolved dependencies at configure time" OFF )
-option( SPLINES_ALLOW_NETWORK_FETCH "Allow FetchContent network fallbacks for missing local dependencies" OFF )
+# Fetched by another project there are no sibling checkouts (../GC, ../eigen,
+# ...): download the dependencies by default in that case.
+if ( PROJECT_IS_TOP_LEVEL )
+  set( _splines_fetch_default OFF )
+else()
+  set( _splines_fetch_default ON )
+endif()
+option( SPLINES_ALLOW_NETWORK_FETCH "Allow FetchContent network fallbacks for missing local dependencies" ${_splines_fetch_default} )
+# GenericContainer has its own switch for its dependencies (fkYAML, ...)
+if ( SPLINES_ALLOW_NETWORK_FETCH AND NOT DEFINED GENERIC_CONTAINER_ALLOW_NETWORK_FETCH )
+  set( GENERIC_CONTAINER_ALLOW_NETWORK_FETCH ON CACHE BOOL "Allow FetchContent network fallbacks for missing local dependencies" )
+endif()
 option( SPLINES_COLLECT_DEPENDENCIES "Deprecated alias for SPLINES_UPDATE_3RDPARTY" ${SPLINES_UPDATE_3RDPARTY} )
 if ( SPLINES_COLLECT_DEPENDENCIES )
   set(

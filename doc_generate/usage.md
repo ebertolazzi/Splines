@@ -11,7 +11,8 @@ dimensions, with a MATLAB toolbox, Python bindings and a plain C interface.
 Requires **CMake ≥ 3.28** and a **C++20** compiler (Clang, GCC or MSVC).
 The dependencies (GenericContainer, UtilsLite, quarticRootsFlocke,
 nlohmann/json) are taken from sibling checkouts (`../GC`, `../UtilsLite`, ...)
-or, with `-DSPLINES_ALLOW_NETWORK_FETCH=ON`, downloaded by `FetchContent`.
+or, with `-DSPLINES_ALLOW_NETWORK_FETCH=ON`, downloaded by `FetchContent`
+(the default when Splines is itself pulled in by another project).
 
 ::::{tab-set}
 

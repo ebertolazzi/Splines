@@ -102,7 +102,7 @@ Useful configure-time options:
 | `SPLINES_INSTALL` | `ON` (top-level) | Generate install/package rules |
 | `SPLINES_BUILD_BENCHMARKS` | `ON` (top-level) | Build `bin/bench_eval` (micro-benchmark, run manually) |
 | `SPLINES_ENABLE_SANITIZERS` | `OFF` | Build the Debug configuration with AddressSanitizer + UndefinedBehaviorSanitizer |
-| `SPLINES_ALLOW_NETWORK_FETCH` | `OFF` | Allow `FetchContent` to download dependencies missing from the sibling checkouts |
+| `SPLINES_ALLOW_NETWORK_FETCH` | `OFF` (`ON` when embedded) | Allow `FetchContent` to download dependencies missing from the sibling checkouts |
 | `UTILS_BUILD_FAT` | `ON` on Apple | Build universal binaries for `UTILS_FAT_ARCHITECTURES` (`arm64;x86_64`) |
 | `SPLINES_STRICT_WARNINGS` | `OFF` | Compile the Splines target with `-Wconversion`/`-Wsign-conversion`/`-Wshadow`/`-Wdouble-promotion` (GCC/Clang) |
 | `SPLINES_UPDATE_3RDPARTY` | `OFF` | Refresh `lib3rd/include` from the resolved dependency trees at configure time |
